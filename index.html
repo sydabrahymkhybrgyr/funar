@@ -748,9 +748,9 @@ ImageStore.init().then(() => {
      ========================================================= -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  // برای رفع مشکل خطای موبایل از ریدایرکت استفاده می‌کنیم
+  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, browserLocalPersistence, setPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-  // تنظیمات اختصاصی پروژه شما در فایربیس
   const firebaseConfig = {
     apiKey: "AIzaSyAOH3Dg7Fybh72pW8Vn_qhCBufZQhbUfH8",
     authDomain: "funar-app.firebaseapp.com",
@@ -760,34 +760,40 @@ ImageStore.init().then(() => {
     appId: "1:1086431194340:web:60963a5f2b2cf555ef90f1"
   };
 
-  // راه‌اندازی فایربیس
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  
+  // تنظیم حافظه محلی برای جلوگیری از خطاهای گم شدن state
+  setPersistence(auth, browserLocalPersistence);
+
   const provider = new GoogleAuthProvider();
 
-  // تابع ورود
+  // تابع ورود با ریدایرکت (برای موبایل بهتر است)
   window.loginWithGoogle = () => {
-    signInWithPopup(auth, provider).catch(e => alert("خطا در ورود: " + e.message));
+    signInWithRedirect(auth, provider).catch(e => alert("خطا در ورود: " + e.message));
   };
+
+  // بررسی نتیجه ریدایرکت بعد از بازگشت به سایت
+  getRedirectResult(auth).catch((error) => {
+    console.error("Redirect Error:", error.message);
+  });
 
   // تابع خروج
   window.logoutGoogle = () => {
     signOut(auth).catch(e => console.error(e));
   };
 
-  // رصد وضعیت کاربر و نمایش دکمه/نام در هدر
+  // نمایش وضعیت کاربر در هدر
   onAuthStateChanged(auth, (user) => {
     const container = document.getElementById('auth-container');
     if (!container) return;
     
     if (user) {
-      // اگر کاربر لاگین کرده باشد
       container.innerHTML = `
         <span class="auth-user">سلام، ${user.displayName}</span>
         <button onclick="logoutGoogle()" class="auth-logout">خروج</button>
       `;
     } else {
-      // اگر کاربر لاگین نکرده باشد
       container.innerHTML = `
         <button onclick="loginWithGoogle()" class="auth-btn">ورود با گوگل</button>
       `;
