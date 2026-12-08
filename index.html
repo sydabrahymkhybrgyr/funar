@@ -868,7 +868,8 @@ ImageStore.init().then(() => {
      ========================================================= -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, browserLocalPersistence, setPersistence, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  // تغییر مهم: استفاده از signInWithPopup به جای ریدایرکت برای پایداری در موبایل
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, browserLocalPersistence, setPersistence, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc, collection, addDoc, query, where, getDocs, orderBy, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -887,8 +888,17 @@ ImageStore.init().then(() => {
   setPersistence(auth, browserLocalPersistence);
   const provider = new GoogleAuthProvider();
 
+  // تابع ورود با مدیریت خطای شبکه
   window.loginWithGoogle = () => {
-    signInWithRedirect(auth, provider).catch(e => alert("خطا در ورود: " + e.message));
+    signInWithPopup(auth, provider).catch(e => {
+      if (e.code === 'auth/network-request-failed') {
+        alert("خطا در اتصال به سرور گوگل.\nلطفاً اینترنت یا VPN خود را بررسی کنید. (شما می‌توانید بدون ورود، به عنوان مهمان از برنامه استفاده کنید.)");
+      } else if (e.code === 'auth/popup-closed-by-user') {
+        // کاربر پنجره را بست، کاری نکن
+      } else {
+        alert("خطا در ورود: " + e.message);
+      }
+    });
   };
 
   window.logoutGoogle = () => {
@@ -900,7 +910,7 @@ ImageStore.init().then(() => {
   };
 
   window.saveProgressToCloud = async () => {
-    if (!auth.currentUser) return;
+    if (!auth.currentUser) return; // اگر لاگین نبود، فقط در لوکال ذخیره می‌شود
     try {
       const userRef = doc(db, 'users', auth.currentUser.uid);
       await setDoc(userRef, { progress: window.progress || JSON.parse(localStorage.getItem('funar.progress.v1') || '{}'), updatedAt: new Date() }, { merge: true });
@@ -910,7 +920,7 @@ ImageStore.init().then(() => {
   };
 
   window.submitCommentToCloud = async (lessonId, text) => {
-    if (!auth.currentUser) throw new Error('ابتدا وارد شوید.');
+    if (!auth.currentUser) throw new Error('برای ثبت نظر ابتدا باید وارد شوید.');
     const col = collection(db, 'comments');
     await addDoc(col, {
       lessonId: lessonId,
@@ -984,7 +994,7 @@ ImageStore.init().then(() => {
     try {
       await setDoc(doc(db, 'settings', 'app'), settings, { merge: true });
       APP_DATA.settings = settings;
-      if (window.renderFooter) window.renderFooter(); // بروزرسانی فوتر
+      if (window.renderFooter) window.renderFooter();
     } catch (e) {
       alert('خطا در ذخیره تنظیمات: ' + e.message);
     }
