@@ -46,14 +46,9 @@ a{color:var(--lapis);text-underline-offset:3px}
 .brand b{font-size:1.16rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .brand small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--ink2);line-height:1.3}
 .top-badge{font-size:.72rem;background:var(--tint-turq);color:#0F5C56;border:1px solid #BFDCD7;border-radius:999px;padding:5px 12px;font-weight:600;white-space:nowrap}
-.tipstrip{
-  display:flex;align-items:flex-start;gap:9px;
-  background:var(--tint-gold);border-top:1px solid #EADFC2;
-  padding:9px clamp(14px,4vw,32px);font-size:.85rem;color:#6B4A08;
-}
+.tipstrip{display:flex;align-items:flex-start;gap:9px;background:var(--tint-gold);border-top:1px solid #EADFC2;padding:9px clamp(14px,4vw,32px);font-size:.85rem;color:#6B4A08}
 .tipstrip svg{width:18px;height:18px;flex:none;margin-top:4px}
-.tipstrip span{flex:1}
-.tipstrip button{font-size:.78rem;color:var(--lapis);text-decoration:underline;white-space:nowrap;min-height:32px}
+.tipstrip span{flex:1}.tipstrip button{font-size:.78rem;color:var(--lapis);text-decoration:underline;white-space:nowrap;min-height:32px}
 
 /* ---------- هیرو ---------- */
 .hero{display:grid;grid-template-columns:1fr 280px;gap:clamp(16px,4vw,44px);align-items:center;padding-block:clamp(22px,5vw,40px) clamp(10px,2vw,18px)}
@@ -62,195 +57,128 @@ a{color:var(--lapis);text-underline-offset:3px}
 .hero p{margin:0;color:var(--ink2);max-width:48ch}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:18px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;display:flex;align-items:baseline;gap:7px}
-.stat b{font-family:var(--mono);font-size:1rem;color:var(--lapis)}
-.stat span{font-size:.8rem;color:var(--ink2)}
+.stat b{font-family:var(--mono);font-size:1rem;color:var(--lapis)}.stat span{font-size:.8rem;color:var(--ink2)}
 
 /* ---------- پیشنهاد راهنما ---------- */
 .rec{display:flex;align-items:center;gap:14px;background:var(--tint-turq);border:1px solid #BFDCD7;border-radius:var(--r-lg);padding:12px 16px;margin-block:6px 22px}
-.rec-txt{flex:1;min-width:0}
-.rec-k{display:block;font-size:.72rem;letter-spacing:.04em;color:#0F5C56;font-weight:700}
-.rec-txt b{display:block;font-size:1rem;line-height:1.4}
-.rec-txt small{color:var(--ink2);font-size:.8rem}
-.rec .btn{flex:none}
+.rec-txt{flex:1;min-width:0}.rec-k{display:block;font-size:.72rem;letter-spacing:.04em;color:#0F5C56;font-weight:700}
+.rec-txt b{display:block;font-size:1rem;line-height:1.4}.rec-txt small{color:var(--ink2);font-size:.8rem}.rec .btn{flex:none}
 
-/* ---------- جستجو ---------- */
+/* ---------- جستجو و عناوین ---------- */
 .search{position:relative;margin-block:12px 22px}
-.search input{
-  width:100%;padding:14px 16px;border-radius:var(--r-lg);border:1px solid var(--line);
-  background:var(--card);font:inherit;font-size:1rem;color:var(--ink);box-shadow:var(--shadow);
-}
+.search input{width:100%;padding:14px 16px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);font:inherit;font-size:1rem;color:var(--ink);box-shadow:var(--shadow)}
 .search input:focus{outline:none;border-color:var(--lapis);box-shadow:0 0 0 3px rgba(22,76,110,.16)}
-
-/* ---------- عنوان بخش ---------- */
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-block-end:14px;border-block-end:1px solid var(--line);padding-block-end:8px}
-.sec-head h2{font-size:clamp(1.1rem,1.05rem + .5vw,1.35rem);margin:0;font-weight:700;letter-spacing:-.02em}
-.sec-head .hint{font-family:var(--mono);font-size:.72rem;color:var(--ink2)}
+.sec-head h2{font-size:clamp(1.1rem,1.05rem + .5vw,1.35rem);margin:0;font-weight:700;letter-spacing:-.02em}.sec-head .hint{font-family:var(--mono);font-size:.72rem;color:var(--ink2)}
 
-/* ---------- خانواده‌ها ---------- */
+/* ---------- کارت‌ها ---------- */
 .fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-block-end:34px}
-.fam{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;text-align:start;box-shadow:var(--shadow);
-  transition:transform .16s ease, border-color .16s ease;display:flex;flex-direction:column;gap:9px;min-height:140px}
+.fam{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;text-align:start;box-shadow:var(--shadow);transition:transform .16s ease, border-color .16s ease;display:flex;flex-direction:column;gap:9px;min-height:140px}
 .fam:hover{transform:translateY(-2px);border-color:rgba(22,76,110,.45)}
-.tile{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#FBF8F2;font-weight:800;font-size:1.1rem;
-  position:relative;overflow:hidden;flex:none}
+.tile{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#FBF8F2;font-weight:800;font-size:1.1rem;position:relative;overflow:hidden;flex:none}
 .tile::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.35);border-radius:6px;transform:rotate(45deg)}
-.fam b{font-size:.98rem;font-weight:700;line-height:1.35}
-.fam .meta{font-family:var(--mono);font-size:.68rem;color:var(--ink2);margin-block-start:auto}
-.bar{height:4px;border-radius:9px;background:var(--paper-2);overflow:hidden;display:block;width:100%}
-.bar i{display:block;height:100%;background:var(--turq);border-radius:9px;transition:width .3s ease}
+.fam b{font-size:.98rem;font-weight:700;line-height:1.35}.fam .meta{font-family:var(--mono);font-size:.68rem;color:var(--ink2);margin-block-start:auto}
+.bar{height:4px;border-radius:9px;background:var(--paper-2);overflow:hidden;display:block;width:100%}.bar i{display:block;height:100%;background:var(--turq);border-radius:9px;transition:width .3s ease}
 
-/* ---------- چیپ‌های قطعه ---------- */
+/* ---------- چیپ‌ها ---------- */
 .chips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(114px,1fr));gap:9px;margin-block-end:28px}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:9px 11px;text-align:start;
-  font-size:.9rem;line-height:1.45;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.chip:hover{border-color:var(--lapis);background:var(--tint-lapis)}
-.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
-.chip.done .dot{background:var(--turq)}
-.chip.part .dot{background:var(--gold)}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:9px 11px;text-align:start;font-size:.9rem;line-height:1.45;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chip:hover{border-color:var(--lapis);background:var(--tint-lapis)}.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}.chip.done .dot{background:var(--turq)}.chip.part .dot{background:var(--gold)}
 .chip-thumb{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
 
-/* ---------- خرده‌راه ---------- */
-.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem;color:var(--ink2);margin-block:16px 4px}
-.crumbs button{color:var(--lapis);font-size:.8rem;text-decoration:underline;min-height:32px}
+/* ---------- خرده‌راه و پنل ---------- */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem;color:var(--ink2);margin-block:16px 4px}.crumbs button{color:var(--lapis);font-size:.8rem;text-decoration:underline;min-height:32px}
 .lesson-title{font-size:clamp(1.45rem,1.25rem + 1vw,2.1rem);line-height:1.25;letter-spacing:-.02em;margin:6px 0 4px;font-weight:800}
 .lesson-sub{display:flex;flex-wrap:wrap;gap:6px;margin-block:10px 20px}
 .tag{font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2)}
-.tag.lapis{color:var(--lapis-deep);background:var(--tint-lapis);border-color:#B9CEDD}
-.tag.gold{color:#7A5209;background:var(--tint-gold);border-color:#E6D6B0}
-
-/* ---------- پنل‌ها ---------- */
+.tag.lapis{color:var(--lapis-deep);background:var(--tint-lapis);border-color:#B9CEDD}.tag.gold{color:#7A5209;background:var(--tint-gold);border-color:#E6D6B0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;margin-block-end:16px;box-shadow:var(--shadow)}
-.panel h3{margin:0 0 8px;font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:8px}
-.panel p{margin:0;font-size:.94rem}
-.tip{border-inline-start:4px solid var(--gold);background:var(--tint-gold)}
-
-.pbar{height:8px;border-radius:9px;background:var(--paper-2);overflow:hidden;margin-block:4px 6px}
-.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--lapis));border-radius:9px;transition:width .3s ease}
+.panel h3{margin:0 0 8px;font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:8px}.panel p{margin:0;font-size:.94rem}.tip{border-inline-start:4px solid var(--gold);background:var(--tint-gold)}
+.pbar{height:8px;border-radius:9px;background:var(--paper-2);overflow:hidden;margin-block:4px 6px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--lapis));border-radius:9px;transition:width .3s ease}
 .pmeta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--ink2)}
 
-.lesson-img{width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px;background:var(--paper-2)}
-
 /* ---------- مراحل ---------- */
+.lesson-img{width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px;background:var(--paper-2)}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;box-shadow:var(--shadow)}
-.step.done{background:var(--tint-turq);border-color:#BFDCD7}
-.step .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:600;
-  background:var(--paper-2);color:var(--ink2);font-size:.9rem}
-.step.done .n{background:var(--turq);color:#FBF8F2}
-.step p{margin:0;font-size:.97rem;line-height:1.8;padding-block-start:6px}
-.tick{margin-block-start:8px;font-size:.82rem;color:var(--lapis-deep);border:1px dashed currentColor;border-radius:999px;padding:3px 14px;min-height:38px}
-.tick:hover{background:var(--tint-lapis)}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;box-shadow:var(--shadow)}
+.step.done{background:var(--tint-turq);border-color:#BFDCD7}.step .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:600;background:var(--paper-2);color:var(--ink2);font-size:.9rem}
+.step.done .n{background:var(--turq);color:#FBF8F2}.step p{margin:0;font-size:.97rem;line-height:1.8;padding-block-start:6px}
+.tick{margin-block-start:8px;font-size:.82rem;color:var(--lapis-deep);border:1px dashed currentColor;border-radius:999px;padding:3px 14px;min-height:38px}.tick:hover{background:var(--tint-lapis)}
+.done-banner{display:flex;align-items:center;gap:14px;background:var(--tint-turq);border:1px solid #BFDCD7;border-radius:var(--r-lg);padding:14px 18px;margin-block:18px}
+.done-banner svg{width:44px;height:44px;flex:none}.done-banner p{margin:0;font-weight:700}
 
-.done-banner{display:flex;align-items:center;gap:14px;background:var(--tint-turq);border:1px solid #BFDCD7;
-  border-radius:var(--r-lg);padding:14px 18px;margin-block:18px}
-.done-banner svg{width:44px;height:44px;flex:none}
-.done-banner p{margin:0;font-weight:700}
-
+/* ---------- دکمه‌ها و ردیف‌ها ---------- */
 .navrow{display:flex;gap:10px;margin-block:20px 8px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;
-  font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--card)}
-.btn.primary{background:var(--lapis);color:#FBF8F2;border-color:var(--lapis)}
-.btn.primary:hover{background:var(--lapis-deep)}
-.btn.ghost{background:transparent}
-.btn:hover{border-color:var(--lapis)}
-.btn.small{min-height:40px;padding:0 14px;font-size:.85rem}
-
-/* ---------- ردیف‌ها ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--card)}
+.btn.primary{background:var(--lapis);color:#FBF8F2;border-color:var(--lapis)}.btn.primary:hover{background:var(--lapis-deep)}.btn.ghost{background:transparent}.btn:hover{border-color:var(--lapis)}.btn.small{min-height:40px;padding:0 14px;font-size:.85rem}
 .rows{display:flex;flex-direction:column;gap:10px}
-.row{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
-  border-radius:var(--r);padding:10px 12px;text-align:start;width:100%}
-.row b{font-size:.94rem;font-weight:600}
-.row .cnt{font-family:var(--mono);font-size:.78rem;color:var(--ink2)}
-.row .bar{grid-column:1 / -1;height:4px;margin-block-start:2px}
+.row{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;text-align:start;width:100%}
+.row b{font-size:.94rem;font-weight:600}.row .cnt{font-family:var(--mono);font-size:.78rem;color:var(--ink2)}.row .bar{grid-column:1 / -1;height:4px;margin-block-start:2px}
 
+/* ---------- جستجو نتایج ---------- */
 .results{display:flex;flex-direction:column;gap:8px}
-.res{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 13px;text-align:start;
-  display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:54px;width:100%}
-.res:hover{border-color:var(--lapis)}
-.res small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--ink2)}
-.empty{color:var(--ink2);font-size:.9rem;padding-block:20px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 13px;text-align:start;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:54px;width:100%}
+.res:hover{border-color:var(--lapis)}.res small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--ink2)}.empty{color:var(--ink2);font-size:.9rem;padding-block:20px}
 
-/* ---------- ناوبری پایین ---------- */
-.bottom{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(251,248,242,.96);
-  backdrop-filter:blur(12px);border-block-start:1px solid var(--line);padding-block:8px calc(8px + env(safe-area-inset-bottom))}
+/* ---------- نظرات ---------- */
+.comments-section { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; margin-block: 20px; box-shadow: var(--shadow); }
+.comment-item { border-bottom: 1px solid var(--line); padding-block: 12px; }
+.comment-item:last-child { border-bottom: none; }
+.comment-author { font-weight: 700; font-size: 0.9rem; color: var(--lapis); margin-bottom: 4px; }
+.comment-text { font-size: 0.9rem; color: var(--ink); margin: 0; }
+.comment-form { display: flex; gap: 8px; margin-top: 16px; }
+.comment-form input { flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font: inherit; font-size: 0.85rem; }
+.comment-form button { padding: 0 20px; border-radius: 999px; background: var(--lapis); color: white; font-weight: 700; border: none; font-family: inherit; cursor: pointer; }
+
+/* ---------- ناوبری پایین و دکمه راهنما ---------- */
+.bottom{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(251,248,242,.96);backdrop-filter:blur(12px);border-block-start:1px solid var(--line);padding-block:8px calc(8px + env(safe-area-inset-bottom))}
 .bottom-in{display:flex;justify-content:space-around;max-width:560px;margin:0 auto}
-.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7rem;color:var(--ink2);
-  min-width:64px;min-height:54px;justify-content:center;text-decoration:none;border-radius:12px}
-.bottom a[aria-current="page"]{color:var(--lapis);font-weight:700}
-.bottom a svg{width:22px;height:22px}
-
-/* ---------- دکمهٔ راهنما ---------- */
-.orb{
-  position:fixed;z-index:50;inset-inline-end:16px;bottom:calc(86px + env(safe-area-inset-bottom));
-  width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--lapis),var(--lapis-deep));
-  color:#FBF8F2;display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(14,58,85,.7);
-  border:2px solid rgba(251,248,242,.55);transition:transform .18s ease;
-}
-.orb:hover{transform:scale(1.06)}
-.orb svg{width:26px;height:26px}
+.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7rem;color:var(--ink2);min-width:64px;min-height:54px;justify-content:center;text-decoration:none;border-radius:12px}
+.bottom a[aria-current="page"]{color:var(--lapis);font-weight:700}.bottom a svg{width:22px;height:22px}
+.orb{position:fixed;z-index:50;inset-inline-end:16px;bottom:calc(86px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,var(--lapis),var(--lapis-deep));color:#FBF8F2;display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(14,58,85,.7);border:2px solid rgba(251,248,242,.55);transition:transform .18s ease}
+.orb:hover{transform:scale(1.06)}.orb svg{width:26px;height:26px}
 .orb .pulse{position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--gold);opacity:0;animation:pulse 2.6s infinite}
 @keyframes pulse{0%{transform:scale(.9);opacity:.7}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
 
 /* ---------- پنل گفتگو ---------- */
-.sheet{
-  position:fixed;z-index:60;inset-inline:0;bottom:0;
-  background:var(--card);border-top:1px solid var(--line);
-  border-radius:22px 22px 0 0;box-shadow:0 -18px 50px -20px rgba(28,24,21,.5);
-  display:flex;flex-direction:column;
-  max-height:78vh;height:78vh;
-  transform:translateY(102%);transition:transform .28s cubic-bezier(.3,.8,.3,1);
-  padding-bottom:env(safe-area-inset-bottom);
-}
-@media(min-width:820px){
-  .sheet{inset-inline-start:auto;inset-inline-end:20px;bottom:20px;width:400px;height:min(640px,80vh);max-height:80vh;border-radius:20px;border:1px solid var(--line)}
-}
+.sheet{position:fixed;z-index:60;inset-inline:0;bottom:0;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -18px 50px -20px rgba(28,24,21,.5);display:flex;flex-direction:column;max-height:78vh;height:78vh;transform:translateY(102%);transition:transform .28s cubic-bezier(.3,.8,.3,1);padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:820px){.sheet{inset-inline-start:auto;inset-inline-end:20px;bottom:20px;width:400px;height:min(640px,80vh);max-height:80vh;border-radius:20px;border:1px solid var(--line)}}
 .sheet.open{transform:translateY(0)}
 .sheet-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex:none}
 .sheet-head .who{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
-.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,var(--lapis),var(--lapis-deep));
-  color:#FBF8F2;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
-.who b{display:block;font-size:.95rem;line-height:1.3}
-.who small{display:block;font-size:.72rem;color:var(--turq);font-weight:600}
-.sheet-close{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:var(--ink2)}
-.sheet-close:hover{background:var(--paper-2)}
-
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,var(--lapis),var(--lapis-deep));color:#FBF8F2;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
+.who b{display:block;font-size:.95rem;line-height:1.3}.who small{display:block;font-size:.72rem;color:var(--turq);font-weight:600}
+.sheet-close{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:var(--ink2)}.sheet-close:hover{background:var(--paper-2)}
 .chat{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
 .msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:.9rem;line-height:1.8;white-space:pre-wrap;word-break:break-word}
 .msg.bot{background:var(--paper-2);color:var(--ink);border-end-start-radius:5px;align-self:flex-start}
 .msg.me{background:var(--lapis);color:#FBF8F2;border-end-end-radius:5px;align-self:flex-end}
-.msg .act{display:inline-flex;margin-top:8px;font-size:.82rem;font-weight:600;color:var(--lapis-deep);
-  background:#fff;border:1px solid #B9CEDD;border-radius:999px;padding:6px 14px}
+.msg .act{display:inline-flex;margin-top:8px;font-size:.82rem;font-weight:600;color:var(--lapis-deep);background:#fff;border:1px solid #B9CEDD;border-radius:999px;padding:6px 14px}
 .typing{display:flex;gap:4px;align-items:center;padding:12px 16px;align-self:flex-start;background:var(--paper-2);border-radius:16px}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--ink2);opacity:.5;animation:blink 1.1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:.9;transform:translateY(-3px)}}
-
-.chips-row{display:flex;gap:7px;overflow-x:auto;padding:8px 16px 4px;flex:none;scrollbar-width:none}
-.chips-row::-webkit-scrollbar{display:none}
-.schip{flex:none;font-size:.8rem;background:var(--tint-lapis);color:var(--lapis-deep);border:1px solid #C4D6E2;
-  border-radius:999px;padding:7px 13px;min-height:38px;white-space:nowrap}
-.schip:hover{background:#D9E7F1}
-
+.chips-row{display:flex;gap:7px;overflow-x:auto;padding:8px 16px 4px;flex:none;scrollbar-width:none}.chips-row::-webkit-scrollbar{display:none}
+.schip{flex:none;font-size:.8rem;background:var(--tint-lapis);color:var(--lapis-deep);border:1px solid #C4D6E2;border-radius:999px;padding:7px 13px;min-height:38px;white-space:nowrap}.schip:hover{background:#D9E7F1}
 .composer{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line);flex:none}
-.composer input{flex:1;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);
-  font:inherit;font-size:.9rem;color:var(--ink);min-width:0}
+.composer input{flex:1;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:.9rem;color:var(--ink);min-width:0}
 .composer input:focus{outline:none;border-color:var(--lapis)}
-.composer button{width:48px;height:48px;border-radius:50%;background:var(--lapis);color:#FBF8F2;display:grid;place-items:center;flex:none}
-.composer button:hover{background:var(--lapis-deep)}
+.composer button{width:48px;height:48px;border-radius:50%;background:var(--lapis);color:#FBF8F2;display:grid;place-items:center;flex:none}.composer button:hover{background:var(--lapis-deep)}
+.scrim{position:fixed;inset:0;background:rgba(28,24,21,.35);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}.scrim.on{opacity:1;pointer-events:auto}@media(min-width:820px){.scrim{display:none}}
 
-.scrim{position:fixed;inset:0;background:rgba(28,24,21,.35);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
-.scrim.on{opacity:1;pointer-events:auto}
-@media(min-width:820px){.scrim{display:none}}
+/* ---------- پاورقی و لینک‌ها ---------- */
+.foot{padding-block:26px 10px;color:var(--ink2);font-size:.8rem;text-align:center}.foot strong{color:var(--ink)}
+.social-links{display:flex;justify-content:center;gap:16px;margin-top:12px;flex-wrap:wrap}
+.social-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;text-decoration:none;font-weight:600;transition:opacity .2s}.social-link:hover{opacity:0.8}
+.social-link.web{color:var(--lapis)}.social-link.insta{color:#E1306C}
 
-/* ---------- پاورقی ---------- */
-.foot{padding-block:26px 10px;color:var(--ink2);font-size:.8rem;text-align:center}
-.foot strong{color:var(--ink)}
-
-/* ---------- پنل مدیریت ---------- */
-.admin-head{display:flex;align-items:center;gap:10px;margin-block-end:16px}
+/* ---------- پنل ادمین پیشرفته ---------- */
+.admin-head{display:flex;align-items:center;gap:10px;margin-block-end:16px;flex-wrap:wrap}
 .admin-head h2{flex:1;margin:0;font-size:1.15rem;font-weight:800}
-.admin-stat{background:var(--tint-lapis);border:1px solid #B9CEDD;color:var(--lapis-deep);border-radius:999px;padding:5px 12px;font-size:.78rem;font-family:var(--mono)}
+.admin-tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line);overflow-x:auto;padding-bottom:8px}
+.admin-tab{padding:6px 12px;border-radius:8px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--ink2);border:1px solid transparent}
+.admin-tab.active{background:var(--tint-lapis);color:var(--lapis-deep);border-color:#B9CEDD}
+.admin-content{display:none}.admin-content.active{display:block}
 .admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin-block-end:22px}
 .admin-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:7px}
 .admin-card .thumb{width:100%;height:88px;border-radius:8px;object-fit:cover;display:block;background:var(--paper-2)}
@@ -258,10 +186,12 @@ a{color:var(--lapis);text-underline-offset:3px}
 .admin-card b{font-size:.78rem;line-height:1.3;min-height:2.5em;font-weight:700}
 .admin-btns{display:flex;gap:4px;margin-top:auto}
 .admin-btns button,.admin-btns a{flex:1;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:.72rem;font-weight:600;text-decoration:none;color:var(--ink);padding:0 4px}
-.admin-btns .primary{background:var(--lapis);color:#FBF8F2;border-color:var(--lapis)}
-.admin-btns .primary:hover{background:var(--lapis-deep)}
-.admin-btns .danger{color:var(--madder);border-color:#E8C8C3}
-.admin-btns .danger:hover{background:#FBEEEB}
+.admin-btns .primary{background:var(--lapis);color:#FBF8F2;border-color:var(--lapis)}.admin-btns .primary:hover{background:var(--lapis-deep)}
+.admin-btns .danger{color:var(--madder);border-color:#E8C8C3}.admin-btns .danger:hover{background:#FBEEEB}
+.admin-input-group{margin-bottom:12px}
+.admin-input-group label{display:block;font-size:.8rem;font-weight:700;margin-bottom:4px;color:var(--ink2)}
+.admin-input-group input, .admin-input-group textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);font-family:inherit;font-size:.9rem;background:var(--paper)}
+.admin-save-btn{padding:10px 20px;border-radius:8px;background:var(--turq);color:white;font-weight:700;border:none;font-family:inherit;cursor:pointer;width:100%}
 
 /* ---------- استایل دکمه‌های ورود ---------- */
 .auth-btn { font-size: 0.8rem; background: var(--lapis); color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 600; white-space: nowrap; }
@@ -269,12 +199,12 @@ a{color:var(--lapis);text-underline-offset:3px}
 .auth-user { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink2); font-weight: 700; white-space: nowrap; }
 .auth-logout { font-size: 0.7rem; background: var(--paper-2); border: 1px solid var(--line); padding: 4px 8px; border-radius: 6px; cursor: pointer; color: var(--madder); font-family: inherit;}
 .auth-logout:hover { background: #FBEEEB; }
+.admin-login-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; max-width: 400px;}
+.admin-login-form input { padding: 12px; border-radius: 8px; border: 1px solid var(--line); font-family: inherit; background: var(--paper); }
+.admin-login-form button { padding: 12px; border-radius: 8px; font-weight: 700; font-family: inherit; border: none; background: var(--lapis); color: white; cursor: pointer; }
+.admin-login-form button:hover { background: var(--lapis-deep); }
 
-@media print{
-  body{background:#fff;background-image:none;padding:0}
-  .top,.bottom,.orb,.sheet,.scrim,.search,.navrow,.tipstrip{display:none}
-  .panel,.step,.fam{break-inside:avoid;box-shadow:none}
-}
+@media print{ body{background:#fff;background-image:none;padding:0} .top,.bottom,.orb,.sheet,.scrim,.search,.navrow,.tipstrip{display:none} .panel,.step,.fam{break-inside:avoid;box-shadow:none} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -293,7 +223,6 @@ a{color:var(--lapis);text-underline-offset:3px}
         <small>FUNÁR · آموزش کاردستی</small>
       </span>
     </a>
-    <!-- محل قرارگیری دکمه ورود با گوگل -->
     <div id="auth-container" style="display: flex; align-items: center; gap: 8px; margin-inline-start: auto;"></div>
   </div>
   <div class="tipstrip" id="tipstrip">
@@ -305,12 +234,8 @@ a{color:var(--lapis);text-underline-offset:3px}
 
 <main class="wrap" id="app"></main>
 
-<footer class="wrap foot">
-  <p style="margin:0">فُنَر · ۱۲ رشته · ۱۴۴ قطعه · ۷ سبک ساخت · ۱۰۰۸ درس</p>
-  <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
-    <p style="margin:0"><strong>سازنده و طراح:</strong> سید ابراهیم خیبرگیر</p>
-    <p style="margin:4px 0 0;font-family:var(--mono)">۰۹۱۶۰۰۵۴۱۳۷</p>
-  </div>
+<footer class="wrap foot" id="app-footer">
+  <!-- فوتر به صورت داینامیک از دیتابیس پر می‌شود -->
 </footer>
 
 <nav class="bottom" aria-label="ناوبری اصلی">
@@ -369,7 +294,7 @@ a{color:var(--lapis);text-underline-offset:3px}
    ========================================================= */
 const VARIATIONS = ['ساده و مبتدی','بدون قالب، با دست','با ابزار خانگی','با مواد بازیافتی','نسخهٔ مینیاتوری','تزئینی و رنگی','همراه با بسته‌بندی هدیه'];
 const LEVELS = ['آسان','متوسط','پیشرفته'];
-const FAMILIES = [
+const DEFAULT_FAMILIES = [
   {id:'pottery',c:'#A9552F',glyph:'س',name:'سفالگری',level:2,mins:120,keys:['سفال','سرامیک','گل رس','کوزه','کاسه'],mats:'گِل رس، آب، دوغاب، پارچهٔ نخی، لعاب',tip:'خمیر را خوب ورز بده تا حباب هوا بیرون برود؛ حبابِ مانده در کوره می‌ترکد.',steps:['{obj} را با سبک «{var}» روی کاغذ طراحی کن و اندازه‌هایش را بنویس.','گل را ورز بده تا حباب بیرون برود، بعد پایهٔ {obj} را بساز.','بدنه را لایه‌به‌لایه بالا ببر و هر لایه را با انگشت خیس صاف کن.','{obj} را ۲۴ ساعت در سایه خشک کن، سپس در کورهٔ ۹۵۰ درجه بپز.','لعاب بزن و در ۱۲۵۰ درجه بپز؛ بعد از سرد شدن لبه‌ها را بررسی کن.'],objects:['کوزه','کاسه','گلدان','بشقاب','لیوان','لیوان دسته‌دار','جاشمعی','آبدان','بشقاب دیواری','گلدان آویز','مجسمهٔ کوچک','جعبهٔ سرامیکی']},
   {id:'basket',c:'#8A7233',glyph:'ب',name:'سبدبافی',level:1,mins:90,keys:['سبد','حصیر','نی','ترکه','زنبیل'],mats:'نی یا ترکه، آب، نخ پنبه‌ای، قیچی، روغن جلا',tip:'نی را نیم‌ساعت در آب بخیسان تا نرم شود و نشکند.',steps:['{obj} را با سبک «{var}» طراحی کن و طول نی‌های لازم را اندازه بزن.','نی‌ها را ۳۰ دقیقه در آب بخیسان تا نرم شوند.','پایه را با شش ترکه بباف و هر ردیف را محکم بکش.','دیواره را تا ارتفاع دلخواه بالا ببر و لبه را با بافت پیچ ببند.','{obj} را ۴۸ ساعت در سایه خشک کن، بعد با روغن جلا بده.'],objects:['سبد نان','سبد میوه','سبد لباس','زیرقابلمه','کلاه حصیری','زنبیل خرید','سبد دیواری','سینی','جامیوه','پوشش گلدان','جعبهٔ حصیری','بادبزن']},
   {id:'weave',c:'#3F6E63',glyph:'پ',name:'پارچه‌بافی',level:2,mins:150,keys:['پارچه','بافت','دار','تار','پود','شال'],mats:'نخ یا کاموا، دار بافت، شانه، قیچی',tip:'ابتدای کار را دو بار گره بزن؛ همان دو گره کل بافت را از وارفتن نجات می‌دهد.',steps:['برای {obj} با سبک «{var}» نخ مناسب انتخاب کن و تعداد تارها را حساب کن.','تارها را روی دار ببند و کشش همه را یکسان کن.','پود را یکی‌درمیان از زیر و رو رد کن و هر ردیف را با شانه بکوب.','لبه‌ها را با بافت ساده تمام کن تا ریشه ندهد.','{obj} را بشور، در سایه خشک کن و اتوی ملایم بزن.'],objects:['شال','رومیزی','کیف پارچه‌ای','دستمال','رانر','کوسن','حوله','پیش‌بند','پتوی کوچک','تابلو بافت','جلد کتاب','دستمال سفره']},
@@ -383,25 +308,27 @@ const FAMILIES = [
   {id:'macrame',c:'#8A7A64',glyph:'م',name:'مکرومه',level:2,mins:110,keys:['مکرومه','گره','طناب','آویز گلدان'],mats:'نخ پنبه‌ای ۳ میلی‌متری، چوب، قیچی، شانه',tip:'گره‌ها را یک‌دست بکش؛ گره شل و سفت کنار هم، تابلو را کج نشان می‌دهد.',steps:['طول نخ‌های {obj} را با سبک «{var}» حساب کن و به تعداد زوج ببر.','نخ‌ها را با گره به چوب وصل کن و کشش را یکسان کن.','ردیف اول را با گره مربع بباف و عرض کار را ثابت نگه دار.','الگوی گره‌ها را تکرار کن و هر چند ردیف طول را کنترل کن.','انتهای نخ‌ها را با شانه باز کن و به اندازهٔ دلخواه کوتاه کن.'],objects:['آویز گلدان','تابلو','جاکلیدی','کیف','پرده','دستبند','آویز دیوار','رومیزی','نشیمن صندلی','جامیوه‌ای','قفسه','آویز آینه']},
   {id:'stone',c:'#4C6B7A',glyph:'س',name:'نقاشی روی سنگ و شیشه',level:1,mins:70,keys:['سنگ','شیشه','نقاشی','ویترای','رنگ'],mats:'رنگ اکریلیک، قلم‌مو، سنگ یا شیشه، الکل، اسپری محافظ',tip:'سطح را با الکل پاک کن؛ چربی انگشت، رنگ را یک‌جا بالا می‌آورد.',steps:['سطح {obj} را با سبک «{var}» بشور و با الکل چربی‌زدایی کن.','طرح را با مداد یا کاغذ کربن روی سطح منتقل کن.','رنگ اکریلیک را لایه‌لایه و نازک بزن و بین لایه‌ها صبر کن.','جزئیات را با قلم‌موی نازک کار کن و خطاها را با رنگ زمینه بپوشان.','بعد از ۲۴ ساعت با اسپری محافظ پوشش بده تا رنگ نپرد.'],objects:['سنگ نقاشی‌شده','شیشهٔ ویترای','جام شیشه‌ای','قاب سنگ','آویز سنگ','گلدان شیشه‌ای','بشقاب تزئینی','جاشمعی شیشه‌ای','تابلو شیشه','جاکلیدی سنگ','مدال سنگ','بطری تزئینی']}
 ];
+
+let APP_DATA = { families: JSON.parse(JSON.stringify(DEFAULT_FAMILIES)), settings: { webLink: 'https://persian-mobile-game-uwt6.bolt.host', instaLink: 'https://www.instagram.com/bazaardigital.app?gwpx=MWpiM2lmcHltdGZrNg==', adminPin: '1234' } };
 const faNum = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const famById = id => FAMILIES.find(f => f.id === id) || null;
+const famById = id => APP_DATA.families.find(f => f.id === id) || null;
 const lid = (fid, oi, vi) => fid + '|' + oi + '|' + vi;
 const unid = id => { const [f, oi, vi] = id.split('|'); return { f, oi: +oi, vi: +vi }; };
 const idToHash = id => { const u = unid(id); return '#/f/' + u.f + '/' + u.oi + '/' + u.vi; };
-const ALL_IDS = [];
-FAMILIES.forEach(f => f.objects.forEach((_, oi) => VARIATIONS.forEach((_, vi) => ALL_IDS.push(lid(f.id, oi, vi)))));
-const TOTAL_LESSONS = ALL_IDS.length;
+
 const STEPS_OF = f => f.steps.length;
 const fillSteps = (f, obj, vari) => f.steps.map(s => s.replaceAll('{obj}', obj).replaceAll('{var}', vari));
 const norm = s => String(s).toLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[؟?!.,،؛:«»"'()\-—_]/g, ' ').replace(/\s+/g, ' ').trim();
 const has = (q, arr) => arr.some(k => q.includes(k));
 const STORE = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
 let progress = STORE.get('funar.progress.v1', {});
 let chat = STORE.get('funar.chat.v1', []);
 let chatChips = [];
 let sheetOpen = false;
 let state = { view: 'home', fam: null, oi: null, vi: null, q: '' };
+let ADMIN_SESSION = false; // وضعیت ورود به پنل ادمین
 
 const ImageStore = {
   db: null, cache: new Map(),
@@ -462,14 +389,7 @@ async function compressImage(file, maxSide = 1000, quality = 0.82) {
 }
 const imgKey = (fid, oi) => fid + '|' + oi;
 const customImg = (fid, oi) => ImageStore.get(imgKey(fid, oi));
-const ADMIN_PASS = 'funar1404';
-const isAdmin = () => localStorage.getItem('funar.admin.v1') === 'yes';
-function adminLogin() {
-  const p = prompt('رمز مدیریت را وارد کن:');
-  if (p === ADMIN_PASS) { localStorage.setItem('funar.admin.v1', 'yes'); if (location.hash !== '#/admin') location.hash = '#/admin'; else render(); }
-  else if (p !== null) { alert('رمز اشتباه است.'); }
-}
-function adminLogout() { localStorage.removeItem('funar.admin.v1'); location.hash = '#/'; }
+const ADMIN_EMAIL = 'sydabrahymkhybrgyr@gmail.com'; // ایمیل مدیریت شما
 
 function progOf(id) { const p = progress[id]; return (!p || !Array.isArray(p.s)) ? 0 : p.s.filter(Boolean).length; }
 function isDone(id) { const f = famById(unid(id).f); return f ? progOf(id) === STEPS_OF(f) : false; }
@@ -483,16 +403,14 @@ function toggleStep(id, i) {
   const p = progress[id] || { s: new Array(n).fill(false), at: 0 };
   while (p.s.length < n) p.s.push(false);
   p.s[i] = !p.s[i]; p.at = Date.now(); progress[id] = p; STORE.set('funar.progress.v1', progress);
+  if (window.saveProgressToCloud) window.saveProgressToCloud();
 }
-function resetLesson(id) { delete progress[id]; STORE.set('funar.progress.v1', progress); }
+function resetLesson(id) { delete progress[id]; STORE.set('funar.progress.v1', progress); if (window.saveProgressToCloud) window.saveProgressToCloud(); }
 function totalDone() { let n = 0; Object.keys(progress).forEach(k => { if (isDone(k)) n++; }); return n; }
 function famDone(fid) { const f = famById(fid); if (!f) return 0; let n = 0; f.objects.forEach((_, oi) => VARIATIONS.forEach((_, vi) => { if (isDone(lid(fid, oi, vi))) n++; })); return n; }
 function famTotal(fid) { const f = famById(fid); return f ? f.objects.length * VARIATIONS.length : 0; }
 function imageCount() { return ImageStore.cache.size; }
 
-const GLUE = {pottery:'برای چسباندن سفال شکسته از چسب مخصوص سرامیک یا اپوکسی استفاده کن.',basket:'سبدبافی چسب لازم ندارد؛ سر نی را با بافت محکم و گره ثابت کن.',weave:'پارچه‌بافی چسب ندارد؛ سر نخ را با سوزن در پشت بافت پنهان کن.',embroidery:'گل‌دوزی چسب ندارد؛ فقط نخ و سوزن.',crochet:'قلاب‌بافی چسب ندارد؛ سر نخ را با سوزن بلند در بافت فرو کن.',leather:'چرم را با چسب مخصوص چرم یا نخ موم‌اندود بدوز.',wood:'برای چوب چسب چوب (PVA) بهترین است.',paper:'برای کاغذ چسب ماتیکی یا مایع کم.',jewel:'برای منجوق از چسب قطره‌ای یا چسب دوپایه استفاده کن.',felt:'برای نمد چسب پارچه یا نمدچسب.',macrame:'مکرومه چسب ندارد؛ گره‌ها را محکم بکش.',stone:'برای شیشه و سنگ از چسب مخصوص شیشه یا اپوکسی شفاف استفاده کن.'};
-const DRY = {pottery:'۲۴ ساعت در سایه، بعد پخت.',basket:'۴۸ ساعت در سایه.',weave:'۲۴ ساعت در سایه.',embroidery:'چند ساعت کافی است.',crochet:'۲۴ ساعت صاف بخوابان.',leather:'چسب ۲۴ ساعت.',wood:'چسب ۱۲ ساعت.',paper:'۳۰ دقیقه زیر کتاب.',jewel:'چسب ۱۲ ساعت.',felt:'۲۴ ساعت در جای خشک.',macrame:'لازم نیست.',stone:'رنگ ۲۴ ساعت.'};
-const FIX = {pottery:'اگر ترک خورد، با دوغاب پر کن و دوباره بپز.',basket:'اگر نی شکست، در آب بخیسان و دوباره بباف.',weave:'ردیف آخر را باز کن و با کشش بیشتر بباف.',embroidery:'پارچه را بشور و اتو بزن.',crochet:'قلاب یک شماره کوچک‌تر بزن.',leather:'الگو را دوباره بکش.',wood:'با سمباده در جهت رگه صاف کن.',paper:'خط تا را دوباره فشار بده.',jewel:'سیم ضخیم‌تر بگیر.',felt:'بیشتر مالش بده.',macrame:'کشش را یکسان کن.',stone:'سطح را با الکل پاک کن.'};
 const HELP_CHIPS = ['از کجا شروع کنم؟','مواد لازم چیه؟','مرحلهٔ بعد چیه؟','نکتهٔ استاد','پیشرفتم چطوره؟','چی بسازم؟'];
 
 function ctx() {
@@ -511,15 +429,16 @@ function recommendId() {
     if (n > 0 && n < tot && (progress[id].at || 0) > bestAt) { best = id; bestAt = progress[id].at || 0; }
   });
   if (best) return best;
-  const sorted = [...FAMILIES].sort((a, b) => a.level - b.level);
+  const sorted = [...APP_DATA.families].sort((a, b) => a.level - b.level);
   for (const f of sorted) for (let oi = 0; oi < f.objects.length; oi++) for (let vi = 0; vi < VARIATIONS.length; vi++) {
     const id = lid(f.id, oi, vi); if (!isDone(id)) return id;
   }
   return null;
 }
 function nextAfter(id) { const i = ALL_IDS.indexOf(id); if (i === -1) return ALL_IDS[0]; return ALL_IDS[i + 1] || null; }
-function findFamilyInQuery(q) { return FAMILIES.find(f => has(q, f.keys) || q.includes(norm(f.name))) || null; }
-function findObjectInQuery(q) { for (const f of FAMILIES) for (let oi = 0; oi < f.objects.length; oi++) { if (q.includes(norm(f.objects[oi]))) return { f, oi }; } return null; }
+function findFamilyInQuery(q) { return APP_DATA.families.find(f => has(q, f.keys) || q.includes(norm(f.name))) || null; }
+function findObjectInQuery(q) { for (const f of APP_DATA.families) for (let oi = 0; oi < f.objects.length; oi++) { if (q.includes(norm(f.objects[oi]))) return { f, oi }; } return null; }
+
 function contextLine() {
   const c = ctx();
   if (state.view === 'lesson' && c.id) {
@@ -535,23 +454,21 @@ function contextLine() {
 
 function answer(raw) {
   const q = norm(raw || ''); const c = ctx();
-  if (!q || has(q, ['سلام','درود','وقت بخیر','hi','hello'])) return { text:'سلام! من راهنمای فُنَر هستم و تا آخر مسیر کنارت می‌مانم.\n\n' + contextLine() + '\n\nهر سؤالی داشتی بپرس.', chips:HELP_CHIPS };
-  if (has(q, ['کمک','راهنما','چیکار میتونی','چه کار میتونی','قابلیت','دستور','چطور کار'])) return { text:'این کارها را می‌توانم انجام دهم:\n• بگویم از کجا شروع کنی\n• مواد و ابزار هر رشته را بگویم\n• مرحلهٔ بعدی را یادآوری کنم\n• نکتهٔ استاد و زمان را بگویم\n• پیشرفتت را خلاصه کنم\n• راه‌حل خرابی بدهم', chips:HELP_CHIPS };
-  if (has(q, ['از کجا','شروع','اول چی','مسیر','پیشنهاد','چیکار کنم','چه کار کنم','بعدی'])) {
+  if (!q || has(q, ['سلام','درود','وقت بخیر','hi','hello'])) return { text:'سلام! من راهنمای فُنَر هستم.\n\n' + contextLine() + '\n\nهر سؤالی داشتی بپرس.', chips:HELP_CHIPS };
+  if (has(q, ['کمک','راهنما','چیکار میتونی','قابلیت','دستور'])) return { text:'می‌توانم مسیر را نشان دهم، مواد را بگویم، مرحلهٔ بعد را یادآوری کنم و در صورت خرابی راهنمایی‌ات کنم.', chips:HELP_CHIPS };
+  if (has(q, ['از کجا','شروع','اول چی','مسیر','پیشنهاد','بعدی'])) {
     if (state.view === 'lesson' && c.id) {
-      if (c.step === -1) { const nx = nextAfter(c.id); if (!nx) return { text:'همهٔ درس‌ها را کامل کردی! 🎉', chips:HELP_CHIPS }; const u = unid(nx), f2 = famById(u.f); return { text:'درس بعدی: «' + f2.objects[u.oi] + '» از ' + f2.name + '.', chips:HELP_CHIPS, action:{ label:'برو به درس بعدی', go:'lesson:' + nx } }; }
+      if (c.step === -1) { const nx = nextAfter(c.id); if (!nx) return { text:'همهٔ درس‌ها را کامل کردی! 🎉', chips:HELP_CHIPS }; const u = unid(nx), f2 = famById(u.f); return { text:'درس بعدی: «' + f2.objects[u.oi] + '» از ' + f2.name + '.', chips:HELP_CHIPS, action:{ label:'برو', go:'lesson:' + nx } }; }
       const s = fillSteps(c.f, c.obj, c.vari)[c.step];
-      return { text:'الان مرحلهٔ ' + faNum(c.step + 1) + ':\n«' + s + '»\n\nوقتی تمام شد، دکمهٔ «انجام دادم» را بزن.', chips:['مرحلهٔ بعد چیه؟','نکتهٔ استاد','مواد لازم چیه؟'] };
+      return { text:'مرحلهٔ ' + faNum(c.step + 1) + ':\n«' + s + '»\n\nوقتی تمام شد، دکمهٔ «انجام دادم» را بزن.', chips:['مرحلهٔ بعد چیه؟','نکتهٔ استاد','مواد لازم چیه؟'] };
     }
-    if (state.view === 'object' && c.f) return { text:'سبک ساخت را انتخاب کن. برای بار اول «ساده و مبتدی» را بزن.', chips:['ساده و مبتدی','مواد لازم چیه؟','نکتهٔ استاد'] };
-    if (state.view === 'family' && c.f) return { text:'با قطعهٔ «' + c.f.objects[0] + '» و سبک «ساده و مبتدی» شروع کن.', chips:['مواد لازم چیه؟','نکتهٔ استاد'], action:{ label:'برو به ' + c.f.objects[0], go:'obj:' + c.f.id + '|0' } };
     const rec = recommendId(); if (!rec) return { text:'همهٔ درس‌ها را کامل کردی! 🎉', chips:HELP_CHIPS };
     const u = unid(rec), f2 = famById(u.f);
-    return { text:'پیشنهاد: «' + f2.objects[u.oi] + '» از ' + f2.name + '.', chips:['مواد لازم چیه؟','نکتهٔ استاد'], action:{ label:'شروع این درس', go:'lesson:' + rec } };
+    return { text:'پیشنهاد: «' + f2.objects[u.oi] + '» از ' + f2.name + '.', chips:['مواد لازم چیه؟','نکتهٔ استاد'], action:{ label:'شروع', go:'lesson:' + rec } };
   }
-  if (has(q, ['مواد','چی لازم','چه لازم','ابزار','وسایل','تهیه','بخرم'])) {
+  if (has(q, ['مواد','چی لازم','ابزار','وسایل'])) {
     const f = c.f || findFamilyInQuery(q);
-    if (f) return { text:'مواد «' + f.name + '»:\n' + f.mats + '\n\n⏱ ' + faNum(f.mins) + ' دقیقه\n🎯 سطح: ' + LEVELS[f.level - 1], chips:['مرحلهٔ بعد چیه؟','نکتهٔ استاد'] };
+    if (f) return { text:'مواد «' + f.name + '»:\n' + f.mats + '\n⏱ ' + faNum(f.mins) + ' دقیقه\n🎯 سطح: ' + LEVELS[f.level - 1], chips:['مرحلهٔ بعد چیه؟','نکتهٔ استاد'] };
     return { text:'اول یک رشته انتخاب کن.', chips:['سفالگری','چرم‌دوزی','مکرومه'] };
   }
   if (has(q, ['مرحله','قدم','الان','بعدش'])) {
@@ -562,7 +479,7 @@ function answer(raw) {
     }
     return { text:'اول یک درس باز کن. ' + contextLine(), chips:HELP_CHIPS };
   }
-  if (has(q, ['چند دقیقه','چقدر وقت','زمان','طول می‌کشه','ساعت'])) {
+  if (has(q, ['چند دقیقه','چقدر وقت','زمان','طول می‌کشه'])) {
     const f = c.f || findFamilyInQuery(q);
     if (f) return { text:'«' + f.name + '» حدوداً ' + faNum(f.mins) + ' دقیقه.', chips:['سخته؟','مواد لازم چیه؟'] };
     return { text:'از ۴۵ دقیقه تا ۲۰۰ دقیقه.', chips:['کاغذ و اوریگامی','چرم‌دوزی'] };
@@ -577,20 +494,14 @@ function answer(raw) {
     if (f) return { text:'نکتهٔ «' + f.name + '»:\n«' + f.tip + '»', chips:['مواد لازم چیه؟','مرحلهٔ بعد چیه؟'] };
     return { text:'قبل از شروع، یک نمونهٔ کوچک بساز.', chips:HELP_CHIPS };
   }
-  if (has(q, ['چسب','glue'])) { const f = c.f || findFamilyInQuery(q); if (f) return { text: GLUE[f.id] || 'چسب مایع', chips:['زمان خشک شدن'] }; return { text:'کدام رشته؟', chips:FAMILIES.slice(0, 6).map(f => f.name) }; }
-  if (has(q, ['خشک','زمان خشک'])) { const f = c.f || findFamilyInQuery(q); if (f) return { text:'زمان خشک «' + f.name + '»:\n' + (DRY[f.id] || '۲۴ ساعت.') }; return { text:'کدام رشته؟', chips:FAMILIES.slice(0, 6).map(f => f.name) }; }
-  if (has(q, ['رنگ','نقاشی','قلم مو'])) return { text:'رنگ را لایه‌لایه بزن. بین لایه‌ها ۳۰ دقیقه صبر کن.', chips:['نقاشی روی سنگ و شیشه'] };
-  if (has(q, ['پیشرفت','چقدر جلو','چند تا کردم','کارنامه'])) { const d = totalDone(); const pct = Math.round(d / TOTAL_LESSONS * 100); return { text:'تا اینجا ' + faNum(d) + ' درس از ' + faNum(TOTAL_LESSONS) + ' را کامل کرده‌ای (' + faNum(pct) + '٪).', chips:HELP_CHIPS, action:{ label:'دیدن پیشرفت', go:'progress' } }; }
-  if (has(q, ['چی بسازم','چه بسازم','پیشنهاد بده','انتخاب کن'])) { const rec = recommendId() || ALL_IDS[0]; const u = unid(rec), f2 = famById(u.f); return { text:'پیشنهاد: «' + f2.objects[u.oi] + '» از ' + f2.name + '.', chips:['مواد لازم چیه؟'], action:{ label:'برو', go:'lesson:' + rec } }; }
-  if (has(q, ['بچه','کودک'])) return { text:'برای کودکان: کاغذ، نمد، سنگ.', chips:['کاغذ و اوریگامی','نمد'], action:{ label:'کاغذ و اوریگامی', go:'fam:paper' } };
-  if (has(q, ['هدیه','کادو'])) return { text:'سبک «همراه با بسته‌بندی هدیه» را انتخاب کن.', chips:['چرم‌دوزی','نمد','سفالگری'] };
-  if (has(q, ['خراب','نشد','اشتباه','پاره شد','شکست'])) { const f = c.f || findFamilyInQuery(q); if (f) return { text:'نگران نباش.\n' + (FIX[f.id] || 'از آخرین مرحله شروع کن.'), chips:['مرحلهٔ بعد چیه؟'] }; return { text:'کدام رشته؟', chips:['سفالگری','چرم‌دوزی'] }; }
+  if (has(q, ['پیشرفت','چقدر جلو','چند تا کردم'])) { const d = totalDone(); const pct = Math.round(d / ALL_IDS.length * 100); return { text:'تا اینجا ' + faNum(d) + ' درس را کامل کرده‌ای (' + faNum(pct) + '٪).', chips:HELP_CHIPS, action:{ label:'دیدن پیشرفت', go:'progress' } }; }
+  if (has(q, ['چی بسازم','پیشنهاد بده'])) { const rec = recommendId() || ALL_IDS[0]; const u = unid(rec), f2 = famById(u.f); return { text:'پیشنهاد: «' + f2.objects[u.oi] + '» از ' + f2.name + '.', chips:['مواد لازم چیه؟'], action:{ label:'برو', go:'lesson:' + rec } }; }
+  if (has(q, ['خراب','نشد','اشتباه','پاره شد','شکست'])) { return { text:'نگران نباش، این بخشی از یادگیری است. دوباره از آخرین مرحلهٔ سالم شروع کن.', chips:['مرحلهٔ بعد چیه؟'] }; }
   if (has(q, ['خسته','حوصله','بیخیال'])) return { text:'یک قدم کوچک بردار: فقط مرحلهٔ بعد.', chips:['مرحلهٔ بعد چیه؟'] };
-  if (has(q, ['پاک کن','از اول','ریست'])) return { text:'داخل هر درس دکمهٔ پاک‌کردن هست.', chips:['پیشرفت'] };
-  if (has(q, ['عکس','تصویر','آپلود','مدیریت'])) return { text:'در مرورگر #/admin را باز کن و رمز را بزن.', chips:['از کجا شروع کنم؟'] };
-  const fq = findFamilyInQuery(q); if (fq) return { text:'«' + fq.name + '»\nمواد: ' + fq.mats + '\n⏱ ' + faNum(fq.mins) + ' دقیقه', chips:['مواد لازم چیه؟','از کجا شروع کنم؟'], action:{ label:'برو به ' + fq.name, go:'fam:' + fq.id } };
+  if (has(q, ['عکس','تصویر','آپلود','مدیریت'])) return { text:'برای مدیریت، با اکانت مدیر وارد شو و به بخش #/admin برو.', chips:['از کجا شروع کنم؟'] };
+  const fq = findFamilyInQuery(q); if (fq) return { text:'«' + fq.name + '»\nمواد: ' + fq.mats, chips:['مواد لازم چیه؟','از کجا شروع کنم؟'], action:{ label:'برو به ' + fq.name, go:'fam:' + fq.id } };
   const oq = findObjectInQuery(q); if (oq) return { text:'«' + oq.f.objects[oq.oi] + '» از ' + oq.f.name + '.', chips:['مواد لازم چیه؟'], action:{ label:'برو', go:'obj:' + oq.f.id + '|' + oq.oi } };
-  const rec = recommendId(); return { text:'متوجه نشدم.\n' + contextLine() + '\n\nمی‌توانی بپرسی: «مواد لازم چیه؟» یا «مرحلهٔ بعد چیه؟»', chips:HELP_CHIPS, action: rec ? { label:'شروع پیشنهادی', go:'lesson:' + rec } : null };
+  return { text:'متوجه نشدم.\n' + contextLine() + '\n\nمی‌توانی بپرسی: «مواد لازم چیه؟» یا «مرحلهٔ بعد چیه؟»', chips:HELP_CHIPS };
 }
 
 function lessonImage(color, label) {
@@ -606,17 +517,17 @@ function viewHome() {
   const done = totalDone(); const rec = recommendId(); let recBlock = '';
   if (rec) { const u = unid(rec), f = famById(u.f); recBlock = '<div class="rec"><div class="rec-txt"><span class="rec-k">پیشنهاد راهنما</span><b>' + esc(f.objects[u.oi]) + '</b><small>' + esc(f.name) + ' · ' + esc(VARIATIONS[u.vi]) + '</small></div><button class="btn primary" data-go="lesson:' + rec + '">شروع</button></div>'; }
   let fams = '';
-  FAMILIES.forEach(f => { const d = famDone(f.id), tot = famTotal(f.id), pct = Math.round(d / tot * 100); fams += '<button class="fam" data-go="fam:' + f.id + '"><span class="tile" style="background:' + f.c + '">' + esc(f.glyph) + '</span><b>' + esc(f.name) + '</b><span class="meta">' + faNum(d) + ' / ' + faNum(tot) + ' درس</span><span class="bar"><i style="width:' + pct + '%"></i></span></button>'; });
-  return '<section class="hero"><div><h1>فُنَر</h1><p>کاردستی را قدم‌به‌قدم یاد بگیر، با دست بساز، و پیشرفتت را ببین. راهنمای هوشمند فُنَر در تمام مسیر کنارت است.</p><div class="stats"><span class="stat"><b>' + faNum(TOTAL_LESSONS) + '</b><span>درس</span></span><span class="stat"><b>' + faNum(FAMILIES.length) + '</b><span>رشته</span></span><span class="stat"><b>' + faNum(done) + '</b><span>درس کامل‌شده</span></span></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><g fill="none" stroke-width="1.6" stroke="#164C6E"><polygon points="110,6 134,82 214,82 148,126 172,202 110,158 48,202 72,126 6,82 86,82"/><circle cx="110" cy="110" r="62"/></g><g fill="#B98314" opacity=".9"><circle cx="110" cy="6" r="3.2"/><circle cx="134" cy="82" r="3.2"/><circle cx="214" cy="82" r="3.2"/><circle cx="148" cy="126" r="3.2"/><circle cx="172" cy="202" r="3.2"/><circle cx="110" cy="158" r="3.2"/><circle cx="48" cy="202" r="3.2"/><circle cx="72" cy="126" r="3.2"/><circle cx="6" cy="82" r="3.2"/><circle cx="86" cy="82" r="3.2"/></g><g fill="none" stroke-width="1.6" stroke="#164C6E"><polygon points="110,86 117,108 141,108 121,122 128,144 110,130 92,144 99,122 79,108 103,108"/><circle cx="110" cy="110" r="7" fill="#164C6E" opacity=".85"/></g></svg></div></section>' + recBlock + '<div class="search"><input id="q" type="search" autocomplete="off" placeholder="جستجوی کاردستی، قطعه یا رشته…" aria-label="جستجو"></div><div class="sec-head"><h2>خانواده‌های کاردستی</h2><span class="hint">۱۲ × ۱۲ × ۷</span></div><div class="fams">' + fams + '</div>';
+  APP_DATA.families.forEach(f => { const d = famDone(f.id), tot = famTotal(f.id), pct = Math.round(d / tot * 100); fams += '<button class="fam" data-go="fam:' + f.id + '"><span class="tile" style="background:' + f.c + '">' + esc(f.glyph) + '</span><b>' + esc(f.name) + '</b><span class="meta">' + faNum(d) + ' / ' + faNum(tot) + ' درس</span><span class="bar"><i style="width:' + pct + '%"></i></span></button>'; });
+  return '<section class="hero"><div><h1>فُنَر</h1><p>کاردستی را قدم‌به‌قدم یاد بگیر، با دست بساز، و پیشرفتت را ببین. راهنمای هوشمند فُنَر در تمام مسیر کنارت است.</p><div class="stats"><span class="stat"><b>' + faNum(ALL_IDS.length) + '</b><span>درس</span></span><span class="stat"><b>' + faNum(APP_DATA.families.length) + '</b><span>رشته</span></span><span class="stat"><b>' + faNum(done) + '</b><span>درس کامل‌شده</span></span></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><g fill="none" stroke-width="1.6" stroke="#164C6E"><polygon points="110,6 134,82 214,82 148,126 172,202 110,158 48,202 72,126 6,82 86,82"/><circle cx="110" cy="110" r="62"/></g><g fill="#B98314" opacity=".9"><circle cx="110" cy="6" r="3.2"/><circle cx="134" cy="82" r="3.2"/><circle cx="214" cy="82" r="3.2"/><circle cx="148" cy="126" r="3.2"/><circle cx="172" cy="202" r="3.2"/><circle cx="110" cy="158" r="3.2"/><circle cx="48" cy="202" r="3.2"/><circle cx="72" cy="126" r="3.2"/><circle cx="6" cy="82" r="3.2"/><circle cx="86" cy="82" r="3.2"/></g><g fill="none" stroke-width="1.6" stroke="#164C6E"><polygon points="110,86 117,108 141,108 121,122 128,144 110,130 92,144 99,122 79,108 103,108"/><circle cx="110" cy="110" r="7" fill="#164C6E" opacity=".85"/></g></svg></div></section>' + recBlock + '<div class="search"><input id="q" type="search" autocomplete="off" placeholder="جستجوی کاردستی، قطعه یا رشته…" aria-label="جستجو"></div><div class="sec-head"><h2>خانواده‌های کاردستی</h2><span class="hint">' + faNum(APP_DATA.families.length) + ' × ۱۲ × ۷</span></div><div class="fams">' + fams + '</div>';
 }
 function resultsHtml(q) {
   if (!q.trim()) return '<p class="empty">نام یک کاردستی یا رشته را بنویس.</p>';
   const needle = norm(q); const hits = [];
-  for (const f of FAMILIES) f.objects.forEach((o, oi) => VARIATIONS.forEach((v, vi) => { const hay = norm(o + ' ' + v + ' ' + f.name); if (hay.includes(needle)) hits.push({ f, oi, vi, o, v, id: lid(f.id, oi, vi) }); }));
+  for (const f of APP_DATA.families) f.objects.forEach((o, oi) => VARIATIONS.forEach((v, vi) => { const hay = norm(o + ' ' + v + ' ' + f.name); if (hay.includes(needle)) hits.push({ f, oi, vi, o, v, id: lid(f.id, oi, vi) }); }));
   if (!hits.length) return '<p class="empty">چیزی پیدا نشد.</p>';
   return '<div class="results">' + hits.slice(0, 60).map(h => '<button class="res" data-go="lesson:' + h.id + '"><span><b>' + esc(h.o) + '</b><small>' + esc(h.f.name) + ' · ' + esc(h.v) + '</small></span>' + (isDone(h.id) ? '<span class="tag lapis">تمام</span>' : '') + '</button>').join('') + '</div>';
 }
-function viewSearch() { return '<div class="sec-head"><h2>جستجو</h2><span class="hint" id="hits"></span></div><div class="search"><input id="q" type="search" autocomplete="off" placeholder="جستجوی کاردستی، قطعه یا رشته…" value="' + esc(state.q) + '" aria-label="جستجو"></div><div id="results">' + resultsHtml(state.q) + '</div>'; }
+function viewSearch() { return '<div class="sec-head"><h2>جستجو</h2><span class="hint" id="hits"></span></div><div class="search"><input id="q" type="search" autocomplete="off" placeholder="جستجوی کاردستی…" value="' + esc(state.q) + '" aria-label="جستجو"></div><div id="results">' + resultsHtml(state.q) + '</div>'; }
 function viewFamily(fid) {
   const f = famById(fid); if (!f) return '<p class="empty">این رشته پیدا نشد.</p>';
   let chips = '';
@@ -641,30 +552,159 @@ function viewLesson(fid, oi, vi) {
   list.forEach((s, i) => { const done = states[i]; lis += '<li class="step' + (done ? ' done' : '') + '"><span class="n" aria-hidden="true">' + (done ? '✓' : faNum(i + 1)) + '</span><div><p>' + esc(s) + '</p><button class="tick" data-act="tick" data-id="' + id + '" data-i="' + i + '">' + (done ? 'انجام شد ✓' : 'این مرحله را انجام دادم') + '</button></div></li>'; });
   const banner = complete ? '<div class="done-banner"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#1A7A73" stroke-width="2.5"/><path d="m13 22 6.5 7L31 15" fill="none" stroke="#1A7A73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><p>آفرین! این درس کامل شد.</p></div>' : '';
   const nx = nextAfter(id); const nextBtn = (complete && nx) ? '<button class="btn primary" data-go="lesson:' + nx + '">درس بعدی ←</button>' : '';
-  return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><button data-go="fam:' + fid + '">' + esc(f.name) + '</button><span>›</span><button data-go="obj:' + fid + '|' + oi + '">' + esc(obj) + '</button></div>' + imgTag(fid, oi, f, obj, 'lesson-img', obj) + '<h1 class="lesson-title">' + esc(obj) + '</h1><p style="margin:0 0 8px;color:var(--ink2)">' + esc(vari) + '</p><div class="lesson-sub"><span class="tag lapis">درس ' + faNum(oi + 1) + ' از ' + faNum(f.objects.length) + '</span><span class="tag">' + LEVELS[f.level - 1] + '</span><span class="tag gold">' + faNum(f.mins) + ' دقیقه</span></div><div class="panel"><div class="pbar"><i style="width:' + (p / tot * 100) + '%"></i></div><div class="pmeta"><span>' + faNum(p) + ' / ' + faNum(tot) + ' مرحله</span><span>' + faNum(Math.round(p / tot * 100)) + '٪</span></div></div><div class="panel"><h3>مواد و ابزار</h3><p>' + esc(f.mats) + '</p></div><div class="panel tip"><h3>نکتهٔ استاد</h3><p>' + esc(f.tip) + '</p></div><div class="sec-head"><h2>مراحل کار</h2><span class="hint">' + faNum(tot) + ' مرحله</span></div><ol class="steps">' + lis + '</ol>' + banner + '<div class="navrow"><button class="btn ghost" data-go="obj:' + fid + '|' + oi + '">← بازگشت</button>' + nextBtn + (p > 0 ? '<button class="btn ghost" data-act="reset" data-id="' + id + '">پاک‌کردن پیشرفت این درس</button>' : '') + '</div>';
+  
+  const commentSection = `
+    <div class="comments-section">
+      <h3 style="margin-top:0;">نظرات و تجربه‌ها</h3>
+      <div id="comments-list-${id}"><p style="font-size:.85rem;color:var(--ink2)">در حال بارگذاری...</p></div>
+      <div class="comment-form">
+        <input type="text" id="comment-input-${id}" placeholder="تجربه‌ات را بنویس..." maxlength="300">
+        <button data-act="submitComment" data-id="${id}">ارسال</button>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => { if(window.loadComments) window.loadComments(id); }, 100);
+
+  return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><button data-go="fam:' + fid + '">' + esc(f.name) + '</button><span>›</span><button data-go="obj:' + fid + '|' + oi + '">' + esc(obj) + '</button></div>' + imgTag(fid, oi, f, obj, 'lesson-img', obj) + '<h1 class="lesson-title">' + esc(obj) + '</h1><p style="margin:0 0 8px;color:var(--ink2)">' + esc(vari) + '</p><div class="lesson-sub"><span class="tag lapis">درس ' + faNum(oi + 1) + ' از ' + faNum(f.objects.length) + '</span><span class="tag">' + LEVELS[f.level - 1] + '</span><span class="tag gold">' + faNum(f.mins) + ' دقیقه</span></div><div class="panel"><div class="pbar"><i style="width:' + (p / tot * 100) + '%"></i></div><div class="pmeta"><span>' + faNum(p) + ' / ' + faNum(tot) + ' مرحله</span><span>' + faNum(Math.round(p / tot * 100)) + '٪</span></div></div><div class="panel"><h3>مواد و ابزار</h3><p>' + esc(f.mats) + '</p></div><div class="panel tip"><h3>نکتهٔ استاد</h3><p>' + esc(f.tip) + '</p></div><div class="sec-head"><h2>مراحل کار</h2><span class="hint">' + faNum(tot) + ' مرحله</span></div><ol class="steps">' + lis + '</ol>' + banner + commentSection + '<div class="navrow"><button class="btn ghost" data-go="obj:' + fid + '|' + oi + '">← بازگشت</button>' + nextBtn + (p > 0 ? '<button class="btn ghost" data-act="reset" data-id="' + id + '">پاک‌کردن پیشرفت این درس</button>' : '') + '</div>';
 }
 function viewProgress() {
   const done = totalDone(); let rows = '';
-  FAMILIES.forEach(f => { const d = famDone(f.id), tot = famTotal(f.id); if (!d) return; rows += '<button class="row" data-go="fam:' + f.id + '"><span class="tile" style="width:34px;height:34px;border-radius:9px;font-size:.9rem;background:' + f.c + '">' + esc(f.glyph) + '</span><b>' + esc(f.name) + '</b><span class="cnt">' + faNum(d) + '/' + faNum(tot) + '</span><span class="bar"><i style="width:' + (d / tot * 100) + '%"></i></span></button>'; });
-  return '<div class="sec-head"><h2>پیشرفت تو</h2><span class="hint">' + faNum(done) + ' / ' + faNum(TOTAL_LESSONS) + '</span></div><div class="panel"><div class="pbar"><i style="width:' + (done / TOTAL_LESSONS * 100) + '%"></i></div><div class="pmeta"><span>' + faNum(done) + ' درس کامل‌شده</span><span>' + faNum(Math.round(done / TOTAL_LESSONS * 100)) + '٪</span></div></div>' + (rows ? '<div class="rows">' + rows + '</div>' : '<p class="empty">هنوز درسی شروع نکرده‌ای.</p>') + (done > 0 ? '<div class="navrow"><button class="btn ghost" data-act="resetAll">پاک‌کردن کل پیشرفت</button></div>' : '');
+  APP_DATA.families.forEach(f => { const d = famDone(f.id), tot = famTotal(f.id); if (!d) return; rows += '<button class="row" data-go="fam:' + f.id + '"><span class="tile" style="width:34px;height:34px;border-radius:9px;font-size:.9rem;background:' + f.c + '">' + esc(f.glyph) + '</span><b>' + esc(f.name) + '</b><span class="cnt">' + faNum(d) + '/' + faNum(tot) + '</span><span class="bar"><i style="width:' + (d / tot * 100) + '%"></i></span></button>'; });
+  return '<div class="sec-head"><h2>پیشرفت تو</h2><span class="hint">' + faNum(done) + ' / ' + faNum(ALL_IDS.length) + '</span></div><div class="panel"><div class="pbar"><i style="width:' + (done / ALL_IDS.length * 100) + '%"></i></div><div class="pmeta"><span>' + faNum(done) + ' درس کامل‌شده</span><span>' + faNum(Math.round(done / ALL_IDS.length * 100)) + '٪</span></div></div>' + (rows ? '<div class="rows">' + rows + '</div>' : '<p class="empty">هنوز درسی شروع نکرده‌ای.</p>') + (done > 0 ? '<div class="navrow"><button class="btn ghost" data-act="resetAll">پاک‌کردن کل پیشرفت</button></div>' : '');
 }
+
+// ==========================================
+// پنل مدیریت (CMS)
+// ==========================================
+let adminTab = 'dashboard';
+
 function viewAdmin() {
-  if (!isAdmin()) return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>مدیریت</span></div><div class="panel"><h3>پنل مدیریت</h3><p>برای ورود، رمز مدیریت را وارد کن.</p><div class="navrow"><button class="btn primary" data-act="adminLogin">ورود</button></div></div>';
-  const count = imageCount(); const total = FAMILIES.reduce((s, f) => s + f.objects.length, 0);
-  let html = '<div class="admin-head"><h2>مدیریت تصاویر</h2><span class="admin-stat">' + faNum(count) + ' / ' + faNum(total) + '</span><button class="btn small ghost" data-act="adminLogout">خروج</button></div><div class="panel tip"><p><b>راهنما:</b> برای هر قطعه یک عکس آپلود کن. تصاویر روی همین گوشی ذخیره می‌شوند و در درس‌ها نمایش داده می‌شوند.</p></div>';
-  FAMILIES.forEach(f => {
-    html += '<div class="sec-head"><h2>' + esc(f.name) + '</h2><span class="hint">' + faNum(f.objects.length) + ' قطعه</span></div><div class="admin-grid">';
-    f.objects.forEach((o, oi) => {
-      const key = imgKey(f.id, oi); const local = ImageStore.get(key);
-      html += '<div class="admin-card">' + (local ? '<img class="thumb" src="' + local + '" alt="">' : '<div class="ph">بدون عکس</div>') + '<b>' + esc(o) + '</b><div class="admin-btns"><button class="primary" data-act="uploadImg" data-fid="' + f.id + '" data-oi="' + oi + '">📷 آپلود</button>' + (local ? '<a href="' + local + '" download="' + f.id + '-' + oi + '.jpg" title="دانلود">⬇</a><button class="danger" data-act="removeImg" data-fid="' + f.id + '" data-oi="' + oi + '" title="حذف">🗑</button>' : '') + '</div></div>';
+  if (!window.currentUser || window.currentUser.email !== ADMIN_EMAIL) {
+    return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>مدیریت</span></div><div class="panel"><h3>عدم دسترسی</h3><p>شما با ایمیل مدیر وارد نشده‌اید. لطفاً ابتدا از بالای صفحه با اکانت گوگل مدیر وارد شوید.</p><div class="navrow"><button class="btn primary" data-go="home">بازگشت</button></div></div>';
+  }
+
+  // اگر ادمین احراز هویت شده اما سشن پین باز نیست
+  if (!ADMIN_SESSION) {
+    return `
+      <div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>مدیریت</span></div>
+      <div class="panel">
+        <h3>ورود به پنل مدیریت</h3>
+        <p>برای امنیت بیشتر، لطفاً رمز عبور (PIN) خود را وارد کنید.</p>
+        <div class="admin-login-form">
+          <input type="password" id="adminPinInput" placeholder="رمز ۴ رقمی" maxlength="4" style="text-align:center;font-size:1.2rem;letter-spacing:5px">
+          <button data-act="verifyPin">ورود به پنل</button>
+          <button data-act="forgotPin" style="background:transparent;color:var(--madder);font-size:0.8rem;margin-top:5px;text-decoration:underline;border:none;">رمز را فراموش کردم</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // اگر ادمین لاگین است، پنل کامل را نشان بده
+  const totalUsers = 'N/A'; // از دیتابیس می‌توان گرفت
+  const totalComments = 0; // از دیتابیس می‌توان گرفت
+  
+  let contentHtml = '';
+  
+  if (adminTab === 'dashboard') {
+    contentHtml = `
+      <div class="panel">
+        <h3>داشبورد مدیریت</h3>
+        <p>خوش آمدید. از تب‌های بالا برای مدیریت بخش‌های مختلف استفاده کنید.</p>
+        <div class="stats" style="margin-top:15px;">
+          <span class="stat"><b>${faNum(ALL_IDS.length)}</b><span>کل درس‌ها</span></span>
+          <span class="stat"><b>${faNum(imageCount())}</b><span>تصاویر آپلود شده</span></span>
+        </div>
+      </div>
+    `;
+  } 
+  else if (adminTab === 'images') {
+    contentHtml = `<div class="panel tip"><p><b>راهنما:</b> برای هر قطعه یک عکس آپلود کنید. تصاویر روی این مرورگر ذخیره می‌شوند.</p></div>`;
+    APP_DATA.families.forEach(f => {
+      contentHtml += '<div class="sec-head"><h2>' + esc(f.name) + '</h2></div><div class="admin-grid">';
+      f.objects.forEach((o, oi) => {
+        const key = imgKey(f.id, oi); const local = ImageStore.get(key);
+        contentHtml += '<div class="admin-card">' + (local ? '<img class="thumb" src="' + local + '" alt="">' : '<div class="ph">بدون عکس</div>') + '<b>' + esc(o) + '</b><div class="admin-btns"><button class="primary" data-act="uploadImg" data-fid="' + f.id + '" data-oi="' + oi + '">📷 آپلود</button>' + (local ? '<button class="danger" data-act="removeImg" data-fid="' + f.id + '" data-oi="' + oi + '">🗑</button>' : '') + '</div></div>';
+      });
+      contentHtml += '</div>';
     });
-    html += '</div>';
-  });
-  return html;
+  }
+  else if (adminTab === 'comments') {
+    contentHtml = `
+      <div class="panel">
+        <h3>مدیریت نظرات کاربران</h3>
+        <div id="admin-comments-list"><p>در حال بارگذاری نظرات از دیتابیس...</p></div>
+      </div>
+    `;
+    setTimeout(() => { if(window.loadAllComments) window.loadAllComments(); }, 100);
+  }
+  else if (adminTab === 'settings') {
+    contentHtml = `
+      <div class="panel">
+        <h3>تنظیمات برنامه</h3>
+        <div class="admin-input-group"><label>لینک وب‌سایت</label><input type="text" id="setWebLink" value="${esc(APP_DATA.settings.webLink || '')}"></div>
+        <div class="admin-input-group"><label>لینک اینستاگرام</label><input type="text" id="setInstaLink" value="${esc(APP_DATA.settings.instaLink || '')}"></div>
+        <button class="admin-save-btn" data-act="saveSettings">ذخیره تغییرات</button>
+      </div>
+    `;
+  }
+  else if (adminTab === 'security') {
+    contentHtml = `
+      <div class="panel">
+        <h3>تغییر رمز عبور (PIN)</h3>
+        <div class="admin-input-group"><label>رمز جدید (۴ رقمی)</label><input type="password" id="newPinInput" maxlength="4" placeholder="****"></div>
+        <button class="admin-save-btn" data-act="changePin">ذخیره رمز جدید</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="admin-head">
+      <h2>پنل مدیریت فُنَر</h2>
+      <span class="admin-stat">${window.currentUser.displayName}</span>
+      <button class="btn small ghost" data-act="adminLogout">خروج</button>
+    </div>
+    <div class="admin-tabs">
+      <div class="admin-tab ${adminTab === 'dashboard' ? 'active' : ''}" data-act="adminTab" data-tab="dashboard">داشبورد</div>
+      <div class="admin-tab ${adminTab === 'images' ? 'active' : ''}" data-act="adminTab" data-tab="images">مدیریت تصاویر</div>
+      <div class="admin-tab ${adminTab === 'comments' ? 'active' : ''}" data-act="adminTab" data-tab="comments">نظرات</div>
+      <div class="admin-tab ${adminTab === 'settings' ? 'active' : ''}" data-act="adminTab" data-tab="settings">تنظیمات لینک‌ها</div>
+      <div class="admin-tab ${adminTab === 'security' ? 'active' : ''}" data-act="adminTab" data-tab="security">امنیت</div>
+    </div>
+    <div class="admin-content active">
+      ${contentHtml}
+    </div>
+  `;
 }
+
+// رندر فوتر به صورت داینامیک
+function renderFooter() {
+  const footer = document.getElementById('app-footer');
+  if (!footer) return;
+  const web = APP_DATA.settings.webLink || '#';
+  const insta = APP_DATA.settings.instaLink || '#';
+  footer.innerHTML = `
+    <p style="margin:0">فُنَر · ۱۲ رشته · ۱۴۴ قطعه · ۷ سبک ساخت · ۱۰۰۸ درس</p>
+    <div class="social-links">
+      <a href="${esc(web)}" target="_blank" rel="noopener noreferrer" class="social-link web">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+        وب‌سایت ما
+      </a>
+      <a href="${esc(insta)}" target="_blank" rel="noopener noreferrer" class="social-link insta">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        اینستاگرام
+      </a>
+    </div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+      <p style="margin:0"><strong>سازنده و طراح:</strong> سید ابراهیم خیبرگیر</p>
+      <p style="margin:4px 0 0;font-family:var(--mono)">۰۹۱۶۰۰۵۴۱۳۷</p>
+    </div>
+  `;
+}
+
 function hintFor() {
   const c = ctx();
-  if (state.view === 'admin') return isAdmin() ? 'حالت مدیریت فعال است.' : 'برای ورود به پنل مدیریت، رمز را وارد کن.';
+  if (state.view === 'admin') return 'در پنل مدیریت هستی.';
   if (state.view === 'home') return totalDone() > 0 ? 'تا حالا ' + faNum(totalDone()) + ' درس را کامل کرده‌ای.' : 'برای شروع، یکی از ۱۲ رشته را انتخاب کن.';
   if (state.view === 'family' && c.f) return 'در ' + c.f.name + ' ' + faNum(c.f.objects.length) + ' قطعه داری.';
   if (state.view === 'object' && c.obj) return 'برای «' + c.obj + '» سبک ساخت را انتخاب کن.';
@@ -691,6 +731,7 @@ function goTo(token) {
   else if (token.startsWith('fam:')) location.hash = '#/f/' + token.slice(4);
   else if (token.startsWith('obj:')) { const [f, oi] = token.slice(4).split('|'); location.hash = '#/f/' + f + '/' + oi; }
   else if (token.startsWith('lesson:')) { location.hash = idToHash(token.slice(7)); }
+  else if (token === 'admin') location.hash = '#/admin';
 }
 function render() {
   const app = document.getElementById('app'); let html = '';
@@ -707,6 +748,7 @@ function render() {
       else { state.q = val; state.view = 'search'; location.hash = '#/search'; render(); const nq = document.getElementById('q'); if (nq) { nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); } }
     });
   }
+  renderFooter();
 }
 const chatEl = document.getElementById('chat'); const chipsEl = document.getElementById('chipsRow');
 function renderChat() { chatEl.innerHTML = chat.map(m => { let inner = esc(m.text); if (m.action && m.action.label) inner += '<br><button class="act" data-go="' + esc(m.action.go) + '">' + esc(m.action.label) + '</button>'; return '<div class="msg ' + (m.role === 'me' ? 'me' : 'bot') + '">' + inner + '</div>'; }).join(''); chatEl.scrollTop = chatEl.scrollHeight; }
@@ -717,18 +759,103 @@ function hideTyping() { const d = document.getElementById('typing'); if (d) d.re
 function askBot(text) { const clean = (text || '').trim(); if (clean) pushMsg('me', clean); showTyping(); renderChips(['در حال فکر کردن…']); setTimeout(() => { hideTyping(); const r = answer(clean); pushMsg('bot', r.text, r); renderChips(r.chips); }, 340); }
 function openSheet() { sheetOpen = true; document.getElementById('sheet').classList.add('open'); document.getElementById('scrim').classList.add('on'); document.getElementById('orb').setAttribute('aria-expanded', 'true'); if (!chat.length) { const r = answer(''); pushMsg('bot', r.text, r); renderChips(r.chips); } else { renderChat(); renderChips(chatChips); } setTimeout(() => document.getElementById('ask').focus({ preventScroll: true }), 260); }
 function closeSheet() { sheetOpen = false; document.getElementById('sheet').classList.remove('open'); document.getElementById('scrim').classList.remove('on'); document.getElementById('orb').setAttribute('aria-expanded', 'false'); }
+
 document.addEventListener('click', e => {
   const goEl = e.target.closest('[data-go]'); if (goEl) { if (goEl.tagName === 'A') e.preventDefault(); goTo(goEl.dataset.go); if (window.innerWidth < 820) closeSheet(); return; }
   const chip = e.target.closest('[data-chip]'); if (chip) { askBot(chip.dataset.chip); return; }
   const actEl = e.target.closest('[data-act]'); if (!actEl) return; const act = actEl.dataset.act;
+  
   if (act === 'tick') { const id = actEl.dataset.id, i = Number(actEl.dataset.i); toggleStep(id, i); const y = window.scrollY; render(); window.scrollTo(0, y); const btn = document.querySelector('[data-act="tick"][data-id="' + id + '"][data-i="' + i + '"]'); if (btn) btn.focus({ preventScroll: true }); return; }
   if (act === 'reset') { if (confirm('پیشرفت این درس پاک شود؟')) { resetLesson(actEl.dataset.id); render(); pushMsg('bot', 'پیشرفت این درس پاک شد.'); renderChips(['از کجا شروع کنم؟','مواد لازم چیه؟']); } return; }
-  if (act === 'resetAll') { if (confirm('کل پیشرفت پاک شود؟')) { progress = {}; STORE.set('funar.progress.v1', progress); render(); } return; }
-  if (act === 'adminLogin') { adminLogin(); return; }
-  if (act === 'adminLogout') { adminLogout(); return; }
+  if (act === 'resetAll') { if (confirm('کل پیشرفت پاک شود؟')) { progress = {}; STORE.set('funar.progress.v1', progress); if (window.saveProgressToCloud) window.saveProgressToCloud(); render(); } return; }
   if (act === 'uploadImg') { const fid = actEl.dataset.fid, oi = Number(actEl.dataset.oi); const input = document.getElementById('imgUploader'); input.value = ''; input.onchange = async ev => { const file = ev.target.files && ev.target.files[0]; if (!file) return; try { const blob = await compressImage(file); await ImageStore.save(imgKey(fid, oi), blob); render(); } catch (err) { alert('خطا: ' + err.message); } }; input.click(); return; }
   if (act === 'removeImg') { if (confirm('این تصویر حذف شود؟')) { ImageStore.remove(imgKey(actEl.dataset.fid, Number(actEl.dataset.oi))).then(() => render()); } return; }
+  
+  if (act === 'submitComment') {
+    const id = actEl.dataset.id;
+    const input = document.getElementById('comment-input-' + id);
+    const text = input.value.trim();
+    if (!text) return;
+    if (!window.submitCommentToCloud) { alert('لطفاً ابتدا وارد حساب کاربری خود شوید.'); return; }
+    actEl.disabled = true; actEl.textContent = 'در حال ارسال...';
+    window.submitCommentToCloud(id, text).then(() => {
+      input.value = '';
+      actEl.disabled = false; actEl.textContent = 'ارسال';
+    }).catch(err => {
+      alert('خطا در ارسال نظر: ' + err.message);
+      actEl.disabled = false; actEl.textContent = 'ارسال';
+    });
+    return;
+  }
+
+  // ------------------------
+  // اکشن‌های پنل ادمین
+  // ------------------------
+  if (act === 'adminTab') {
+    adminTab = actEl.dataset.tab;
+    render();
+    return;
+  }
+  if (act === 'verifyPin') {
+    const pin = document.getElementById('adminPinInput').value;
+    if (pin === APP_DATA.settings.adminPin) {
+      ADMIN_SESSION = true;
+      render();
+    } else {
+      alert('رمز عبور اشتباه است.');
+    }
+    return;
+  }
+  if (act === 'forgotPin') {
+    const lastReset = localStorage.getItem('funar_pin_reset_time');
+    const now = Date.now();
+    if (lastReset && now - Number(lastReset) < 24 * 60 * 60 * 1000) {
+      const hoursLeft = Math.ceil((24 * 60 * 60 * 1000 - (now - Number(lastReset))) / (60 * 60 * 1000));
+      alert('شما تنها یک بار در ۲۴ ساعت می‌توانید درخواست بازیابی دهید. لطفاً ' + hoursLeft + ' ساعت دیگر تلاش کنید.');
+      return;
+    }
+    
+    // ارسال ایمیل بازیابی از طریق Firebase Auth (اگر کاربری با ایمیل/پسورد ثبت شده باشد)
+    if (window.sendResetEmail) {
+      window.sendResetEmail(ADMIN_EMAIL).then(() => {
+        localStorage.setItem('funar_pin_reset_time', now);
+        alert('لینک بازیابی رمز به ایمیل شما ارسال شد. (محدودیت: هر ۲۴ ساعت یک بار)');
+      }).catch(err => alert('خطا در ارسال ایمیل: ' + err.message));
+    }
+    return;
+  }
+  if (act === 'adminLogout') {
+    ADMIN_SESSION = false;
+    location.hash = '#/';
+    return;
+  }
+  if (act === 'changePin') {
+    const newPin = document.getElementById('newPinInput').value;
+    if (newPin.length === 4 && !isNaN(newPin)) {
+      if (window.saveSettingsToCloud) {
+        window.saveSettingsToCloud({ ...APP_DATA.settings, adminPin: newPin }).then(() => {
+          alert('رمز عبور با موفقیت تغییر کرد.');
+          render();
+        });
+      }
+    } else {
+      alert('رمز باید ۴ رقم عددی باشد.');
+    }
+    return;
+  }
+  if (act === 'saveSettings') {
+    const web = document.getElementById('setWebLink').value;
+    const insta = document.getElementById('setInstaLink').value;
+    if (window.saveSettingsToCloud) {
+      window.saveSettingsToCloud({ ...APP_DATA.settings, webLink: web, instaLink: insta }).then(() => {
+        alert('تنظیمات با موفقیت ذخیره شد.');
+        renderFooter();
+      });
+    }
+    return;
+  }
 });
+
 document.getElementById('orb').addEventListener('click', () => sheetOpen ? closeSheet() : openSheet());
 document.getElementById('sheetClose').addEventListener('click', closeSheet);
 document.getElementById('scrim').addEventListener('click', closeSheet);
@@ -736,6 +863,7 @@ document.getElementById('tipAsk').addEventListener('click', () => { openSheet();
 document.getElementById('composer').addEventListener('submit', e => { e.preventDefault(); const input = document.getElementById('ask'); const v = input.value; if (!v.trim()) return; input.value = ''; askBot(v); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
 window.addEventListener('hashchange', () => { state = parseHash(); window.scrollTo({ top: 0, behavior: 'auto' }); render(); });
+
 ImageStore.init().then(() => {
   state = parseHash(); render();
   const FIRST = 'funar.welcomed.v1';
@@ -744,12 +872,12 @@ ImageStore.init().then(() => {
 </script>
 
 <!-- =========================================================
-     بخش دوم: کدهای فایربیس (ورود با گوگل)
+     بخش دوم: کدهای فایربیس (ورود، دیتابیس و نظرات)
      ========================================================= -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  // برای رفع مشکل خطای موبایل از ریدایرکت استفاده می‌کنیم
-  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, browserLocalPersistence, setPersistence } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, browserLocalPersistence, setPersistence, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, collection, addDoc, query, where, getDocs, orderBy, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAOH3Dg7Fybh72pW8Vn_qhCBufZQhbUfH8",
@@ -762,29 +890,131 @@ ImageStore.init().then(() => {
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
-  
-  // تنظیم حافظه محلی برای جلوگیری از خطاهای گم شدن state
-  setPersistence(auth, browserLocalPersistence);
+  const db = getFirestore(app);
 
+  setPersistence(auth, browserLocalPersistence);
   const provider = new GoogleAuthProvider();
 
-  // تابع ورود با ریدایرکت (برای موبایل بهتر است)
   window.loginWithGoogle = () => {
     signInWithRedirect(auth, provider).catch(e => alert("خطا در ورود: " + e.message));
   };
 
-  // بررسی نتیجه ریدایرکت بعد از بازگشت به سایت
-  getRedirectResult(auth).catch((error) => {
-    console.error("Redirect Error:", error.message);
-  });
-
-  // تابع خروج
   window.logoutGoogle = () => {
     signOut(auth).catch(e => console.error(e));
   };
 
-  // نمایش وضعیت کاربر در هدر
-  onAuthStateChanged(auth, (user) => {
+  window.sendResetEmail = (email) => {
+    return sendPasswordResetEmail(auth, email);
+  };
+
+  window.saveProgressToCloud = async () => {
+    if (!auth.currentUser) return;
+    try {
+      const userRef = doc(db, 'users', auth.currentUser.uid);
+      await setDoc(userRef, { progress: window.progress || JSON.parse(localStorage.getItem('funar.progress.v1') || '{}'), updatedAt: new Date() }, { merge: true });
+    } catch (e) {
+      console.error("خطا در ذخیره پیشرفت:", e);
+    }
+  };
+
+  window.submitCommentToCloud = async (lessonId, text) => {
+    if (!auth.currentUser) throw new Error('ابتدا وارد شوید.');
+    const col = collection(db, 'comments');
+    await addDoc(col, {
+      lessonId: lessonId,
+      uid: auth.currentUser.uid,
+      name: auth.currentUser.displayName || 'کاربر',
+      text: text,
+      createdAt: new Date()
+    });
+    window.loadComments(lessonId);
+  };
+
+  window.loadComments = async (lessonId) => {
+    const listEl = document.getElementById('comments-list-' + lessonId);
+    if (!listEl) return;
+    try {
+      const q = query(collection(db, 'comments'), where('lessonId', '==', lessonId), orderBy('createdAt', 'desc'));
+      const snap = await getDocs(q);
+      if (snap.empty) {
+        listEl.innerHTML = '<p style="font-size:.85rem;color:var(--ink2)">هنوز نظری ثبت نشده است.</p>';
+        return;
+      }
+      let html = '';
+      snap.forEach(d => {
+        const c = d.data();
+        html += `<div class="comment-item"><div class="comment-author">${c.name}</div><p class="comment-text">${c.text}</p></div>`;
+      });
+      listEl.innerHTML = html;
+    } catch (e) {
+      listEl.innerHTML = '<p style="font-size:.85rem;color:var(--ink2)">خطا در بارگذاری نظرات.</p>';
+    }
+  };
+
+  // مدیریت نظرات در پنل ادمین
+  window.loadAllComments = async () => {
+    const listEl = document.getElementById('admin-comments-list');
+    if (!listEl) return;
+    try {
+      const q = query(collection(db, 'comments'), orderBy('createdAt', 'desc'));
+      const snap = await getDocs(q);
+      if (snap.empty) {
+        listEl.innerHTML = '<p>هیچ نظری یافت نشد.</p>';
+        return;
+      }
+      let html = '';
+      snap.forEach(d => {
+        const c = d.data();
+        html += `<div class="comment-item" style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="comment-author">${c.name} <small style="color:#888;">(${c.lessonId})</small></div>
+            <p class="comment-text">${c.text}</p>
+          </div>
+          <button class="btn small danger" onclick="window.deleteComment('${d.id}')">حذف</button>
+        </div>`;
+      });
+      listEl.innerHTML = html;
+    } catch (e) {
+      listEl.innerHTML = '<p>خطا در بارگذاری.</p>';
+    }
+  };
+
+  window.deleteComment = async (id) => {
+    if (!confirm('آیا از حذف این نظر مطمئن هستید؟')) return;
+    try {
+      await deleteDoc(doc(db, 'comments', id));
+      window.loadAllComments();
+    } catch (e) {
+      alert('خطا در حذف: ' + e.message);
+    }
+  };
+
+  // ذخیره تنظیمات در دیتابیس
+  window.saveSettingsToCloud = async (settings) => {
+    try {
+      await setDoc(doc(db, 'settings', 'app'), settings, { merge: true });
+      APP_DATA.settings = settings;
+    } catch (e) {
+      alert('خطا در ذخیره تنظیمات: ' + e.message);
+    }
+  };
+
+  // بارگذاری تنظیمات اولیه
+  async function loadSettings() {
+    try {
+      const docRef = doc(db, 'settings', 'app');
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        APP_DATA.settings = { ...APP_DATA.settings, ...docSnap.data() };
+        if (window.render) window.render();
+      }
+    } catch (e) {
+      console.error("خطا در خواندن تنظیمات:", e);
+    }
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    window.currentUser = user;
     const container = document.getElementById('auth-container');
     if (!container) return;
     
@@ -793,12 +1023,31 @@ ImageStore.init().then(() => {
         <span class="auth-user">سلام، ${user.displayName}</span>
         <button onclick="logoutGoogle()" class="auth-logout">خروج</button>
       `;
+      
+      try {
+        const docRef = doc(db, 'users', user.uid);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists() && docSnap.data().progress) {
+          window.progress = docSnap.data().progress;
+          localStorage.setItem('funar.progress.v1', JSON.stringify(window.progress));
+          if (window.render) window.render();
+        }
+      } catch (e) {
+        console.error("خطا در خواندن پیشرفت:", e);
+      }
     } else {
       container.innerHTML = `
         <button onclick="loginWithGoogle()" class="auth-btn">ورود با گوگل</button>
       `;
+      ADMIN_SESSION = false;
+    }
+    
+    if (window.render && ['lesson', 'admin'].includes(window.state?.view)) {
+      window.render();
     }
   });
+
+  loadSettings();
 </script>
 
 </body>
