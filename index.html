@@ -310,6 +310,14 @@ const DEFAULT_FAMILIES = [
 ];
 
 let APP_DATA = { families: JSON.parse(JSON.stringify(DEFAULT_FAMILIES)), settings: { webLink: 'https://persian-mobile-game-uwt6.bolt.host', instaLink: 'https://www.instagram.com/bazaardigital.app?gwpx=MWpiM2lmcHltdGZrNg==', adminPin: '1234' } };
+
+// متغیر ALL_IDS که فراموش شده بود اینجا به درستی تعریف می‌شود
+let ALL_IDS = [];
+function rebuildAllIds() {
+  ALL_IDS = [];
+  APP_DATA.families.forEach(f => f.objects.forEach((_, oi) => VARIATIONS.forEach((_, vi) => ALL_IDS.push(lid(f.id, oi, vi)))));
+}
+
 const faNum = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const famById = id => APP_DATA.families.find(f => f.id === id) || null;
@@ -328,7 +336,7 @@ let chat = STORE.get('funar.chat.v1', []);
 let chatChips = [];
 let sheetOpen = false;
 let state = { view: 'home', fam: null, oi: null, vi: null, q: '' };
-let ADMIN_SESSION = false; // وضعیت ورود به پنل ادمین
+let ADMIN_SESSION = false;
 
 const ImageStore = {
   db: null, cache: new Map(),
@@ -389,7 +397,10 @@ async function compressImage(file, maxSide = 1000, quality = 0.82) {
 }
 const imgKey = (fid, oi) => fid + '|' + oi;
 const customImg = (fid, oi) => ImageStore.get(imgKey(fid, oi));
-const ADMIN_EMAIL = 'sydabrahymkhybrgyr@gmail.com'; // ایمیل مدیریت شما
+const ADMIN_EMAIL = 'sydabrahymkhybrgyr@gmail.com';
+
+// محاسبه مجدد ALL_IDS در زمان اجرا
+rebuildAllIds();
 
 function progOf(id) { const p = progress[id]; return (!p || !Array.isArray(p.s)) ? 0 : p.s.filter(Boolean).length; }
 function isDone(id) { const f = famById(unid(id).f); return f ? progOf(id) === STEPS_OF(f) : false; }
@@ -584,7 +595,6 @@ function viewAdmin() {
     return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>مدیریت</span></div><div class="panel"><h3>عدم دسترسی</h3><p>شما با ایمیل مدیر وارد نشده‌اید. لطفاً ابتدا از بالای صفحه با اکانت گوگل مدیر وارد شوید.</p><div class="navrow"><button class="btn primary" data-go="home">بازگشت</button></div></div>';
   }
 
-  // اگر ادمین احراز هویت شده اما سشن پین باز نیست
   if (!ADMIN_SESSION) {
     return `
       <div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>مدیریت</span></div>
@@ -600,10 +610,6 @@ function viewAdmin() {
     `;
   }
 
-  // اگر ادمین لاگین است، پنل کامل را نشان بده
-  const totalUsers = 'N/A'; // از دیتابیس می‌توان گرفت
-  const totalComments = 0; // از دیتابیس می‌توان گرفت
-  
   let contentHtml = '';
   
   if (adminTab === 'dashboard') {
@@ -677,7 +683,6 @@ function viewAdmin() {
   `;
 }
 
-// رندر فوتر به صورت داینامیک
 function renderFooter() {
   const footer = document.getElementById('app-footer');
   if (!footer) return;
@@ -788,22 +793,11 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // ------------------------
-  // اکشن‌های پنل ادمین
-  // ------------------------
-  if (act === 'adminTab') {
-    adminTab = actEl.dataset.tab;
-    render();
-    return;
-  }
+  if (act === 'adminTab') { adminTab = actEl.dataset.tab; render(); return; }
   if (act === 'verifyPin') {
     const pin = document.getElementById('adminPinInput').value;
-    if (pin === APP_DATA.settings.adminPin) {
-      ADMIN_SESSION = true;
-      render();
-    } else {
-      alert('رمز عبور اشتباه است.');
-    }
+    if (pin === APP_DATA.settings.adminPin) { ADMIN_SESSION = true; render(); } 
+    else { alert('رمز عبور اشتباه است.'); }
     return;
   }
   if (act === 'forgotPin') {
@@ -814,8 +808,6 @@ document.addEventListener('click', e => {
       alert('شما تنها یک بار در ۲۴ ساعت می‌توانید درخواست بازیابی دهید. لطفاً ' + hoursLeft + ' ساعت دیگر تلاش کنید.');
       return;
     }
-    
-    // ارسال ایمیل بازیابی از طریق Firebase Auth (اگر کاربری با ایمیل/پسورد ثبت شده باشد)
     if (window.sendResetEmail) {
       window.sendResetEmail(ADMIN_EMAIL).then(() => {
         localStorage.setItem('funar_pin_reset_time', now);
@@ -824,11 +816,7 @@ document.addEventListener('click', e => {
     }
     return;
   }
-  if (act === 'adminLogout') {
-    ADMIN_SESSION = false;
-    location.hash = '#/';
-    return;
-  }
+  if (act === 'adminLogout') { ADMIN_SESSION = false; location.hash = '#/'; return; }
   if (act === 'changePin') {
     const newPin = document.getElementById('newPinInput').value;
     if (newPin.length === 4 && !isNaN(newPin)) {
@@ -838,9 +826,7 @@ document.addEventListener('click', e => {
           render();
         });
       }
-    } else {
-      alert('رمز باید ۴ رقم عددی باشد.');
-    }
+    } else { alert('رمز باید ۴ رقم عددی باشد.'); }
     return;
   }
   if (act === 'saveSettings') {
@@ -864,8 +850,14 @@ document.getElementById('composer').addEventListener('submit', e => { e.preventD
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
 window.addEventListener('hashchange', () => { state = parseHash(); window.scrollTo({ top: 0, behavior: 'auto' }); render(); });
 
+// اجرای اولیه
+state = parseHash(); 
+// رندر فوری برای جلوگیری از صفحه سفید
+render();
+
 ImageStore.init().then(() => {
-  state = parseHash(); render();
+  // بعد از لود تصاویر، دوباره رندر می‌کنیم تا عکس‌ها بیایند
+  render();
   const FIRST = 'funar.welcomed.v1';
   if (!STORE.get(FIRST, false)) { STORE.set(FIRST, true); setTimeout(() => { openSheet(); const r = answer('سلام'); chat = []; pushMsg('bot', r.text, r); renderChips(r.chips); }, 900); }
 });
@@ -951,7 +943,6 @@ ImageStore.init().then(() => {
     }
   };
 
-  // مدیریت نظرات در پنل ادمین
   window.loadAllComments = async () => {
     const listEl = document.getElementById('admin-comments-list');
     if (!listEl) return;
@@ -989,24 +980,23 @@ ImageStore.init().then(() => {
     }
   };
 
-  // ذخیره تنظیمات در دیتابیس
   window.saveSettingsToCloud = async (settings) => {
     try {
       await setDoc(doc(db, 'settings', 'app'), settings, { merge: true });
       APP_DATA.settings = settings;
+      if (window.renderFooter) window.renderFooter(); // بروزرسانی فوتر
     } catch (e) {
       alert('خطا در ذخیره تنظیمات: ' + e.message);
     }
   };
 
-  // بارگذاری تنظیمات اولیه
   async function loadSettings() {
     try {
       const docRef = doc(db, 'settings', 'app');
       const docSnap = await getDoc(docRef);
       if (docSnap.exists()) {
         APP_DATA.settings = { ...APP_DATA.settings, ...docSnap.data() };
-        if (window.render) window.render();
+        if (window.renderFooter) window.renderFooter();
       }
     } catch (e) {
       console.error("خطا در خواندن تنظیمات:", e);
