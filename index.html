@@ -868,7 +868,7 @@ ImageStore.init().then(() => {
      ========================================================= -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  // تغییر مهم: استفاده از signInWithPopup به جای ریدایرکت برای پایداری در موبایل
+  // استفاده از روش Popup برای پایداری بیشتر
   import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, browserLocalPersistence, setPersistence, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc, collection, addDoc, query, where, getDocs, orderBy, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -888,13 +888,13 @@ ImageStore.init().then(() => {
   setPersistence(auth, browserLocalPersistence);
   const provider = new GoogleAuthProvider();
 
-  // تابع ورود با مدیریت خطای شبکه
+  // تابع ورود با مدیریت کامل خطای شبکه (VPN)
   window.loginWithGoogle = () => {
     signInWithPopup(auth, provider).catch(e => {
       if (e.code === 'auth/network-request-failed') {
-        alert("خطا در اتصال به سرور گوگل.\nلطفاً اینترنت یا VPN خود را بررسی کنید. (شما می‌توانید بدون ورود، به عنوان مهمان از برنامه استفاده کنید.)");
+        alert("خطا در اتصال به سرور گوگل.\nلطفاً از یک VPN پایدار استفاده کنید یا به عنوان مهمان وارد شوید (بدون نیاز به ورود، تمام امکانات فعال است).");
       } else if (e.code === 'auth/popup-closed-by-user') {
-        // کاربر پنجره را بست، کاری نکن
+        // کاربر انصراف داد
       } else {
         alert("خطا در ورود: " + e.message);
       }
@@ -910,7 +910,7 @@ ImageStore.init().then(() => {
   };
 
   window.saveProgressToCloud = async () => {
-    if (!auth.currentUser) return; // اگر لاگین نبود، فقط در لوکال ذخیره می‌شود
+    if (!auth.currentUser) return; 
     try {
       const userRef = doc(db, 'users', auth.currentUser.uid);
       await setDoc(userRef, { progress: window.progress || JSON.parse(localStorage.getItem('funar.progress.v1') || '{}'), updatedAt: new Date() }, { merge: true });
