@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>فُنَر — آموزش کاردستی با راهنمای هوشمند</title>
-<meta name="description" content="آموزش گام‌به‌گام ۱۰۰۸ کاردستی در ۱۲ رشته، همراه با راهنمای هوشمند فارسی.">
+<title>فُنَر — آموزش کاردستی</title>
 <meta name="theme-color" content="#F2EDE3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,16 +119,6 @@ a{color:var(--lapis);text-underline-offset:3px}
 .res{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 13px;text-align:start;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:54px;width:100%}
 .res:hover{border-color:var(--lapis)}.res small{display:block;font-family:var(--mono);font-size:.68rem;color:var(--ink2)}.empty{color:var(--ink2);font-size:.9rem;padding-block:20px}
 
-/* ---------- نظرات ---------- */
-.comments-section { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; margin-block: 20px; box-shadow: var(--shadow); }
-.comment-item { border-bottom: 1px solid var(--line); padding-block: 12px; }
-.comment-item:last-child { border-bottom: none; }
-.comment-author { font-weight: 700; font-size: 0.9rem; color: var(--lapis); margin-bottom: 4px; }
-.comment-text { font-size: 0.9rem; color: var(--ink); margin: 0; }
-.comment-form { display: flex; gap: 8px; margin-top: 16px; }
-.comment-form input { flex: 1; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font: inherit; font-size: 0.85rem; }
-.comment-form button { padding: 0 20px; border-radius: 999px; background: var(--lapis); color: white; font-weight: 700; border: none; font-family: inherit; cursor: pointer; }
-
 /* ---------- ناوبری پایین و دکمه راهنما ---------- */
 .bottom{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(251,248,242,.96);backdrop-filter:blur(12px);border-block-start:1px solid var(--line);padding-block:8px calc(8px + env(safe-area-inset-bottom))}
 .bottom-in{display:flex;justify-content:space-around;max-width:560px;margin:0 auto}
@@ -172,13 +161,12 @@ a{color:var(--lapis);text-underline-offset:3px}
 .social-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;text-decoration:none;font-weight:600;transition:opacity .2s}.social-link:hover{opacity:0.8}
 .social-link.web{color:var(--lapis)}.social-link.insta{color:#E1306C}
 
-/* ---------- پنل ادمین پیشرفته ---------- */
+/* ---------- پنل ادمین ---------- */
 .admin-head{display:flex;align-items:center;gap:10px;margin-block-end:16px;flex-wrap:wrap}
 .admin-head h2{flex:1;margin:0;font-size:1.15rem;font-weight:800}
 .admin-tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line);overflow-x:auto;padding-bottom:8px}
 .admin-tab{padding:6px 12px;border-radius:8px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--ink2);border:1px solid transparent}
 .admin-tab.active{background:var(--tint-lapis);color:var(--lapis-deep);border-color:#B9CEDD}
-.admin-content{display:none}.admin-content.active{display:block}
 .admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin-block-end:22px}
 .admin-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:7px}
 .admin-card .thumb{width:100%;height:88px;border-radius:8px;object-fit:cover;display:block;background:var(--paper-2)}
@@ -193,16 +181,10 @@ a{color:var(--lapis);text-underline-offset:3px}
 .admin-input-group input, .admin-input-group textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);font-family:inherit;font-size:.9rem;background:var(--paper)}
 .admin-save-btn{padding:10px 20px;border-radius:8px;background:var(--turq);color:white;font-weight:700;border:none;font-family:inherit;cursor:pointer;width:100%}
 
-/* ---------- استایل دکمه‌های ورود ---------- */
-.auth-btn { font-size: 0.8rem; background: var(--lapis); color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 600; white-space: nowrap; }
-.auth-btn:hover { background: var(--lapis-deep); }
-.auth-user { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink2); font-weight: 700; white-space: nowrap; }
-.auth-logout { font-size: 0.7rem; background: var(--paper-2); border: 1px solid var(--line); padding: 4px 8px; border-radius: 6px; cursor: pointer; color: var(--madder); font-family: inherit;}
-.auth-logout:hover { background: #FBEEEB; }
+/* ---------- ورود ادمین ---------- */
 .admin-login-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; max-width: 400px;}
-.admin-login-form input { padding: 12px; border-radius: 8px; border: 1px solid var(--line); font-family: inherit; background: var(--paper); }
+.admin-login-form input { padding: 12px; border-radius: 8px; border: 1px solid var(--line); font-family: inherit; background: var(--paper); text-align: center; font-size: 1.2rem; letter-spacing: 5px;}
 .admin-login-form button { padding: 12px; border-radius: 8px; font-weight: 700; font-family: inherit; border: none; background: var(--lapis); color: white; cursor: pointer; }
-.admin-login-form button:hover { background: var(--lapis-deep); }
 
 @media print{ body{background:#fff;background-image:none;padding:0} .top,.bottom,.orb,.sheet,.scrim,.search,.navrow,.tipstrip{display:none} .panel,.step,.fam{break-inside:avoid;box-shadow:none} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -223,7 +205,6 @@ a{color:var(--lapis);text-underline-offset:3px}
         <small>FUNÁR · آموزش کاردستی</small>
       </span>
     </a>
-    <div id="auth-container" style="display: flex; align-items: center; gap: 8px; margin-inline-start: auto;"></div>
   </div>
   <div class="tipstrip" id="tipstrip">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>
@@ -235,7 +216,7 @@ a{color:var(--lapis);text-underline-offset:3px}
 <main class="wrap" id="app"></main>
 
 <footer class="wrap foot" id="app-footer">
-  <!-- فوتر به صورت داینامیک از دیتابیس پر می‌شود -->
+  <!-- فوتر به صورت داینامیک پر می‌شود -->
 </footer>
 
 <nav class="bottom" aria-label="ناوبری اصلی">
@@ -290,7 +271,7 @@ a{color:var(--lapis);text-underline-offset:3px}
 
 <script>
 /* =========================================================
-   فُنَر — بخش اول: کدهای اصلی اپلیکیشن
+   فُنَر — بخش اول: کدهای اصلی اپلیکیشن (کاملاً آفلاین)
    ========================================================= */
 const VARIATIONS = ['ساده و مبتدی','بدون قالب، با دست','با ابزار خانگی','با مواد بازیافتی','نسخهٔ مینیاتوری','تزئینی و رنگی','همراه با بسته‌بندی هدیه'];
 const LEVELS = ['آسان','متوسط','پیشرفته'];
@@ -309,9 +290,20 @@ const DEFAULT_FAMILIES = [
   {id:'stone',c:'#4C6B7A',glyph:'س',name:'نقاشی روی سنگ و شیشه',level:1,mins:70,keys:['سنگ','شیشه','نقاشی','ویترای','رنگ'],mats:'رنگ اکریلیک، قلم‌مو، سنگ یا شیشه، الکل، اسپری محافظ',tip:'سطح را با الکل پاک کن؛ چربی انگشت، رنگ را یک‌جا بالا می‌آورد.',steps:['سطح {obj} را با سبک «{var}» بشور و با الکل چربی‌زدایی کن.','طرح را با مداد یا کاغذ کربن روی سطح منتقل کن.','رنگ اکریلیک را لایه‌لایه و نازک بزن و بین لایه‌ها صبر کن.','جزئیات را با قلم‌موی نازک کار کن و خطاها را با رنگ زمینه بپوشان.','بعد از ۲۴ ساعت با اسپری محافظ پوشش بده تا رنگ نپرد.'],objects:['سنگ نقاشی‌شده','شیشهٔ ویترای','جام شیشه‌ای','قاب سنگ','آویز سنگ','گلدان شیشه‌ای','بشقاب تزئینی','جاشمعی شیشه‌ای','تابلو شیشه','جاکلیدی سنگ','مدال سنگ','بطری تزئینی']}
 ];
 
-let APP_DATA = { families: JSON.parse(JSON.stringify(DEFAULT_FAMILIES)), settings: { webLink: 'https://persian-mobile-game-uwt6.bolt.host', instaLink: 'https://www.instagram.com/bazaardigital.app?gwpx=MWpiM2lmcHltdGZrNg==', adminPin: '1234' } };
+// تنظیمات پیش‌فرض با لینک‌های شما
+let APP_DATA = { 
+  families: JSON.parse(JSON.stringify(DEFAULT_FAMILIES)), 
+  settings: { 
+    webLink: 'https://persian-mobile-game-uwt6.bolt.host', 
+    instaLink: 'https://www.instagram.com/bazaardigital.app?gwpx=MWpiM2lmcHltdGZrNg==', 
+    adminPin: '1234' 
+  } 
+};
 
-// متغیر ALL_IDS که فراموش شده بود اینجا به درستی تعریف می‌شود
+// بازیابی تنظیمات ذخیره شده (اگر ادمین تغییر داده باشد)
+const savedSettings = STORE.get('funar.settings.v1', null);
+if (savedSettings) APP_DATA.settings = { ...APP_DATA.settings, ...savedSettings };
+
 let ALL_IDS = [];
 function rebuildAllIds() {
   ALL_IDS = [];
@@ -329,7 +321,12 @@ const STEPS_OF = f => f.steps.length;
 const fillSteps = (f, obj, vari) => f.steps.map(s => s.replaceAll('{obj}', obj).replaceAll('{var}', vari));
 const norm = s => String(s).toLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[؟?!.,،؛:«»"'()\-—_]/g, ' ').replace(/\s+/g, ' ').trim();
 const has = (q, arr) => arr.some(k => q.includes(k));
-const STORE = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+// ذخیره‌سازی محلی
+const STORE = { 
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, 
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } 
+};
 
 let progress = STORE.get('funar.progress.v1', {});
 let chat = STORE.get('funar.chat.v1', []);
@@ -397,9 +394,7 @@ async function compressImage(file, maxSide = 1000, quality = 0.82) {
 }
 const imgKey = (fid, oi) => fid + '|' + oi;
 const customImg = (fid, oi) => ImageStore.get(imgKey(fid, oi));
-const ADMIN_EMAIL = 'sydabrahymkhybrgyr@gmail.com';
 
-// محاسبه مجدد ALL_IDS در زمان اجرا
 rebuildAllIds();
 
 function progOf(id) { const p = progress[id]; return (!p || !Array.isArray(p.s)) ? 0 : p.s.filter(Boolean).length; }
@@ -414,9 +409,8 @@ function toggleStep(id, i) {
   const p = progress[id] || { s: new Array(n).fill(false), at: 0 };
   while (p.s.length < n) p.s.push(false);
   p.s[i] = !p.s[i]; p.at = Date.now(); progress[id] = p; STORE.set('funar.progress.v1', progress);
-  if (window.saveProgressToCloud) window.saveProgressToCloud();
 }
-function resetLesson(id) { delete progress[id]; STORE.set('funar.progress.v1', progress); if (window.saveProgressToCloud) window.saveProgressToCloud(); }
+function resetLesson(id) { delete progress[id]; STORE.set('funar.progress.v1', progress); }
 function totalDone() { let n = 0; Object.keys(progress).forEach(k => { if (isDone(k)) n++; }); return n; }
 function famDone(fid) { const f = famById(fid); if (!f) return 0; let n = 0; f.objects.forEach((_, oi) => VARIATIONS.forEach((_, vi) => { if (isDone(lid(fid, oi, vi))) n++; })); return n; }
 function famTotal(fid) { const f = famById(fid); return f ? f.objects.length * VARIATIONS.length : 0; }
@@ -509,7 +503,7 @@ function answer(raw) {
   if (has(q, ['چی بسازم','پیشنهاد بده'])) { const rec = recommendId() || ALL_IDS[0]; const u = unid(rec), f2 = famById(u.f); return { text:'پیشنهاد: «' + f2.objects[u.oi] + '» از ' + f2.name + '.', chips:['مواد لازم چیه؟'], action:{ label:'برو', go:'lesson:' + rec } }; }
   if (has(q, ['خراب','نشد','اشتباه','پاره شد','شکست'])) { return { text:'نگران نباش، این بخشی از یادگیری است. دوباره از آخرین مرحلهٔ سالم شروع کن.', chips:['مرحلهٔ بعد چیه؟'] }; }
   if (has(q, ['خسته','حوصله','بیخیال'])) return { text:'یک قدم کوچک بردار: فقط مرحلهٔ بعد.', chips:['مرحلهٔ بعد چیه؟'] };
-  if (has(q, ['عکس','تصویر','آپلود','مدیریت'])) return { text:'برای مدیریت، با اکانت مدیر وارد شو و به بخش #/admin برو.', chips:['از کجا شروع کنم؟'] };
+  if (has(q, ['عکس','تصویر','آپلود','مدیریت'])) return { text:'برای مدیریت، به بخش #/admin برو و رمز را وارد کن.', chips:['از کجا شروع کنم؟'] };
   const fq = findFamilyInQuery(q); if (fq) return { text:'«' + fq.name + '»\nمواد: ' + fq.mats, chips:['مواد لازم چیه؟','از کجا شروع کنم؟'], action:{ label:'برو به ' + fq.name, go:'fam:' + fq.id } };
   const oq = findObjectInQuery(q); if (oq) return { text:'«' + oq.f.objects[oq.oi] + '» از ' + oq.f.name + '.', chips:['مواد لازم چیه؟'], action:{ label:'برو', go:'obj:' + oq.f.id + '|' + oq.oi } };
   return { text:'متوجه نشدم.\n' + contextLine() + '\n\nمی‌توانی بپرسی: «مواد لازم چیه؟» یا «مرحلهٔ بعد چیه؟»', chips:HELP_CHIPS };
@@ -564,20 +558,7 @@ function viewLesson(fid, oi, vi) {
   const banner = complete ? '<div class="done-banner"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#1A7A73" stroke-width="2.5"/><path d="m13 22 6.5 7L31 15" fill="none" stroke="#1A7A73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><p>آفرین! این درس کامل شد.</p></div>' : '';
   const nx = nextAfter(id); const nextBtn = (complete && nx) ? '<button class="btn primary" data-go="lesson:' + nx + '">درس بعدی ←</button>' : '';
   
-  const commentSection = `
-    <div class="comments-section">
-      <h3 style="margin-top:0;">نظرات و تجربه‌ها</h3>
-      <div id="comments-list-${id}"><p style="font-size:.85rem;color:var(--ink2)">در حال بارگذاری...</p></div>
-      <div class="comment-form">
-        <input type="text" id="comment-input-${id}" placeholder="تجربه‌ات را بنویس..." maxlength="300">
-        <button data-act="submitComment" data-id="${id}">ارسال</button>
-      </div>
-    </div>
-  `;
-
-  setTimeout(() => { if(window.loadComments) window.loadComments(id); }, 100);
-
-  return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><button data-go="fam:' + fid + '">' + esc(f.name) + '</button><span>›</span><button data-go="obj:' + fid + '|' + oi + '">' + esc(obj) + '</button></div>' + imgTag(fid, oi, f, obj, 'lesson-img', obj) + '<h1 class="lesson-title">' + esc(obj) + '</h1><p style="margin:0 0 8px;color:var(--ink2)">' + esc(vari) + '</p><div class="lesson-sub"><span class="tag lapis">درس ' + faNum(oi + 1) + ' از ' + faNum(f.objects.length) + '</span><span class="tag">' + LEVELS[f.level - 1] + '</span><span class="tag gold">' + faNum(f.mins) + ' دقیقه</span></div><div class="panel"><div class="pbar"><i style="width:' + (p / tot * 100) + '%"></i></div><div class="pmeta"><span>' + faNum(p) + ' / ' + faNum(tot) + ' مرحله</span><span>' + faNum(Math.round(p / tot * 100)) + '٪</span></div></div><div class="panel"><h3>مواد و ابزار</h3><p>' + esc(f.mats) + '</p></div><div class="panel tip"><h3>نکتهٔ استاد</h3><p>' + esc(f.tip) + '</p></div><div class="sec-head"><h2>مراحل کار</h2><span class="hint">' + faNum(tot) + ' مرحله</span></div><ol class="steps">' + lis + '</ol>' + banner + commentSection + '<div class="navrow"><button class="btn ghost" data-go="obj:' + fid + '|' + oi + '">← بازگشت</button>' + nextBtn + (p > 0 ? '<button class="btn ghost" data-act="reset" data-id="' + id + '">پاک‌کردن پیشرفت این درس</button>' : '') + '</div>';
+  return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><button data-go="fam:' + fid + '">' + esc(f.name) + '</button><span>›</span><button data-go="obj:' + fid + '|' + oi + '">' + esc(obj) + '</button></div>' + imgTag(fid, oi, f, obj, 'lesson-img', obj) + '<h1 class="lesson-title">' + esc(obj) + '</h1><p style="margin:0 0 8px;color:var(--ink2)">' + esc(vari) + '</p><div class="lesson-sub"><span class="tag lapis">درس ' + faNum(oi + 1) + ' از ' + faNum(f.objects.length) + '</span><span class="tag">' + LEVELS[f.level - 1] + '</span><span class="tag gold">' + faNum(f.mins) + ' دقیقه</span></div><div class="panel"><div class="pbar"><i style="width:' + (p / tot * 100) + '%"></i></div><div class="pmeta"><span>' + faNum(p) + ' / ' + faNum(tot) + ' مرحله</span><span>' + faNum(Math.round(p / tot * 100)) + '٪</span></div></div><div class="panel"><h3>مواد و ابزار</h3><p>' + esc(f.mats) + '</p></div><div class="panel tip"><h3>نکتهٔ استاد</h3><p>' + esc(f.tip) + '</p></div><div class="sec-head"><h2>مراحل کار</h2><span class="hint">' + faNum(tot) + ' مرحله</span></div><ol class="steps">' + lis + '</ol>' + banner + '<div class="navrow"><button class="btn ghost" data-go="obj:' + fid + '|' + oi + '">← بازگشت</button>' + nextBtn + (p > 0 ? '<button class="btn ghost" data-act="reset" data-id="' + id + '">پاک‌کردن پیشرفت این درس</button>' : '') + '</div>';
 }
 function viewProgress() {
   const done = totalDone(); let rows = '';
@@ -586,15 +567,11 @@ function viewProgress() {
 }
 
 // ==========================================
-// پنل مدیریت (CMS)
+// پنل مدیریت (کاملاً محلی)
 // ==========================================
 let adminTab = 'dashboard';
 
 function viewAdmin() {
-  if (!window.currentUser || window.currentUser.email !== ADMIN_EMAIL) {
-    return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>مدیریت</span></div><div class="panel"><h3>عدم دسترسی</h3><p>شما با ایمیل مدیر وارد نشده‌اید. لطفاً ابتدا از بالای صفحه با اکانت گوگل مدیر وارد شوید.</p><div class="navrow"><button class="btn primary" data-go="home">بازگشت</button></div></div>';
-  }
-
   if (!ADMIN_SESSION) {
     return `
       <div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>مدیریت</span></div>
@@ -602,9 +579,8 @@ function viewAdmin() {
         <h3>ورود به پنل مدیریت</h3>
         <p>برای امنیت بیشتر، لطفاً رمز عبور (PIN) خود را وارد کنید.</p>
         <div class="admin-login-form">
-          <input type="password" id="adminPinInput" placeholder="رمز ۴ رقمی" maxlength="4" style="text-align:center;font-size:1.2rem;letter-spacing:5px">
+          <input type="password" id="adminPinInput" placeholder="رمز ۴ رقمی" maxlength="4">
           <button data-act="verifyPin">ورود به پنل</button>
-          <button data-act="forgotPin" style="background:transparent;color:var(--madder);font-size:0.8rem;margin-top:5px;text-decoration:underline;border:none;">رمز را فراموش کردم</button>
         </div>
       </div>
     `;
@@ -625,7 +601,7 @@ function viewAdmin() {
     `;
   } 
   else if (adminTab === 'images') {
-    contentHtml = `<div class="panel tip"><p><b>راهنما:</b> برای هر قطعه یک عکس آپلود کنید. تصاویر روی این مرورگر ذخیره می‌شوند.</p></div>`;
+    contentHtml = `<div class="panel tip"><p><b>راهنما:</b> برای هر قطعه یک عکس آپلود کنید. تصاویر روی همین دستگاه ذخیره می‌شوند.</p></div>`;
     APP_DATA.families.forEach(f => {
       contentHtml += '<div class="sec-head"><h2>' + esc(f.name) + '</h2></div><div class="admin-grid">';
       f.objects.forEach((o, oi) => {
@@ -634,15 +610,6 @@ function viewAdmin() {
       });
       contentHtml += '</div>';
     });
-  }
-  else if (adminTab === 'comments') {
-    contentHtml = `
-      <div class="panel">
-        <h3>مدیریت نظرات کاربران</h3>
-        <div id="admin-comments-list"><p>در حال بارگذاری نظرات از دیتابیس...</p></div>
-      </div>
-    `;
-    setTimeout(() => { if(window.loadAllComments) window.loadAllComments(); }, 100);
   }
   else if (adminTab === 'settings') {
     contentHtml = `
@@ -667,13 +634,11 @@ function viewAdmin() {
   return `
     <div class="admin-head">
       <h2>پنل مدیریت فُنَر</h2>
-      <span class="admin-stat">${window.currentUser.displayName}</span>
       <button class="btn small ghost" data-act="adminLogout">خروج</button>
     </div>
     <div class="admin-tabs">
       <div class="admin-tab ${adminTab === 'dashboard' ? 'active' : ''}" data-act="adminTab" data-tab="dashboard">داشبورد</div>
       <div class="admin-tab ${adminTab === 'images' ? 'active' : ''}" data-act="adminTab" data-tab="images">مدیریت تصاویر</div>
-      <div class="admin-tab ${adminTab === 'comments' ? 'active' : ''}" data-act="adminTab" data-tab="comments">نظرات</div>
       <div class="admin-tab ${adminTab === 'settings' ? 'active' : ''}" data-act="adminTab" data-tab="settings">تنظیمات لینک‌ها</div>
       <div class="admin-tab ${adminTab === 'security' ? 'active' : ''}" data-act="adminTab" data-tab="security">امنیت</div>
     </div>
@@ -686,6 +651,7 @@ function viewAdmin() {
 function renderFooter() {
   const footer = document.getElementById('app-footer');
   if (!footer) return;
+  // استفاده از لینک‌های ذخیره‌شده در تنظیمات
   const web = APP_DATA.settings.webLink || '#';
   const insta = APP_DATA.settings.instaLink || '#';
   footer.innerHTML = `
@@ -772,27 +738,11 @@ document.addEventListener('click', e => {
   
   if (act === 'tick') { const id = actEl.dataset.id, i = Number(actEl.dataset.i); toggleStep(id, i); const y = window.scrollY; render(); window.scrollTo(0, y); const btn = document.querySelector('[data-act="tick"][data-id="' + id + '"][data-i="' + i + '"]'); if (btn) btn.focus({ preventScroll: true }); return; }
   if (act === 'reset') { if (confirm('پیشرفت این درس پاک شود؟')) { resetLesson(actEl.dataset.id); render(); pushMsg('bot', 'پیشرفت این درس پاک شد.'); renderChips(['از کجا شروع کنم؟','مواد لازم چیه؟']); } return; }
-  if (act === 'resetAll') { if (confirm('کل پیشرفت پاک شود؟')) { progress = {}; STORE.set('funar.progress.v1', progress); if (window.saveProgressToCloud) window.saveProgressToCloud(); render(); } return; }
+  if (act === 'resetAll') { if (confirm('کل پیشرفت پاک شود؟')) { progress = {}; STORE.set('funar.progress.v1', progress); render(); } return; }
   if (act === 'uploadImg') { const fid = actEl.dataset.fid, oi = Number(actEl.dataset.oi); const input = document.getElementById('imgUploader'); input.value = ''; input.onchange = async ev => { const file = ev.target.files && ev.target.files[0]; if (!file) return; try { const blob = await compressImage(file); await ImageStore.save(imgKey(fid, oi), blob); render(); } catch (err) { alert('خطا: ' + err.message); } }; input.click(); return; }
   if (act === 'removeImg') { if (confirm('این تصویر حذف شود؟')) { ImageStore.remove(imgKey(actEl.dataset.fid, Number(actEl.dataset.oi))).then(() => render()); } return; }
-  
-  if (act === 'submitComment') {
-    const id = actEl.dataset.id;
-    const input = document.getElementById('comment-input-' + id);
-    const text = input.value.trim();
-    if (!text) return;
-    if (!window.submitCommentToCloud) { alert('لطفاً ابتدا وارد حساب کاربری خود شوید.'); return; }
-    actEl.disabled = true; actEl.textContent = 'در حال ارسال...';
-    window.submitCommentToCloud(id, text).then(() => {
-      input.value = '';
-      actEl.disabled = false; actEl.textContent = 'ارسال';
-    }).catch(err => {
-      alert('خطا در ارسال نظر: ' + err.message);
-      actEl.disabled = false; actEl.textContent = 'ارسال';
-    });
-    return;
-  }
 
+  // مدیریت
   if (act === 'adminTab') { adminTab = actEl.dataset.tab; render(); return; }
   if (act === 'verifyPin') {
     const pin = document.getElementById('adminPinInput').value;
@@ -800,44 +750,25 @@ document.addEventListener('click', e => {
     else { alert('رمز عبور اشتباه است.'); }
     return;
   }
-  if (act === 'forgotPin') {
-    const lastReset = localStorage.getItem('funar_pin_reset_time');
-    const now = Date.now();
-    if (lastReset && now - Number(lastReset) < 24 * 60 * 60 * 1000) {
-      const hoursLeft = Math.ceil((24 * 60 * 60 * 1000 - (now - Number(lastReset))) / (60 * 60 * 1000));
-      alert('شما تنها یک بار در ۲۴ ساعت می‌توانید درخواست بازیابی دهید. لطفاً ' + hoursLeft + ' ساعت دیگر تلاش کنید.');
-      return;
-    }
-    if (window.sendResetEmail) {
-      window.sendResetEmail(ADMIN_EMAIL).then(() => {
-        localStorage.setItem('funar_pin_reset_time', now);
-        alert('لینک بازیابی رمز به ایمیل شما ارسال شد. (محدودیت: هر ۲۴ ساعت یک بار)');
-      }).catch(err => alert('خطا در ارسال ایمیل: ' + err.message));
-    }
-    return;
-  }
   if (act === 'adminLogout') { ADMIN_SESSION = false; location.hash = '#/'; return; }
   if (act === 'changePin') {
     const newPin = document.getElementById('newPinInput').value;
     if (newPin.length === 4 && !isNaN(newPin)) {
-      if (window.saveSettingsToCloud) {
-        window.saveSettingsToCloud({ ...APP_DATA.settings, adminPin: newPin }).then(() => {
-          alert('رمز عبور با موفقیت تغییر کرد.');
-          render();
-        });
-      }
+      APP_DATA.settings.adminPin = newPin;
+      STORE.set('funar.settings.v1', APP_DATA.settings);
+      alert('رمز عبور با موفقیت تغییر کرد.');
+      render();
     } else { alert('رمز باید ۴ رقم عددی باشد.'); }
     return;
   }
   if (act === 'saveSettings') {
     const web = document.getElementById('setWebLink').value;
     const insta = document.getElementById('setInstaLink').value;
-    if (window.saveSettingsToCloud) {
-      window.saveSettingsToCloud({ ...APP_DATA.settings, webLink: web, instaLink: insta }).then(() => {
-        alert('تنظیمات با موفقیت ذخیره شد.');
-        renderFooter();
-      });
-    }
+    APP_DATA.settings.webLink = web;
+    APP_DATA.settings.instaLink = insta;
+    STORE.set('funar.settings.v1', APP_DATA.settings);
+    alert('تنظیمات با موفقیت ذخیره شد.');
+    renderFooter();
     return;
   }
 });
@@ -852,202 +783,13 @@ window.addEventListener('hashchange', () => { state = parseHash(); window.scroll
 
 // اجرای اولیه
 state = parseHash(); 
-// رندر فوری برای جلوگیری از صفحه سفید
 render();
 
 ImageStore.init().then(() => {
-  // بعد از لود تصاویر، دوباره رندر می‌کنیم تا عکس‌ها بیایند
   render();
   const FIRST = 'funar.welcomed.v1';
   if (!STORE.get(FIRST, false)) { STORE.set(FIRST, true); setTimeout(() => { openSheet(); const r = answer('سلام'); chat = []; pushMsg('bot', r.text, r); renderChips(r.chips); }, 900); }
 });
-</script>
-
-<!-- =========================================================
-     بخش دوم: کدهای فایربیس (ورود، دیتابیس و نظرات)
-     ========================================================= -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  // استفاده از روش Popup برای رفع خطای missing initial state
-  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, browserLocalPersistence, setPersistence, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc, collection, addDoc, query, where, getDocs, orderBy, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyAOH3Dg7Fybh72pW8Vn_qhCBufZQhbUfH8",
-    authDomain: "funar-app.firebaseapp.com",
-    projectId: "funar-app",
-    storageBucket: "funar-app.firebasestorage.app",
-    messagingSenderId: "1086431194340",
-    appId: "1:1086431194340:web:60963a5f2b2cf555ef90f1"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  setPersistence(auth, browserLocalPersistence);
-  const provider = new GoogleAuthProvider();
-
-  // تابع ورود با Popup (رفع خطای state)
-  window.loginWithGoogle = () => {
-    signInWithPopup(auth, provider).catch(e => {
-      if (e.code === 'auth/network-request-failed') {
-        alert("خطا در اتصال به سرور گوگل.\nلطفاً از یک VPN پایدار استفاده کنید یا به عنوان مهمان وارد شوید.");
-      } else if (e.code === 'auth/popup-closed-by-user') {
-        // کاربر انصراف داد
-      } else {
-        alert("خطا در ورود: " + e.message);
-      }
-    });
-  };
-
-  window.logoutGoogle = () => {
-    signOut(auth).catch(e => console.error(e));
-  };
-
-  window.sendResetEmail = (email) => {
-    return sendPasswordResetEmail(auth, email);
-  };
-
-  window.saveProgressToCloud = async () => {
-    if (!auth.currentUser) return; 
-    try {
-      const userRef = doc(db, 'users', auth.currentUser.uid);
-      await setDoc(userRef, { progress: window.progress || JSON.parse(localStorage.getItem('funar.progress.v1') || '{}'), updatedAt: new Date() }, { merge: true });
-    } catch (e) {
-      console.error("خطا در ذخیره پیشرفت:", e);
-    }
-  };
-
-  window.submitCommentToCloud = async (lessonId, text) => {
-    if (!auth.currentUser) throw new Error('برای ثبت نظر ابتدا باید وارد شوید.');
-    const col = collection(db, 'comments');
-    await addDoc(col, {
-      lessonId: lessonId,
-      uid: auth.currentUser.uid,
-      name: auth.currentUser.displayName || 'کاربر',
-      text: text,
-      createdAt: new Date()
-    });
-    window.loadComments(lessonId);
-  };
-
-  window.loadComments = async (lessonId) => {
-    const listEl = document.getElementById('comments-list-' + lessonId);
-    if (!listEl) return;
-    try {
-      const q = query(collection(db, 'comments'), where('lessonId', '==', lessonId), orderBy('createdAt', 'desc'));
-      const snap = await getDocs(q);
-      if (snap.empty) {
-        listEl.innerHTML = '<p style="font-size:.85rem;color:var(--ink2)">هنوز نظری ثبت نشده است.</p>';
-        return;
-      }
-      let html = '';
-      snap.forEach(d => {
-        const c = d.data();
-        html += `<div class="comment-item"><div class="comment-author">${c.name}</div><p class="comment-text">${c.text}</p></div>`;
-      });
-      listEl.innerHTML = html;
-    } catch (e) {
-      listEl.innerHTML = '<p style="font-size:.85rem;color:var(--ink2)">خطا در بارگذاری نظرات.</p>';
-    }
-  };
-
-  window.loadAllComments = async () => {
-    const listEl = document.getElementById('admin-comments-list');
-    if (!listEl) return;
-    try {
-      const q = query(collection(db, 'comments'), orderBy('createdAt', 'desc'));
-      const snap = await getDocs(q);
-      if (snap.empty) {
-        listEl.innerHTML = '<p>هیچ نظری یافت نشد.</p>';
-        return;
-      }
-      let html = '';
-      snap.forEach(d => {
-        const c = d.data();
-        html += `<div class="comment-item" style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div class="comment-author">${c.name} <small style="color:#888;">(${c.lessonId})</small></div>
-            <p class="comment-text">${c.text}</p>
-          </div>
-          <button class="btn small danger" onclick="window.deleteComment('${d.id}')">حذف</button>
-        </div>`;
-      });
-      listEl.innerHTML = html;
-    } catch (e) {
-      listEl.innerHTML = '<p>خطا در بارگذاری.</p>';
-    }
-  };
-
-  window.deleteComment = async (id) => {
-    if (!confirm('آیا از حذف این نظر مطمئن هستید؟')) return;
-    try {
-      await deleteDoc(doc(db, 'comments', id));
-      window.loadAllComments();
-    } catch (e) {
-      alert('خطا در حذف: ' + e.message);
-    }
-  };
-
-  window.saveSettingsToCloud = async (settings) => {
-    try {
-      await setDoc(doc(db, 'settings', 'app'), settings, { merge: true });
-      APP_DATA.settings = settings;
-      if (window.renderFooter) window.renderFooter();
-    } catch (e) {
-      alert('خطا در ذخیره تنظیمات: ' + e.message);
-    }
-  };
-
-  async function loadSettings() {
-    try {
-      const docRef = doc(db, 'settings', 'app');
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        APP_DATA.settings = { ...APP_DATA.settings, ...docSnap.data() };
-        if (window.renderFooter) window.renderFooter();
-      }
-    } catch (e) {
-      console.error("خطا در خواندن تنظیمات:", e);
-    }
-  }
-
-  onAuthStateChanged(auth, async (user) => {
-    window.currentUser = user;
-    const container = document.getElementById('auth-container');
-    if (!container) return;
-    
-    if (user) {
-      container.innerHTML = `
-        <span class="auth-user">سلام، ${user.displayName}</span>
-        <button onclick="logoutGoogle()" class="auth-logout">خروج</button>
-      `;
-      
-      try {
-        const docRef = doc(db, 'users', user.uid);
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists() && docSnap.data().progress) {
-          window.progress = docSnap.data().progress;
-          localStorage.setItem('funar.progress.v1', JSON.stringify(window.progress));
-          if (window.render) window.render();
-        }
-      } catch (e) {
-        console.error("خطا در خواندن پیشرفت:", e);
-      }
-    } else {
-      container.innerHTML = `
-        <button onclick="loginWithGoogle()" class="auth-btn">ورود با گوگل</button>
-      `;
-      ADMIN_SESSION = false;
-    }
-    
-    if (window.render && ['lesson', 'admin'].includes(window.state?.view)) {
-      window.render();
-    }
-  });
-
-  loadSettings();
 </script>
 
 </body>
