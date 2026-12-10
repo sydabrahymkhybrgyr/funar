@@ -215,9 +215,7 @@ a{color:var(--lapis);text-underline-offset:3px}
 
 <main class="wrap" id="app"></main>
 
-<footer class="wrap foot" id="app-footer">
-  <!-- فوتر به صورت داینامیک پر می‌شود -->
-</footer>
+<footer class="wrap foot" id="app-footer"></footer>
 
 <nav class="bottom" aria-label="ناوبری اصلی">
   <div class="bottom-in">
@@ -271,8 +269,16 @@ a{color:var(--lapis);text-underline-offset:3px}
 
 <script>
 /* =========================================================
-   فُنَر — بخش اول: کدهای اصلی اپلیکیشن (کاملاً آفلاین)
+   فُنَر — کدهای اصلی (کاملاً آفلاین و بدون خطا)
    ========================================================= */
+
+// ۱. ابزارهای ذخیره‌سازی (باید در بالاترین قسمت باشد)
+const STORE = { 
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, 
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } 
+};
+
+// ۲. داده‌های اولیه
 const VARIATIONS = ['ساده و مبتدی','بدون قالب، با دست','با ابزار خانگی','با مواد بازیافتی','نسخهٔ مینیاتوری','تزئینی و رنگی','همراه با بسته‌بندی هدیه'];
 const LEVELS = ['آسان','متوسط','پیشرفته'];
 const DEFAULT_FAMILIES = [
@@ -290,7 +296,7 @@ const DEFAULT_FAMILIES = [
   {id:'stone',c:'#4C6B7A',glyph:'س',name:'نقاشی روی سنگ و شیشه',level:1,mins:70,keys:['سنگ','شیشه','نقاشی','ویترای','رنگ'],mats:'رنگ اکریلیک، قلم‌مو، سنگ یا شیشه، الکل، اسپری محافظ',tip:'سطح را با الکل پاک کن؛ چربی انگشت، رنگ را یک‌جا بالا می‌آورد.',steps:['سطح {obj} را با سبک «{var}» بشور و با الکل چربی‌زدایی کن.','طرح را با مداد یا کاغذ کربن روی سطح منتقل کن.','رنگ اکریلیک را لایه‌لایه و نازک بزن و بین لایه‌ها صبر کن.','جزئیات را با قلم‌موی نازک کار کن و خطاها را با رنگ زمینه بپوشان.','بعد از ۲۴ ساعت با اسپری محافظ پوشش بده تا رنگ نپرد.'],objects:['سنگ نقاشی‌شده','شیشهٔ ویترای','جام شیشه‌ای','قاب سنگ','آویز سنگ','گلدان شیشه‌ای','بشقاب تزئینی','جاشمعی شیشه‌ای','تابلو شیشه','جاکلیدی سنگ','مدال سنگ','بطری تزئینی']}
 ];
 
-// تنظیمات پیش‌فرض با لینک‌های شما
+// ۳. تنظیمات و لینک‌ها
 let APP_DATA = { 
   families: JSON.parse(JSON.stringify(DEFAULT_FAMILIES)), 
   settings: { 
@@ -300,7 +306,7 @@ let APP_DATA = {
   } 
 };
 
-// بازیابی تنظیمات ذخیره شده (اگر ادمین تغییر داده باشد)
+// بازیابی تنظیمات تغییر یافته توسط ادمین
 const savedSettings = STORE.get('funar.settings.v1', null);
 if (savedSettings) APP_DATA.settings = { ...APP_DATA.settings, ...savedSettings };
 
@@ -321,12 +327,6 @@ const STEPS_OF = f => f.steps.length;
 const fillSteps = (f, obj, vari) => f.steps.map(s => s.replaceAll('{obj}', obj).replaceAll('{var}', vari));
 const norm = s => String(s).toLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[؟?!.,،؛:«»"'()\-—_]/g, ' ').replace(/\s+/g, ' ').trim();
 const has = (q, arr) => arr.some(k => q.includes(k));
-
-// ذخیره‌سازی محلی
-const STORE = { 
-  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, 
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } 
-};
 
 let progress = STORE.get('funar.progress.v1', {});
 let chat = STORE.get('funar.chat.v1', []);
