@@ -205,6 +205,7 @@ a{color:var(--lapis);text-underline-offset:3px}
         <small>FUNÁR · آموزش کاردستی</small>
       </span>
     </a>
+    <span class="top-badge" id="progressBadge">۰ درس کامل</span>
   </div>
   <div class="tipstrip" id="tipstrip">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>
@@ -269,12 +270,19 @@ a{color:var(--lapis);text-underline-offset:3px}
 
 <script>
 /* =========================================================
-   فُنَر — کدهای اصلی (کاملاً آفلاین و بدون خطا)
+   فُنَر — کدهای اصلی (کاملاً آفلاین و ضدخطا)
    ========================================================= */
 
-// ۱. ابزارهای ذخیره‌سازی (باید در بالاترین قسمت باشد)
+// ۱. ابزارهای ذخیره‌سازی ایمن (اصلاح باگ null)
 const STORE = { 
-  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, 
+  get(k, d) { 
+    try { 
+      const v = localStorage.getItem(k); 
+      if (!v) return d;
+      const parsed = JSON.parse(v);
+      return (parsed === null || parsed === undefined) ? d : parsed;
+    } catch (e) { return d; } 
+  }, 
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } 
 };
 
@@ -328,8 +336,9 @@ const fillSteps = (f, obj, vari) => f.steps.map(s => s.replaceAll('{obj}', obj).
 const norm = s => String(s).toLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[؟?!.,،؛:«»"'()\-—_]/g, ' ').replace(/\s+/g, ' ').trim();
 const has = (q, arr) => arr.some(k => q.includes(k));
 
-let progress = STORE.get('funar.progress.v1', {});
-let chat = STORE.get('funar.chat.v1', []);
+// جلوگیری از خطای null در حافظه
+let progress = STORE.get('funar.progress.v1', {}) || {};
+let chat = STORE.get('funar.chat.v1', []) || [];
 let chatChips = [];
 let sheetOpen = false;
 let state = { view: 'home', fam: null, oi: null, vi: null, q: '' };
@@ -781,9 +790,14 @@ document.getElementById('composer').addEventListener('submit', e => { e.preventD
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
 window.addEventListener('hashchange', () => { state = parseHash(); window.scrollTo({ top: 0, behavior: 'auto' }); render(); });
 
-// اجرای اولیه
-state = parseHash(); 
-render();
+// اجرای اولیه با مدیریت خطا
+try {
+  state = parseHash(); 
+  render();
+} catch (e) {
+  console.error("Initial render failed:", e);
+  document.getElementById('app').innerHTML = '<div class="panel"><h3>خطا در بارگذاری</h3><p>متأسفانه در بارگذاری اطلاعات خطایی رخ داد. لطفاً حافظه مرورگر (Clear Data) را پاک کنید و صفحه را رفرش کنید.</p><p style="color:red;font-size:.8rem;margin-top:10px">' + e.message + '</p></div>';
+}
 
 ImageStore.init().then(() => {
   render();
