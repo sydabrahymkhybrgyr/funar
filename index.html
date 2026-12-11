@@ -37,4 +37,1051 @@
 .admin-head{display:flex;align-items:center;gap:10px;margin-block-end:16px;flex-wrap:wrap}.admin-head h2{flex:1;margin:0;font-size:1.15rem;font-weight:800}.admin-tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line);overflow-x:auto;padding-bottom:8px}.admin-tab{padding:6px 12px;border-radius:8px;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--ink2);border:1px solid transparent}.admin-tab.active{background:var(--tint-lapis);color:var(--lapis-deep);border-color:#B9CEDD}.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin-block-end:22px}.admin-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:7px}.admin-card .thumb{width:100%;height:88px;border-radius:8px;object-fit:cover;display:block;background:var(--paper-2)}.admin-card .ph{width:100%;height:88px;border-radius:8px;display:grid;place-items:center;font-size:.7rem;color:var(--ink2);background:var(--paper-2)}.admin-card b{font-size:.78rem;line-height:1.3;min-height:2.5em;font-weight:700}.admin-btns{display:flex;gap:4px;margin-top:auto}.admin-btns button,.admin-btns a{flex:1;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:.72rem;font-weight:600;text-decoration:none;color:var(--ink);padding:0 4px}.admin-btns .primary{background:var(--lapis);color:#FBF8F2;border-color:var(--lapis)}.admin-btns .primary:hover{background:var(--lapis-deep)}.admin-btns .danger{color:var(--madder);border-color:#E8C8C3}.admin-btns .danger:hover{background:#FBEEEB}.admin-input-group{margin-bottom:12px}.admin-input-group label{display:block;font-size:.8rem;font-weight:700;margin-bottom:4px;color:var(--ink2)}.admin-input-group input,.admin-input-group textarea,.admin-input-group select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);font-family:inherit;font-size:.9rem;background:var(--paper)}.admin-save-btn{padding:10px 20px;border-radius:8px;background:var(--turq);color:white;font-weight:700;border:none;font-family:inherit;cursor:pointer;width:100%}
 .admin-login-form{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;max-width:400px}.admin-login-form input{padding:12px;border-radius:8px;border:1px solid var(--line);font-family:inherit;background:var(--paper);text-align:center;font-size:1.2rem;letter-spacing:5px}.admin-login-form button{padding:12px;border-radius:8px;font-weight:700;font-family:inherit;border:none;background:var(--lapis);color:white;cursor:pointer}
 .editor-form{display:flex;flex-direction:column;gap:10px}.editor-form input,.editor-form textarea,.editor-form select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);font-family:inherit;font-size:.9rem;background:var(--paper)}.editor-form textarea{min-height:80px;resize:vertical}.step-editor{border:1px solid var(--line-soft);padding:10px;border-radius:8px;margin-bottom:10px;background:var(--card);position:relative}.step-editor .del-step{position:absolute;top:5px;left:5px;color:var(--madder);font-size:.7rem;background:var(--card);border:1px solid #E8C8C3;border-radius:4px;padding:2px 6px}
-.ticket-box{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--card)}.ticket-box .t-head{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:8px;color:var(--lapis-deep)}.ticket-box .t-msg{background:var(--paper);padding:10px;border-radius:8px;font-size:.9rem;margin-bottom:10px}.ticket-box .t-reply{background:var(--tint-turq);border:1px dashed var(--turq);padding:10px;border-radius:8px;font-size:.9rem;color:#0F5C56;margin-bottom:10px}.switch{position:relative;display:inline-block;width:46px;height:26px}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:var(--line);transition:.4s;border-radius:34px}.slider:before{position:absolute;content:"";height:18px;width:18px;left:4px;bottom:4px;background-color:white;transition:.4s;border-radi
+.ticket-box{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--card)}.ticket-box .t-head{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:8px;color:var(--lapis-deep)}.ticket-box .t-msg{background:var(--paper);padding:10px;border-radius:8px;font-size:.9rem;margin-bottom:10px}.ticket-box .t-reply{background:var(--tint-turq);border:1px dashed var(--turq);padding:10px;border-radius:8px;font-size:.9rem;color:#0F5C56;margin-bottom:10px}.switch{position:relative;display:inline-block;width:46px;height:26px}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:var(--line);transition:.4s;border-radius:34px}.slider:before{position:absolute;content:"";height:18px;width:18px;left:4px;bottom:4px;background-color:white;transition:.4s;border-radius:50%}input:checked + .slider{background-color:var(--turq)}input:checked + .slider:before{transform:translateX(20px)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#/" data-go="home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#164C6E" stroke-width="2"/>
+        <polygon points="20,6 25.4,14.6 35.6,17.6 28.6,25.8 29.8,36 20,31.4 10.2,36 11.4,25.8 4.4,17.6 14.6,14.6" fill="none" stroke="#B98314" stroke-width="1.4"/>
+        <circle cx="20" cy="20" r="4" fill="#97372C"/>
+      </svg>
+      <span>
+        <b>فُنَر</b>
+        <small>FUNÁR · آموزش کاردستی</small>
+      </span>
+    </a>
+    <span class="top-badge" id="progressBadge">۰ درس کامل</span>
+  </div>
+  <div class="tipstrip" id="tipstrip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>
+    <span id="tipText">در حال آماده‌سازی راهنما…</span>
+    <button type="button" id="tipAsk">بپرس</button>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer class="wrap foot" id="app-footer"></footer>
+
+<nav class="bottom" aria-label="ناوبری اصلی">
+  <div class="bottom-in">
+    <a href="#/" data-go="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+      <span>خانه</span>
+    </a>
+    <a href="#/search" data-go="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+      <span>جستجو</span>
+    </a>
+    <a href="#/progress" data-go="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span>پیشرفت</span>
+    </a>
+    <a href="#/settings" data-go="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>تنظیمات</span>
+    </a>
+  </div>
+</nav>
+
+<button class="orb" id="orb" type="button" aria-label="گفتگو با راهنمای فُنَر" aria-expanded="false">
+  <span class="pulse" aria-hidden="true"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/>
+    <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>
+  </svg>
+</button>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="false" aria-label="راهنمای هوشمند فُنَر">
+  <div class="sheet-head">
+    <div class="who">
+      <span class="avatar" aria-hidden="true">ر</span>
+      <span>
+        <b>راهنمای فُنَر</b>
+        <small>آنلاین · همراه تو در تمام مسیر</small>
+      </span>
+    </div>
+    <button class="sheet-close" id="sheetClose" type="button" aria-label="بستن گفتگو">×</button>
+  </div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="chips-row" id="chipsRow"></div>
+  <form class="composer" id="composer">
+    <input id="ask" type="text" autocomplete="off" placeholder="سؤالت را بنویس…" aria-label="متن سؤال">
+    <button type="submit" aria-label="ارسال">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    </button>
+  </form>
+</section>
+
+<div id="toast-container"></div>
+<input type="file" id="imgUploader" accept="image/*" style="display:none">
+
+<script>
+/* =========================================================
+   فُنَر — با مدیریت تیکت، تنظیمات کاربر و آیکون‌های سفارشی
+   ========================================================= */
+
+const STORE = { 
+  get(k, d) { 
+    try { 
+      const v = localStorage.getItem(k); 
+      if (!v) return d;
+      const parsed = JSON.parse(v);
+      return (parsed === null || parsed === undefined) ? d : parsed; 
+    } catch (e) { return d; } 
+  }, 
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } 
+};
+
+const LEVELS = ['آسان','متوسط','پیشرفته'];
+
+const DEFAULT_FAMILIES = [
+  {
+    id:'pottery',c:'#A9552F',glyph:'س',name:'سفالگری',level:2,
+    objects:[
+      { name:'کوزه', materials:'گِل رس (حدود ۵۰۰ گرم)، آب، دوغاب، پارچهٔ نخی', tools:'سطح صاف، چنگال، اسفنج، کوره', activeMins:120, waitMins:1440, tip:'خمیر را خوب ورز بده تا حباب هوا بیرون برود.', steps:[{ title:'آماده‌سازی و طراحی', desc:'کاغذی بردارید و ابعاد کوزه را روی آن بکشید.', tools:'کاغذ، مداد', success:'گل یکدست', mistake:'حباب', time:'۱۵ دقیقه' },{ title:'ساخت پایه', desc:'گل را به شکل توپ درآورید و بکوبید.', tools:'دست', success:'تراز', mistake:'کج', time:'۱۰ دقیقه' }] }
+    ]
+  },
+  { id:'basket', c:'#8A7233', glyph:'ب', name:'سبدبافی', level:1, objects:[{ name:'سبد نان', materials:'نی، آب', tools:'قیچی', activeMins:90, waitMins:0, tip:'نی را خیس کنید.', steps:[{title:'بافت',desc:'بافت سبد.',tools:'دست',success:'محکم',mistake:'شل',time:'۹۰ دقیقه'}] }] }
+];
+
+let APP_DATA = { 
+  families: STORE.get('funar.families.v1', null) || JSON.parse(JSON.stringify(DEFAULT_FAMILIES)), 
+  settings: STORE.get('funar.settings.v1', null) || { webLink: 'https://persian-mobile-game-uwt6.bolt.host', instaLink: 'https://www.instagram.com/bazaardigital.app?gwpx=MWpiM2lmcHltdGZrNg==', adminPin: '1234', soundOn: true },
+  tickets: STORE.get('funar.tickets.v1', null) || []
+};
+
+function saveData() {
+  STORE.set('funar.families.v1', APP_DATA.families);
+  STORE.set('funar.settings.v1', APP_DATA.settings);
+  STORE.set('funar.tickets.v1', APP_DATA.tickets);
+}
+
+let ALL_IDS = [];
+function rebuildAllIds() {
+  ALL_IDS = [];
+  APP_DATA.families.forEach(f => f.objects.forEach((_, oi) => ALL_IDS.push(lid(f.id, oi))));
+}
+
+const faNum = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const famById = id => APP_DATA.families.find(f => f.id === id) || null;
+const lid = (fid, oi) => fid + '|' + oi;
+const unid = id => { const [f, oi] = id.split('|'); return { f, oi: +oi }; };
+const idToHash = id => { const u = unid(id); return '#/f/' + u.f + '/' + u.oi; };
+
+const norm = s => String(s).toLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[؟?!.,،؛:«»"'()\-—_]/g, ' ').replace(/\s+/g, ' ').trim();
+const has = (q, arr) => arr.some(k => q.includes(k));
+
+let progress = STORE.get('funar.progress.v1', {}) || {};
+let chat = STORE.get('funar.chat.v1', []) || [];
+let chatChips = [];
+let sheetOpen = false;
+let state = { view: 'home', fam: null, oi: null, q: '' };
+let ADMIN_SESSION = false;
+
+function showToast(msg) {
+  const container = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  container.appendChild(t);
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2500);
+}
+
+function playSound() {
+  if (!APP_DATA.settings.soundOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.1);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.1);
+  } catch (e) {}
+}
+
+const ImageStore = {
+  db: null, cache: new Map(),
+  async init() {
+    return new Promise((resolve) => {
+      try {
+        const req = indexedDB.open('funar-images', 1);
+        req.onupgradeneeded = e => { const db = e.target.result; if (!db.objectStoreNames.contains('images')) db.createObjectStore('images'); };
+        req.onsuccess = e => {
+          ImageStore.db = e.target.result;
+          const store = ImageStore.db.transaction('images', 'readonly').objectStore('images');
+          const cur = store.openCursor();
+          cur.onsuccess = ev => {
+            const c = ev.target.result;
+            if (c) { ImageStore.cache.set(c.key, URL.createObjectURL(c.value)); c.continue(); }
+            else resolve();
+          };
+          cur.onerror = () => resolve();
+        };
+        req.onerror = () => resolve();
+      } catch (e) { resolve(); }
+    });
+  },
+  get(key) { return this.cache.get(key); },
+  async save(key, blob) {
+    return new Promise((res, rej) => {
+      if (!ImageStore.db) return rej(new Error('ذخیره‌سازی پشتیبانی نمی‌شود'));
+      const tx = ImageStore.db.transaction('images', 'readwrite');
+      const r = tx.objectStore('images').put(blob, key);
+      r.onsuccess = () => { const old = ImageStore.cache.get(key); if (old) URL.revokeObjectURL(old); ImageStore.cache.set(key, URL.createObjectURL(blob)); res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async remove(key) {
+    return new Promise((res, rej) => {
+      if (!ImageStore.db) return res();
+      const tx = ImageStore.db.transaction('images', 'readwrite');
+      const r = tx.objectStore('images').delete(key);
+      r.onsuccess = () => { const old = ImageStore.cache.get(key); if (old) URL.revokeObjectURL(old); ImageStore.cache.delete(key); res(); };
+      r.onerror = () => rej(r.error);
+    });
+  }
+};
+async function compressImage(file, maxSide = 1000, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) return reject(new Error('فایل، تصویر نیست'));
+    const img = new Image();
+    img.onload = () => {
+      const r = Math.min(maxSide / img.width, maxSide / img.height, 1);
+      const w = Math.round(img.width * r), h = Math.round(img.height * r);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      c.toBlob(b => b ? resolve(b) : reject(new Error('فشرده‌سازی ناموفق')), 'image/jpeg', quality);
+    };
+    img.onerror = () => reject(new Error('خواندن تصویر ناموفق'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+const imgKey = (fid, oi) => fid + '|' + oi;
+const customImg = (fid, oi) => ImageStore.get(imgKey(fid, oi));
+const famIconKey = fid => 'icon_' + fid;
+const customFamIcon = fid => ImageStore.get(famIconKey(fid));
+
+rebuildAllIds();
+
+function progOf(id) { const p = progress[id]; return (!p || !Array.isArray(p.s)) ? 0 : p.s.filter(Boolean).length; }
+function isDone(id) { const u = unid(id); const f = famById(u.f); if(!f) return false; const obj = f.objects[u.oi]; return obj ? progOf(id) === obj.steps.length : false; }
+function stepStates(id) {
+  const u = unid(id); const f = famById(u.f); const obj = f ? f.objects[u.oi] : null; const n = obj ? obj.steps.length : 5; const p = progress[id];
+  const base = new Array(n).fill(false); if (p && Array.isArray(p.s)) for (let i = 0; i < n; i++) base[i] = !!p.s[i]; return base;
+}
+function nextStepIndex(id) { return stepStates(id).indexOf(false); }
+function toggleStep(id, i) {
+  const u = unid(id); const f = famById(u.f); const obj = f ? f.objects[u.oi] : null; const n = obj ? obj.steps.length : 5;
+  const p = progress[id] || { s: new Array(n).fill(false), at: 0 };
+  while (p.s.length < n) p.s.push(false);
+  p.s[i] = !p.s[i]; p.at = Date.now(); progress[id] = p; STORE.set('funar.progress.v1', progress);
+  showToast(p.s[i] ? 'پیشرفت ذخیره شد ✓' : 'تیک مرحله برداشته شد');
+  playSound();
+  chat = []; STORE.set('funar.chat.v1', chat);
+  if (sheetOpen) { const r = answer(''); pushMsg('bot', r.text, r); renderChips(r.chips); }
+}
+function resetLesson(id) { delete progress[id]; STORE.set('funar.progress.v1', progress); }
+function totalDone() { let n = 0; Object.keys(progress).forEach(k => { if (isDone(k)) n++; }); return n; }
+function famDone(fid) { const f = famById(fid); if (!f) return 0; let n = 0; f.objects.forEach((_, oi) => { if (isDone(lid(fid, oi))) n++; }); return n; }
+function famTotal(fid) { const f = famById(fid); return f ? f.objects.length : 0; }
+function imageCount() { return ImageStore.cache.size; }
+
+const HELP_CHIPS = ['از کجا شروع کنم؟','مواد لازم چیه؟','مرحلهٔ بعد چیه؟','نکتهٔ استاد','پیشرفتم چطوره؟','چی بسازم؟'];
+
+function ctx() {
+  const f = state.fam ? famById(state.fam) : null;
+  const isLesson = state.view === 'lesson' && f && Number.isInteger(state.oi);
+  const obj = isLesson && f ? f.objects[state.oi] : null;
+  const id = isLesson ? lid(state.fam, state.oi) : null;
+  return { f, obj, id, step: id ? nextStepIndex(id) : -1 };
+}
+function recommendId() {
+  let best = null, bestAt = -1;
+  Object.keys(progress).forEach(id => {
+    const u = unid(id); const f = famById(u.f); if (!f) return;
+    const obj = f.objects[u.oi]; if(!obj) return;
+    const n = progOf(id), tot = obj.steps.length;
+    if (n > 0 && n < tot && (progress[id].at || 0) > bestAt) { best = id; bestAt = progress[id].at || 0; }
+  });
+  if (best) return best;
+  const sorted = [...APP_DATA.families].sort((a, b) => a.level - b.level);
+  for (const f of sorted) for (let oi = 0; oi < f.objects.length; oi++) {
+    const id = lid(f.id, oi); if (!isDone(id)) return id;
+  }
+  return null;
+}
+function nextAfter(id) { const i = ALL_IDS.indexOf(id); if (i === -1) return ALL_IDS[0]; return ALL_IDS[i + 1] || null; }
+function findFamilyInQuery(q) { return APP_DATA.families.find(f => has(q, f.keys || []) || q.includes(norm(f.name))) || null; }
+function findObjectInQuery(q) { for (const f of APP_DATA.families) for (let oi = 0; oi < f.objects.length; oi++) { if (q.includes(norm(f.objects[oi].name))) return { f, oi }; } return null; }
+
+function contextLine() {
+  const c = ctx();
+  if (state.view === 'lesson' && c.id) {
+    const tot = c.obj.steps.length;
+    if (c.step === -1) return 'این درس را کامل کردی. برویم سراغ درس بعدی؟';
+    return 'الان روی درس «' + c.obj.name + '» هستی و مرحلهٔ ' + faNum(c.step + 1) + ' از ' + faNum(tot) + ' مانده است.';
+  }
+  if (state.view === 'family' && c.f) return 'در رشتهٔ ' + c.f.name + ' هستی؛ ' + faNum(c.f.objects.length) + ' قطعه داری.';
+  if (state.view === 'admin') return 'در پنل مدیریت هستی.';
+  return 'از صفحهٔ اصلی شروع کنیم؛ یکی از ۱۲ رشته را انتخاب کن.';
+}
+
+function answer(raw) {
+  const q = norm(raw || ''); const c = ctx();
+  if (!q || has(q, ['سلام','درود','وقت بخیر','hi','hello'])) return { text:'سلام! من راهنمای فُنَر هستم.\n\n' + contextLine() + '\n\nهر سؤالی داشتی بپرس.', chips:HELP_CHIPS };
+  if (has(q, ['کمک','راهنما','چیکار میتونی','قابلیت','دستور'])) return { text:'می‌توانم مسیر را نشان دهم، مواد را بگویم، مرحلهٔ بعد را یادآوری کنم و در صورت خرابی راهنمایی‌ات کنم.', chips:HELP_CHIPS };
+  if (has(q, ['از کجا','شروع','اول چی','مسیر','پیشنهاد','بعدی'])) {
+    if (state.view === 'lesson' && c.id) {
+      if (c.step === -1) { const nx = nextAfter(c.id); if (!nx) return { text:'همهٔ درس‌ها را کامل کردی! 🎉', chips:HELP_CHIPS }; const u = unid(nx), f2 = famById(u.f), o2 = f2.objects[u.oi]; return { text:'درس بعدی: «' + o2.name + '» از ' + f2.name + '.', chips:HELP_CHIPS, action:{ label:'برو', go:'lesson:' + nx } }; }
+      const stepData = c.obj.steps[c.step];
+      return { text:stepData.title + ':\n«' + stepData.desc + '»\n\nوقتی تمام شد، دکمهٔ «انجام دادم» را بزن.', chips:['مرحلهٔ بعد چیه؟','نکتهٔ استاد','مواد لازم چیه؟'] };
+    }
+    const rec = recommendId(); if (!rec) return { text:'همهٔ درس‌ها را کامل کردی! 🎉', chips:HELP_CHIPS };
+    const u = unid(rec), f2 = famById(u.f), o2 = f2.objects[u.oi];
+    return { text:'پیشنهاد: «' + o2.name + '» از ' + f2.name + '.', chips:['مواد لازم چیه؟','نکتهٔ استاد'], action:{ label:'شروع', go:'lesson:' + rec } };
+  }
+  if (has(q, ['مواد','چی لازم','ابزار','وسایل'])) {
+    if (c.obj) return { text:'مواد و ابزار «' + c.obj.name + '»:\n' + c.obj.materials + '\n' + c.obj.tools, chips:['مرحلهٔ بعد چیه؟','نکتهٔ استاد'] };
+    const f = c.f || findFamilyInQuery(q);
+    if (f) return { text:'ابتدا یک قطعه از «' + f.name + '» انتخاب کن تا مواد آن را بگویم.', chips:f.objects.slice(0, 3).map(o => o.name) };
+    return { text:'اول یک رشته و قطعه انتخاب کن.', chips:['سفالگری','چرم‌دوزی','مکرومه'] };
+  }
+  if (has(q, ['مرحله','قدم','الان','بعدش'])) {
+    if (c.id) {
+      if (c.step === -1) return { text:'همهٔ مرحله‌ها کامل شد. آفرین!', chips:HELP_CHIPS, action:{ label:'درس بعدی', go:'lesson:' + (nextAfter(c.id) || c.id) } };
+      const stepData = c.obj.steps[c.step];
+      return { text:stepData.title + ':\n«' + stepData.desc + '»', chips:['این مرحله سخته','نکتهٔ استاد'] };
+    }
+    return { text:'اول یک درس باز کن. ' + contextLine(), chips:HELP_CHIPS };
+  }
+  if (has(q, ['چند دقیقه','چقدر وقت','زمان','طول می‌کشه'])) {
+    if (c.obj) return { text:'«' + c.obj.name + '» حدوداً ' + faNum(c.obj.activeMins) + ' دقیقه کار فعال نیاز دارد (زمان انتظار: ' + faNum(c.obj.waitMins) + ' دقیقه).', chips:['سخته؟','مواد لازم چیه؟'] };
+    return { text:'از ۴۵ دقیقه تا ۲۰۰ دقیقه کار فعال.', chips:['کاغذ و اوریگامی','چرم‌دوزی'] };
+  }
+  if (has(q, ['سخت','آسان','سطح','مشکل','بلد نیستم','تازه کار'])) {
+    if (c.f) return { text:'سطح «' + c.f.name + '» = ' + LEVELS[c.f.level - 1] + '.', chips:['از کجا شروع کنم؟','نکتهٔ استاد'] };
+    return { text:'آسان: کاغذ، نمد، سنگ. سخت: چرم‌دوزی، گل‌دوزی.', chips:['کاغذ و اوریگامی','نمد'] };
+  }
+  if (has(q, ['نکته','ترفند','فوت','تجربه','استاد'])) {
+    if (c.obj) return { text:'نکتهٔ «' + c.obj.name + '»:\n«' + c.obj.tip + '»', chips:['مواد لازم چیه؟','مرحلهٔ بعد چیه؟'] };
+    return { text:'قبل از شروع، یک نمونهٔ کوچک بساز.', chips:HELP_CHIPS };
+  }
+  if (has(q, ['پیشرفت','چقدر جلو','چند تا کردم'])) { const d = totalDone(); const pct = Math.round(d / ALL_IDS.length * 100); return { text:'تا اینجا ' + faNum(d) + ' درس را کامل کرده‌ای (' + faNum(pct) + ' درصد).', chips:HELP_CHIPS, action:{ label:'دیدن پیشرفت', go:'progress' } }; }
+  if (has(q, ['چی بسازم','پیشنهاد بده'])) { const rec = recommendId() || ALL_IDS[0]; const u = unid(rec), f2 = famById(u.f), o2 = f2.objects[u.oi]; return { text:'پیشنهاد: «' + o2.name + '» از ' + f2.name + '.', chips:['مواد لازم چیه؟'], action:{ label:'برو', go:'lesson:' + rec } }; }
+  if (has(q, ['خراب','نشد','اشتباه','پاره شد','شکست'])) { return { text:'نگران نباش، این بخشی از یادگیری است. دوباره از آخرین مرحلهٔ سالم شروع کن.', chips:['مرحلهٔ بعد چیه؟'] }; }
+  if (has(q, ['خسته','حوصله','بیخیال'])) return { text:'یک قدم کوچک بردار: فقط مرحلهٔ بعد.', chips:['مرحلهٔ بعد چیه؟'] };
+  if (has(q, ['عکس','تصویر','آپلود','مدیریت'])) return { text:'برای مدیریت، به بخش #/admin برو و رمز را وارد کن.', chips:['از کجا شروع کنم؟'] };
+  const fq = findFamilyInQuery(q); if (fq) return { text:'«' + fq.name + '»\nقطعات: ' + fq.objects.map(o=>o.name).join('، '), chips:['از کجا شروع کنم؟'], action:{ label:'برو به ' + fq.name, go:'fam:' + fq.id } };
+  const oq = findObjectInQuery(q); if (oq) return { text:'«' + oq.f.objects[oq.oi].name + '» از ' + oq.f.name + '.', chips:['مواد لازم چیه؟'], action:{ label:'برو', go:'lesson:' + lid(oq.f.id, oq.oi) } };
+  return { text:'متوجه نشدم.\n' + contextLine() + '\n\nمی‌توانی بپرسی: «مواد لازم چیه؟» یا «مرحلهٔ بعد چیه؟»', chips:HELP_CHIPS };
+}
+
+function lessonImage(color, label) {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="150" viewBox="0 0 320 150"><rect width="320" height="150" fill="' + color + '" opacity="0.16"/><text x="160" y="82" font-family="Vazirmatn, sans-serif" font-size="26" font-weight="700" fill="' + color + '" text-anchor="middle">' + esc(label) + '</text></svg>';
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+function imgTag(fid, oi, f, obj, cls, altText) {
+  const local = customImg(fid, oi); const serverSrc = 'images/' + fid + '-' + oi + '.jpg'; const fallback = lessonImage(f.c, obj); const src = local || serverSrc;
+  return '<img class="' + cls + '" src="' + src + '" alt="' + esc(altText || '') + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + fallback + '\'">';
+}
+function famTile(f) {
+  const custom = customFamIcon(f.id);
+  if (custom) {
+    return `<span class="tile" style="background:transparent;overflow:hidden"><img src="${custom}" alt="" style="width:100%;height:100%;object-fit:cover"></span>`;
+  }
+  return `<span class="tile" style="background:${f.c}">${esc(f.glyph)}</span>`;
+}
+
+function viewHome() {
+  const done = totalDone(); const rec = recommendId(); let recBlock = '';
+  if (rec) { const u = unid(rec), f = famById(u.f), o = f.objects[u.oi]; recBlock = '<div class="rec"><div class="rec-txt"><span class="rec-k">پیشنهاد راهنما</span><b>' + esc(o.name) + '</b><small>' + esc(f.name) + '</small></div><button class="btn primary" data-go="lesson:' + rec + '">شروع</button></div>'; }
+  let fams = '';
+  APP_DATA.families.forEach(f => { const d = famDone(f.id), tot = famTotal(f.id), pct = Math.round(d / tot * 100); fams += '<button class="fam" data-go="fam:' + f.id + '">' + famTile(f) + '<b>' + esc(f.name) + '</b><span class="meta">' + faNum(d) + ' / ' + faNum(tot) + ' درس</span><span class="bar"><i style="width:' + pct + '%"></i></span></button>'; });
+  return '<section class="hero"><div><h1>فُنَر</h1><p>کاردستی را قدم‌به‌قدم یاد بگیر، با دست بساز، و پیشرفتت را ببین. راهنمای هوشمند فُنَر در تمام مسیر کنارت است.</p><div class="stats"><span class="stat"><b>' + faNum(ALL_IDS.length) + '</b><span>درس</span></span><span class="stat"><b>' + faNum(APP_DATA.families.length) + '</b><span>رشته</span></span><span class="stat"><b>' + faNum(done) + '</b><span>درس کامل‌شده</span></span></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 220 220" focusable="false"><g fill="none" stroke-width="1.6" stroke="#164C6E"><polygon points="110,6 134,82 214,82 148,126 172,202 110,158 48,202 72,126 6,82 86,82"/><circle cx="110" cy="110" r="62"/></g><g fill="#B98314" opacity=".9"><circle cx="110" cy="6" r="3.2"/><circle cx="134" cy="82" r="3.2"/><circle cx="214" cy="82" r="3.2"/><circle cx="148" cy="126" r="3.2"/><circle cx="172" cy="202" r="3.2"/><circle cx="110" cy="158" r="3.2"/><circle cx="48" cy="202" r="3.2"/><circle cx="72" cy="126" r="3.2"/><circle cx="6" cy="82" r="3.2"/><circle cx="86" cy="82" r="3.2"/></g><g fill="none" stroke-width="1.6" stroke="#164C6E"><polygon points="110,86 117,108 141,108 121,122 128,144 110,130 92,144 99,122 79,108 103,108"/><circle cx="110" cy="110" r="7" fill="#164C6E" opacity=".85"/></g></svg></div></section>' + recBlock + '<div class="search"><input id="q" type="search" autocomplete="off" placeholder="جستجوی کاردستی، قطعه یا رشته…" aria-label="جستجو"></div><div class="sec-head"><h2>خانواده‌های کاردستی</h2><span class="hint">' + faNum(APP_DATA.families.length) + ' رشته</span></div><div class="fams">' + fams + '</div>';
+}
+function resultsHtml(q) {
+  if (!q.trim()) return '<p class="empty">نام یک کاردستی یا رشته را بنویس.</p>';
+  const needle = norm(q); const hits = [];
+  for (const f of APP_DATA.families) f.objects.forEach((o, oi) => { const hay = norm(o.name + ' ' + f.name); if (hay.includes(needle)) hits.push({ f, oi, o, id: lid(f.id, oi) }); });
+  if (!hits.length) return '<p class="empty">چیزی پیدا نشد.</p>';
+  return '<div class="results">' + hits.slice(0, 60).map(h => '<button class="res" data-go="lesson:' + h.id + '"><span><b>' + esc(h.o.name) + '</b><small>' + esc(h.f.name) + '</small></span>' + (isDone(h.id) ? '<span class="tag lapis">تمام</span>' : '') + '</button>').join('') + '</div>';
+}
+function viewSearch() { return '<div class="sec-head"><h2>جستجو</h2><span class="hint" id="hits"></span></div><div class="search"><input id="q" type="search" autocomplete="off" placeholder="جستجوی کاردستی…" value="' + esc(state.q) + '" aria-label="جستجو"></div><div id="results">' + resultsHtml(state.q) + '</div>'; }
+function viewFamily(fid) {
+  const f = famById(fid); if (!f) return '<p class="empty">این رشته پیدا نشد.</p>';
+  let chips = '';
+  f.objects.forEach((o, oi) => {
+    const id = lid(fid, oi); const done = isDone(id); const p = progOf(id); const tot = o.steps.length;
+    const cls = done ? 'chip done' : (p > 0 ? 'chip part' : 'chip'); const local = customImg(fid, oi);
+    const indicator = local ? '<img class="chip-thumb" src="' + local + '" alt="">' : '<span class="dot" aria-hidden="true"></span>';
+    chips += '<button class="' + cls + '" data-go="lesson:' + id + '"><span>' + esc(o.name) + '</span>' + indicator + '</button>';
+  });
+  return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>' + esc(f.name) + '</span></div><h1 class="lesson-title">' + esc(f.name) + '</h1><div class="lesson-sub"><span class="tag lapis">' + faNum(famTotal(fid)) + ' درس</span><span class="tag">' + LEVELS[f.level - 1] + '</span></div><div class="sec-head"><h2>کدام قطعه را می‌سازی؟</h2><span class="hint">' + faNum(f.objects.length) + ' قطعه</span></div><div class="chips-grid">' + chips + '</div>';
+}
+
+function viewLesson(fid, oi) {
+  const f = famById(fid); if (!f || !f.objects[oi]) return '<p class="empty">این درس پیدا نشد.</p>';
+  const obj = f.objects[oi]; const id = lid(fid, oi); const states = stepStates(id); const p = states.filter(Boolean).length; const tot = obj.steps.length; const complete = p === tot;
+  
+  let lis = '';
+  obj.steps.forEach((stepData, i) => {
+    const done = states[i];
+    let metaHtml = '';
+    if (stepData.tools || stepData.success || stepData.mistake) {
+      metaHtml += '<div class="step-meta">';
+      if (stepData.tools) metaHtml += `<div><b>ابزار:</b> <span>${esc(stepData.tools)}</span></div>`;
+      if (stepData.success) metaHtml += `<div><b>نشانه موفقیت:</b> <span>${esc(stepData.success)}</span></div>`;
+      if (stepData.mistake) metaHtml += `<div><b>خطای رایج:</b> <span>${esc(stepData.mistake)}</span></div>`;
+      metaHtml += '</div>';
+    }
+
+    lis += `<li class="step${done ? ' done' : ''}">
+      <span class="n" aria-hidden="true">${done ? '✓' : faNum(i + 1)}</span>
+      <div class="step-content">
+        <p class="title">${esc(stepData.title)}</p>
+        <p class="desc">${esc(stepData.desc)}</p>
+        ${metaHtml}
+        <button class="tick" data-act="tick" data-id="${id}" data-i="${i}">${done ? 'انجام شد ✓' : 'این مرحله را انجام دادم'}</button>
+      </div>
+    </li>`;
+  });
+
+  const banner = complete ? '<div class="done-banner"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#1A7A73" stroke-width="2.5"/><path d="m13 22 6.5 7L31 15" fill="none" stroke="#1A7A73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><p>آفرین! این درس کامل شد.</p></div>' : '';
+  const nx = nextAfter(id); const nextBtn = (complete && nx) ? '<button class="btn primary" data-go="lesson:' + nx + '">درس بعدی ←</button>' : '';
+  
+  return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><button data-go="fam:' + fid + '">' + esc(f.name) + '</button><span>›</span><span>' + esc(obj.name) + '</span></div>' + imgTag(fid, oi, f, obj.name, 'lesson-img', obj.name) + '<h1 class="lesson-title">' + esc(obj.name) + '</h1><div class="lesson-sub"><span class="tag lapis">درس ' + faNum(oi + 1) + ' از ' + faNum(f.objects.length) + '</span><span class="tag">' + LEVELS[f.level - 1] + '</span><span class="tag gold">' + faNum(obj.activeMins) + ' دقیقه کار فعال</span>' + (obj.waitMins ? '<span class="tag">' + faNum(obj.waitMins) + ' دقیقه زمان انتظار</span>' : '') + '</div><div class="panel"><div class="pbar"><i style="width:' + (p / tot * 100) + '%"></i></div><div class="pmeta"><span>' + faNum(p) + ' / ' + faNum(tot) + ' مرحله</span><span>' + faNum(Math.round(p / tot * 100)) + ' درصد</span></div></div><div class="panel"><h3>مواد و ابزار</h3><p>' + esc(obj.materials) + '</p><p style="margin-top:5px">' + esc(obj.tools) + '</p></div><div class="panel tip"><h3>نکتهٔ استاد</h3><p>' + esc(obj.tip) + '</p></div><div class="sec-head"><h2>مراحل کار</h2><span class="hint">' + faNum(tot) + ' مرحله</span></div><ol class="steps">' + lis + '</ol>' + banner + '<div class="navrow"><button class="btn ghost" data-go="fam:' + fid + '">← بازگشت</button>' + nextBtn + (p > 0 ? '<button class="btn ghost" data-act="reset" data-id="' + id + '">پاک‌کردن پیشرفت این درس</button>' : '') + '</div>';
+}
+
+function viewProgress() {
+  const done = totalDone(); 
+  let startedCount = 0;
+  let rows = '';
+  
+  APP_DATA.families.forEach(f => {
+    let fDone = 0, fStarted = 0;
+    f.objects.forEach((_, oi) => {
+      const id = lid(f.id, oi);
+      const p = progOf(id);
+      if (p > 0) fStarted++;
+      if (p === f.objects[oi].steps.length) fDone++;
+    });
+    if (fStarted > 0) {
+      startedCount += fStarted;
+      rows += '<button class="row" data-go="fam:' + f.id + '">' +
+        famTile(f) +
+        '<b>' + esc(f.name) + '</b>' +
+        '<span class="cnt">' + faNum(fDone) + ' کامل از ' + faNum(fStarted) + ' شروع‌شده</span>' +
+        '<span class="bar"><i style="width:' + (fDone / fStarted * 100) + '%"></i></span>' +
+        '</button>';
+    }
+  });
+
+  return '<div class="sec-head"><h2>پیشرفت تو</h2><span class="hint">' + faNum(done) + ' / ' + faNum(ALL_IDS.length) + ' درس</span></div>' +
+    '<div class="panel"><div class="pbar"><i style="width:' + (done / ALL_IDS.length * 100) + '%"></i></div>' +
+      '<div class="pmeta"><span>' + faNum(done) + ' درس کامل‌شده</span><span>' + faNum(startedCount) + ' درس در حال انجام</span></div></div>' +
+    (rows ? '<div class="rows">' + rows + '</div>' : '<p class="empty">هنوز درسی شروع نکرده‌ای.</p>') +
+    (done > 0 ? '<div class="navrow"><button class="btn ghost" data-act="resetAll">پاک‌کردن کل پیشرفت</button></div>' : '');
+}
+
+// ==========================================
+// تنظیمات کاربر
+// ==========================================
+function viewSettings() {
+  let ticketsHtml = '';
+  if (APP_DATA.tickets.length) {
+    APP_DATA.tickets.forEach(t => {
+      ticketsHtml += `
+        <div class="ticket-box">
+          <div class="t-head"><span>موضوع: ${esc(t.subject)}</span><span>${new Date(t.date).toLocaleDateString('fa-IR')}</span></div>
+          <div class="t-msg">${esc(t.message)}</div>
+          ${t.reply ? `<div class="t-reply"><b>پاسخ پشتیبانی:</b><br>${esc(t.reply)}</div>` : '<div class="t-reply" style="background:var(--tint-gold);border-color:var(--gold);color:#7A5209">در انتظار پاسخ...</div>'}
+        </div>
+      `;
+    });
+  } else {
+    ticketsHtml = '<p class="empty">هنوز تیکتی ارسال نکرده‌اید.</p>';
+  }
+
+  return `
+    <div class="sec-head"><h2>تنظیمات</h2></div>
+    
+    <div class="panel" style="display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <h3 style="margin:0">صدای برنامه</h3>
+        <p style="font-size:.8rem;color:var(--ink2)">افکت‌های صوتی هنگام تیک زدن</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="soundToggle" ${APP_DATA.settings.soundOn ? 'checked' : ''}>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="sec-head"><h2>پشتیبانی و تیکت</h2></div>
+    
+    <div class="panel">
+      <h3>ارسال تیکت جدید</h3>
+      <div class="editor-form">
+        <input type="text" id="ticketSubject" placeholder="موضوع (مثلاً: مشکل در ورود)">
+        <textarea id="ticketMessage" placeholder="مشکل یا سوال خود را بنویسید..."></textarea>
+        <button class="btn primary" data-act="submitTicket" style="width:100%">ارسال تیکت</button>
+      </div>
+    </div>
+
+    <div class="sec-head"><h2>تیکت‌های من</h2></div>
+    <div>${ticketsHtml}</div>
+  `;
+}
+
+// ==========================================
+// پنل مدیریت
+// ==========================================
+let adminTab = 'dashboard';
+let editingFamily = null;
+let editingObject = null;
+let tempSteps = [];
+
+function viewAdmin() {
+  if (!ADMIN_SESSION) {
+    return `
+      <div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>مدیریت</span></div>
+      <div class="panel">
+        <h3>ورود به پنل مدیریت</h3>
+        <p>برای امنیت بیشتر، لطفاً رمز عبور (PIN) خود را وارد کنید.</p>
+        <div class="admin-login-form">
+          <input type="password" id="adminPinInput" placeholder="رمز ۴ رقمی" maxlength="4">
+          <button data-act="verifyPin">ورود به پنل</button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (editingFamily) {
+    const isNew = editingFamily === 'new';
+    const f = isNew ? { name:'', glyph:'', c:'#164C6E', level:1 } : famById(editingFamily);
+    return `
+      <div class="crumbs"><button data-act="adminTab" data-tab="content">بازگشت</button><span>›</span><span>${isNew ? 'رشته جدید' : 'ویرایش ' + esc(f.name)}</span></div>
+      <div class="panel">
+        <h3>اطلاعات رشته</h3>
+        <div class="editor-form">
+          <label>نام رشته</label>
+          <input type="text" id="fam-name" value="${esc(f.name)}">
+          <label>حرف نشانه</label>
+          <input type="text" id="fam-glyph" maxlength="1" value="${esc(f.glyph)}">
+          <label>رنگ (کد HEX)</label>
+          <input type="text" id="fam-color" value="${esc(f.c)}">
+          <label>سطح سختی</label>
+          <select id="fam-level">
+            <option value="1" ${f.level == 1 ? 'selected' : ''}>آسان</option>
+            <option value="2" ${f.level == 2 ? 'selected' : ''}>متوسط</option>
+            <option value="3" ${f.level == 3 ? 'selected' : ''}>پیشرفته</option>
+          </select>
+        </div>
+      </div>
+      <button class="admin-save-btn" data-act="saveFamily">ذخیره رشته</button>
+    `;
+  }
+
+  if (editingObject) {
+    const f = famById(editingObject.fid);
+    const isNew = editingObject.oi === 'new';
+    const obj = isNew ? { name:'', materials:'', tools:'', tip:'', activeMins:60, waitMins:0, steps:[] } : f.objects[editingObject.oi];
+    
+    let stepsHtml = '';
+    (isNew ? tempSteps : obj.steps).forEach((s, i) => {
+      stepsHtml += `
+        <div class="step-editor">
+          <button class="del-step" data-act="delStep" data-i="${i}">حذف</button>
+          <label>عنوان مرحله ${i+1}</label>
+          <input type="text" class="edit-step-title" data-i="${i}" value="${esc(s.title)}">
+          <label>توضیحات</label>
+          <textarea class="edit-step-desc" data-i="${i}">${esc(s.desc)}</textarea>
+          <label>ابزار</label>
+          <input type="text" class="edit-step-tools" data-i="${i}" value="${esc(s.tools || '')}">
+          <label>نشانه موفقیت</label>
+          <input type="text" class="edit-step-success" data-i="${i}" value="${esc(s.success || '')}">
+          <label>خطای رایج</label>
+          <input type="text" class="edit-step-mistake" data-i="${i}" value="${esc(s.mistake || '')}">
+          <label>زمان</label>
+          <input type="text" class="edit-step-time" data-i="${i}" value="${esc(s.time || '')}">
+        </div>
+      `;
+    });
+
+    return `
+      <div class="crumbs"><button data-act="adminObjects" data-fid="${editingObject.fid}">بازگشت</button><span>›</span><span>${isNew ? 'قطعه جدید' : 'ویرایش ' + esc(obj.name)}</span></div>
+      <div class="panel">
+        <h3>اطلاعات کلی قطعه</h3>
+        <div class="editor-form">
+          <label>نام قطعه</label>
+          <input type="text" id="obj-name" value="${esc(obj.name)}">
+          <label>مواد اولیه</label>
+          <textarea id="obj-materials">${esc(obj.materials)}</textarea>
+          <label>ابزار</label>
+          <textarea id="obj-tools">${esc(obj.tools)}</textarea>
+          <label>نکته استاد</label>
+          <textarea id="obj-tip">${esc(obj.tip)}</textarea>
+          <label>زمان کار فعال (دقیقه)</label>
+          <input type="number" id="obj-activeMins" value="${obj.activeMins}">
+          <label>زمان انتظار (دقیقه)</label>
+          <input type="number" id="obj-waitMins" value="${obj.waitMins}">
+        </div>
+      </div>
+      <div class="panel">
+        <h3>مراحل کار</h3>
+        <div class="editor-form">${stepsHtml}</div>
+        <button class="btn small ghost" data-act="addStep" style="margin-top:10px">+ افزودن مرحله</button>
+      </div>
+      <button class="admin-save-btn" data-act="saveObject">ذخیره کل تغییرات</button>
+    `;
+  }
+
+  if (adminTab === 'content') {
+    let html = `<div class="panel tip"><p><b>راهنما:</b> در این بخش می‌توانید رشته جدید اضافه کنید یا رشته‌های موجود را ویرایش کنید.</p></div>`;
+    html += `<div class="navrow"><button class="btn primary" data-act="newFamily">+ افزودن رشته جدید</button></div>`;
+    html += `<div class="admin-grid">`;
+    APP_DATA.families.forEach(f => {
+      html += `<div class="admin-card" style="min-height:auto;">
+        ${famTile(f)}
+        <b>${esc(f.name)}</b>
+        <div class="admin-btns" style="flex-direction:column;gap:4px">
+          <button class="primary" data-act="adminObjects" data-fid="${f.id}">مدیریت قطعات</button>
+          <button data-act="editFamily" data-id="${f.id}">ویرایش رشته</button>
+          <button class="danger" data-act="delFamily" data-id="${f.id}">حذف رشته</button>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+    return html;
+  }
+
+  if (adminTab === 'objects' && state.adminFid) {
+    const f = famById(state.adminFid);
+    let html = `<div class="crumbs"><button data-act="adminTab" data-tab="content">بازگشت به رشته‌ها</button><span>›</span><span>${esc(f.name)}</span></div>`;
+    html += `<div class="navrow"><button class="btn primary" data-act="newObject" data-fid="${f.id}">+ افزودن قطعه جدید</button></div>`;
+    html += `<div class="admin-grid">`;
+    f.objects.forEach((o, oi) => {
+      html += `<div class="admin-card" style="min-height:auto;">
+        <b>${esc(o.name)}</b>
+        <div class="admin-btns" style="flex-direction:column;gap:4px">
+          <button class="primary" data-act="editObject" data-fid="${f.id}" data-oi="${oi}">ویرایش مراحل</button>
+          <button class="danger" data-act="delObject" data-fid="${f.id}" data-oi="${oi}">حذف قطعه</button>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+    return html;
+  }
+
+  let contentHtml = '';
+  if (adminTab === 'dashboard') {
+    contentHtml = `
+      <div class="panel">
+        <h3>داشبورد مدیریت</h3>
+        <p>خوش آمدید. در این پنل می‌توانید تمام محتوای برنامه را مدیریت کنید.</p>
+        <div class="stats" style="margin-top:15px;">
+          <span class="stat"><b>${faNum(ALL_IDS.length)}</b><span>کل درس‌ها</span></span>
+          <span class="stat"><b>${faNum(imageCount())}</b><span>تصاویر آپلود شده</span></span>
+        </div>
+      </div>
+    `;
+  } else if (adminTab === 'images') {
+    contentHtml = `<div class="panel tip"><p><b>راهنما:</b> برای هر قطعه یک عکس آپلود کنید.</p></div>`;
+    APP_DATA.families.forEach(f => {
+      contentHtml += '<div class="sec-head"><h2>' + esc(f.name) + '</h2></div><div class="admin-grid">';
+      f.objects.forEach((o, oi) => {
+        const key = imgKey(f.id, oi); const local = ImageStore.get(key);
+        contentHtml += '<div class="admin-card">' + (local ? '<img class="thumb" src="' + local + '" alt="">' : '<div class="ph">بدون عکس</div>') + '<b>' + esc(o.name) + '</b><div class="admin-btns"><button class="primary" data-act="uploadImg" data-fid="' + f.id + '" data-oi="' + oi + '">📷 آپلود</button>' + (local ? '<button class="danger" data-act="removeImg" data-fid="' + f.id + '" data-oi="' + oi + '">🗑</button>' : '') + '</div></div>';
+      });
+      contentHtml += '</div>';
+    });
+  } else if (adminTab === 'icons') {
+    contentHtml = `<div class="panel tip"><p><b>راهنما:</b> برای هر رشته می‌توانید یک عکس (آیکون) آپلود کنید. اگر آپلود نکنید، حرف نشانه (مثل «س») نمایش داده می‌شود.</p></div>`;
+    contentHtml += '<div class="admin-grid">';
+    APP_DATA.families.forEach(f => {
+      const key = famIconKey(f.id); const local = ImageStore.get(key);
+      contentHtml += `<div class="admin-card">
+        ${local ? `<img class="thumb" src="${local}" alt="" style="border-radius:50%;width:60px;height:60px;margin:0 auto">` : `<div class="ph" style="border-radius:50%;width:60px;height:60px;margin:0 auto;background:${f.c}20;color:${f.c};font-size:1.5rem">${esc(f.glyph)}</div>`}
+        <b style="text-align:center">${esc(f.name)}</b>
+        <div class="admin-btns" style="flex-direction:column;gap:4px">
+          <button class="primary" data-act="uploadFamIcon" data-fid="${f.id}">📷 آپلود آیکون</button>
+          ${local ? `<button class="danger" data-act="removeFamIcon" data-fid="${f.id}">🗑 حذف</button>` : ''}
+        </div>
+      </div>`;
+    });
+    contentHtml += '</div>';
+  } else if (adminTab === 'tickets') {
+    contentHtml = `<div class="panel tip"><p><b>راهنما:</b> در این بخش می‌توانید تیکت‌های کاربران را مشاهده و به آن‌ها پاسخ دهید.</p></div>`;
+    if (APP_DATA.tickets.length === 0) {
+      contentHtml += '<p class="empty">هیچ تیکتی وجود ندارد.</p>';
+    } else {
+      APP_DATA.tickets.forEach(t => {
+        contentHtml += `
+          <div class="ticket-box">
+            <div class="t-head"><span>موضوع: ${esc(t.subject)}</span><span>${new Date(t.date).toLocaleDateString('fa-IR')}</span></div>
+            <div class="t-msg">${esc(t.message)}</div>
+            ${t.reply ? `<div class="t-reply"><b>پاسخ شما:</b><br>${esc(t.reply)}</div>` : ''}
+            <div class="editor-form">
+              <textarea id="reply_${t.id}" placeholder="پاسخ خود را بنویسید...">${esc(t.reply || '')}</textarea>
+              <button class="btn primary" data-act="replyTicket" data-id="${t.id}" style="width:100%">ذخیره پاسخ</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+  } else if (adminTab === 'settings') {
+    contentHtml = `
+      <div class="panel">
+        <h3>تنظیمات برنامه</h3>
+        <div class="admin-input-group"><label>لینک وب‌سایت</label><input type="text" id="setWebLink" value="${esc(APP_DATA.settings.webLink || '')}"></div>
+        <div class="admin-input-group"><label>لینک اینستاگرام</label><input type="text" id="setInstaLink" value="${esc(APP_DATA.settings.instaLink || '')}"></div>
+        <button class="admin-save-btn" data-act="saveSettings">ذخیره تغییرات</button>
+      </div>
+    `;
+  } else if (adminTab === 'security') {
+    contentHtml = `
+      <div class="panel">
+        <h3>تغییر رمز عبور (PIN)</h3>
+        <div class="admin-input-group"><label>رمز جدید (۴ رقمی)</label><input type="password" id="newPinInput" maxlength="4" placeholder="****"></div>
+        <button class="admin-save-btn" data-act="changePin">ذخیره رمز جدید</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="admin-head">
+      <h2>پنل مدیریت فُنَر</h2>
+      <button class="btn small ghost" data-act="adminLogout">خروج</button>
+    </div>
+    <div class="admin-tabs">
+      <div class="admin-tab ${adminTab === 'dashboard' ? 'active' : ''}" data-act="adminTab" data-tab="dashboard">داشبورد</div>
+      <div class="admin-tab ${adminTab === 'images' ? 'active' : ''}" data-act="adminTab" data-tab="images">تصاویر</div>
+      <div class="admin-tab ${adminTab === 'icons' ? 'active' : ''}" data-act="adminTab" data-tab="icons">آیکون رشته‌ها</div>
+      <div class="admin-tab ${adminTab === 'content' ? 'active' : ''}" data-act="adminTab" data-tab="content">مدیریت محتوا</div>
+      <div class="admin-tab ${adminTab === 'tickets' ? 'active' : ''}" data-act="adminTab" data-tab="tickets">تیکت‌ها</div>
+      <div class="admin-tab ${adminTab === 'settings' ? 'active' : ''}" data-act="adminTab" data-tab="settings">لینک‌ها</div>
+      <div class="admin-tab ${adminTab === 'security' ? 'active' : ''}" data-act="adminTab" data-tab="security">امنیت</div>
+    </div>
+    <div class="admin-content active">${contentHtml}</div>
+  `;
+}
+
+function renderFooter() {
+  const footer = document.getElementById('app-footer');
+  if (!footer) return;
+  const web = APP_DATA.settings.webLink || '#';
+  const insta = APP_DATA.settings.instaLink || '#';
+  footer.innerHTML = `
+    <p style="margin:0">فُنَر · ۱۲ رشته · ۱۴۴ قطعه · ۱۰۰۸ درس</p>
+    <div class="social-links">
+      <a href="${esc(web)}" target="_blank" rel="noopener noreferrer" class="social-link web">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+        وب‌سایت ما
+      </a>
+      <a href="${esc(insta)}" target="_blank" rel="noopener noreferrer" class="social-link insta">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        اینستاگرام
+      </a>
+    </div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+      <p style="margin:0"><strong>سازنده و طراح:</strong> سید ابراهیم خیبرگیر</p>
+      <p style="margin:4px 0 0;font-family:var(--mono)">۰۹۱۶۰۰۵۴۱۳۷</p>
+    </div>
+  `;
+}
+
+function hintFor() {
+  const c = ctx();
+  if (state.view === 'admin') return 'در پنل مدیریت هستی.';
+  if (state.view === 'settings') return 'در تنظیمات هستی. صدا را کنترل کن یا تیکت بفرست.';
+  if (state.view === 'home') return totalDone() > 0 ? 'تا حالا ' + faNum(totalDone()) + ' درس را کامل کرده‌ای.' : 'برای شروع، یکی از رشته‌ها را انتخاب کن.';
+  if (state.view === 'family' && c.f) return 'در ' + c.f.name + ' ' + faNum(c.f.objects.length) + ' قطعه داری.';
+  if (state.view === 'lesson' && c.id) { if (c.step === -1) return 'این درس را کامل کردی!'; const s = c.obj.steps[c.step]; return 'الان مرحلهٔ ' + faNum(c.step + 1) + ': ' + (s.title.length > 90 ? s.title.slice(0, 90) + '…' : s.title); }
+  if (state.view === 'progress') return 'هر درسی که کامل کنی، همین‌جا سبز می‌شود.';
+  if (state.view === 'search') return 'نام کاردستی یا وسیله را بنویس.';
+  return 'من راهنمای تو هستم.';
+}
+function parseHash() {
+  const h = location.hash.replace(/^#\/?/, ''); const parts = h.split('/').filter(Boolean);
+  if (parts[0] === 'f' && parts[1]) {
+    const f = famById(parts[1]); if (!f) return { view:'home', fam:null, oi:null, q:'' };
+    if (parts[2] !== undefined) { const oi = Number(parts[2]); if (Number.isInteger(oi) && f.objects[oi]) return { view:'lesson', fam:f.id, oi, q:'' }; }
+    return { view:'family', fam:f.id, oi:null, q:'' };
+  }
+  if (parts[0] === 'search') return { view:'search', fam:null, oi:null, q:state.q || '' };
+  if (parts[0] === 'progress') return { view:'progress', fam:null, oi:null, q:'' };
+  if (parts[0] === 'settings') return { view:'settings', fam:null, oi:null, q:'' };
+  if (parts[0] === 'admin') return { view:'admin', fam:null, oi:null, q:'' };
+  return { view:'home', fam:null, oi:null, q:'' };
+}
+function goTo(token) {
+  if (token === 'home') location.hash = '#/'; else if (token === 'search') location.hash = '#/search'; else if (token === 'progress') location.hash = '#/progress'; else if (token === 'settings') location.hash = '#/settings';
+  else if (token.startsWith('fam:')) location.hash = '#/f/' + token.slice(4);
+  else if (token.startsWith('lesson:')) { location.hash = idToHash(token.slice(7)); }
+  else if (token === 'admin') location.hash = '#/admin';
+}
+function render() {
+  const app = document.getElementById('app'); let html = '';
+  if (state.view === 'family') html = viewFamily(state.fam); else if (state.view === 'lesson') html = viewLesson(state.fam, state.oi); else if (state.view === 'progress') html = viewProgress(); else if (state.view === 'search') html = viewSearch(); else if (state.view === 'settings') html = viewSettings(); else if (state.view === 'admin') html = viewAdmin(); else html = viewHome();
+  app.innerHTML = html;
+  document.getElementById('tipText').textContent = hintFor(); document.getElementById('progressBadge').textContent = faNum(totalDone()) + ' درس کامل';
+  document.querySelectorAll('.bottom a').forEach(a => { const t = a.dataset.go; const active = (t === 'home' && ['home','family','lesson'].includes(state.view)) || (t === 'search' && state.view === 'search') || (t === 'progress' && state.view === 'progress') || (t === 'settings' && state.view === 'settings'); if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const q = document.getElementById('q');
+  if (q) {
+    if (state.view === 'search') { const hits = document.getElementById('hits'); if (hits) hits.textContent = faNum((resultsHtml(state.q).match(/class="res"/g) || []).length) + ' نتیجه'; }
+    q.addEventListener('input', e => {
+      const val = e.target.value;
+      if (state.view === 'search') { state.q = val; const box = document.getElementById('results'); if (box) box.innerHTML = resultsHtml(val); const hits = document.getElementById('hits'); if (hits) hits.textContent = faNum((resultsHtml(val).match(/class="res"/g) || []).length) + ' نتیجه'; }
+      else { state.q = val; state.view = 'search'; location.hash = '#/search'; render(); const nq = document.getElementById('q'); if (nq) { nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); } }
+    });
+  }
+  // فعالسازی کلید صدا در تنظیمات
+  const soundToggle = document.getElementById('soundToggle');
+  if (soundToggle) {
+    soundToggle.addEventListener('change', e => {
+      APP_DATA.settings.soundOn = e.target.checked;
+      saveData();
+      if (e.target.checked) playSound();
+    });
+  }
+  renderFooter();
+}
+const chatEl = document.getElementById('chat'); const chipsEl = document.getElementById('chipsRow');
+function renderChat() { chatEl.innerHTML = chat.map(m => { let inner = esc(m.text); if (m.action && m.action.label) inner += '<br><button class="act" data-go="' + esc(m.action.go) + '">' + esc(m.action.label) + '</button>'; return '<div class="msg ' + (m.role === 'me' ? 'me' : 'bot') + '">' + inner + '</div>'; }).join(''); chatEl.scrollTop = chatEl.scrollHeight; }
+function renderChips(list) { chatChips = list || HELP_CHIPS; chipsEl.innerHTML = chatChips.map(c => '<button class="schip" data-chip="' + esc(c) + '">' + esc(c) + '</button>').join(''); }
+function pushMsg(role, text, extra) { chat.push({ role, text, action: extra && extra.action ? extra.action : null }); if (chat.length > 60) chat = chat.slice(-60); STORE.set('funar.chat.v1', chat); renderChat(); }
+function showTyping() { const d = document.createElement('div'); d.className = 'typing'; d.id = 'typing'; d.innerHTML = '<i></i><i></i><i></i>'; chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight; }
+function hideTyping() { const d = document.getElementById('typing'); if (d) d.remove(); }
+function askBot(text) { const clean = (text || '').trim(); if (clean) pushMsg('me', clean); showTyping(); renderChips(['در حال فکر کردن…']); setTimeout(() => { hideTyping(); const r = answer(clean); pushMsg('bot', r.text, r); renderChips(r.chips); }, 340); }
+function openSheet() { 
+  sheetOpen = true; 
+  document.getElementById('sheet').classList.add('open'); 
+  document.getElementById('scrim').classList.add('on'); 
+  document.getElementById('orb').setAttribute('aria-expanded', 'true'); 
+  if (!chat.length) { const r = answer(''); pushMsg('bot', r.text, r); renderChips(r.chips); } 
+  else { renderChat(); renderChips(chatChips); } 
+  setTimeout(() => document.getElementById('ask').focus({ preventScroll: true }), 260); 
+}
+function closeSheet() { sheetOpen = false; document.getElementById('sheet').classList.remove('open'); document.getElementById('scrim').classList.remove('on'); document.getElementById('orb').setAttribute('aria-expanded', 'false'); }
+
+document.addEventListener('click', e => {
+  const goEl = e.target.closest('[data-go]'); if (goEl) { if (goEl.tagName === 'A') e.preventDefault(); goTo(goEl.dataset.go); if (window.innerWidth < 820) closeSheet(); return; }
+  const chip = e.target.closest('[data-chip]'); if (chip) { askBot(chip.dataset.chip); return; }
+  const actEl = e.target.closest('[data-act]'); if (!actEl) return; const act = actEl.dataset.act;
+  
+  if (act === 'tick') { 
+    const id = actEl.dataset.id, i = Number(actEl.dataset.i); 
+    toggleStep(id, i); 
+    const y = window.scrollY; 
+    render(); 
+    window.scrollTo(0, y); 
+    const btn = document.querySelector('[data-act="tick"][data-id="' + id + '"][data-i="' + i + '"]'); 
+    if (btn) btn.focus({ preventScroll: true }); 
+    return; 
+  }
+  if (act === 'reset') { if (confirm('پیشرفت این درس پاک شود؟')) { resetLesson(actEl.dataset.id); render(); pushMsg('bot', 'پیشرفت این درس پاک شد.'); renderChips(['از کجا شروع کنم؟','مواد لازم چیه؟']); } return; }
+  if (act === 'resetAll') { if (confirm('کل پیشرفت پاک شود؟')) { progress = {}; STORE.set('funar.progress.v1', progress); render(); } return; }
+
+  // مدیریت تصاویر قطعات
+  if (act === 'uploadImg') { const fid = actEl.dataset.fid, oi = Number(actEl.dataset.oi); const input = document.getElementById('imgUploader'); input.value = ''; input.onchange = async ev => { const file = ev.target.files && ev.target.files[0]; if (!file) return; try { const blob = await compressImage(file); await ImageStore.save(imgKey(fid, oi), blob); render(); } catch (err) { alert('خطا: ' + err.message); } }; input.click(); return; }
+  if (act === 'removeImg') { if (confirm('این تصویر حذف شود؟')) { ImageStore.remove(imgKey(actEl.dataset.fid, Number(actEl.dataset.oi))).then(() => render()); } return; }
+  
+  // مدیریت آیکون رشته‌ها
+  if (act === 'uploadFamIcon') { const fid = actEl.dataset.fid; const input = document.getElementById('imgUploader'); input.value = ''; input.onchange = async ev => { const file = ev.target.files && ev.target.files[0]; if (!file) return; try { const blob = await compressImage(file); await ImageStore.save(famIconKey(fid), blob); render(); } catch (err) { alert('خطا: ' + err.message); } }; input.click(); return; }
+  if (act === 'removeFamIcon') { if (confirm('آیکون این رشته حذف شود؟')) { ImageStore.remove(famIconKey(actEl.dataset.fid)).then(() => render()); } return; }
+
+  // تیکت
+  if (act === 'submitTicket') {
+    const subj = document.getElementById('ticketSubject').value.trim();
+    const msg = document.getElementById('ticketMessage').value.trim();
+    if (!subj || !msg) { alert('موضوع و متن را کامل کنید.'); return; }
+    APP_DATA.tickets.push({ id: Date.now(), subject: subj, message: msg, reply: '', date: new Date().toISOString() });
+    saveData();
+    alert('تیکت شما ارسال شد. به زودی پاسخ داده می‌شود.');
+    render();
+    return;
+  }
+  if (act === 'replyTicket') {
+    const id = Number(actEl.dataset.id);
+    const reply = document.getElementById('reply_' + id).value.trim();
+    const t = APP_DATA.tickets.find(x => x.id === id);
+    if (t) { t.reply = reply; saveData(); alert('پاسخ ذخیره شد.'); render(); }
+    return;
+  }
+
+  // ------------------------
+  // مدیریت محتوا
+  // ------------------------
+  if (act === 'adminTab') { adminTab = actEl.dataset.tab; editingFamily = null; editingObject = null; render(); return; }
+  if (act === 'verifyPin') {
+    const pin = document.getElementById('adminPinInput').value;
+    if (pin === APP_DATA.settings.adminPin) { ADMIN_SESSION = true; render(); } 
+    else { alert('رمز عبور اشتباه است.'); }
+    return;
+  }
+  if (act === 'adminLogout') { ADMIN_SESSION = false; location.hash = '#/'; return; }
+  
+  if (act === 'newFamily') { editingFamily = 'new'; render(); return; }
+  if (act === 'editFamily') { editingFamily = actEl.dataset.id; render(); return; }
+  if (act === 'saveFamily') {
+    const name = document.getElementById('fam-name').value;
+    const glyph = document.getElementById('fam-glyph').value;
+    const c = document.getElementById('fam-color').value;
+    const level = Number(document.getElementById('fam-level').value);
+    if (!name) { alert('نام رشته را وارد کنید.'); return; }
+    
+    if (editingFamily === 'new') {
+      const id = 'fam_' + Date.now();
+      APP_DATA.families.push({ id, c, glyph, name, level, objects:[] });
+    } else {
+      const f = famById(editingFamily);
+      f.name = name; f.glyph = glyph; f.c = c; f.level = level;
+    }
+    saveData(); rebuildAllIds();
+    alert('رشته ذخیره شد.');
+    editingFamily = null; adminTab = 'content'; render(); return;
+  }
+  if (act === 'delFamily') {
+    if (confirm('کل این رشته و تمام قطعاتش حذف شود؟')) {
+      APP_DATA.families = APP_DATA.families.filter(f => f.id !== actEl.dataset.id);
+      saveData(); rebuildAllIds();
+      render();
+    }
+    return;
+  }
+
+  if (act === 'adminObjects') { state.adminFid = actEl.dataset.fid; adminTab = 'objects'; render(); return; }
+  if (act === 'newObject') { editingObject = { fid: actEl.dataset.fid, oi: 'new' }; tempSteps = []; render(); return; }
+  if (act === 'editObject') { editingObject = { fid: actEl.dataset.fid, oi: Number(actEl.dataset.oi) }; render(); return; }
+  if (act === 'delObject') {
+    if (confirm('این قطعه و تمام مراحلش حذف شود؟')) {
+      const f = famById(actEl.dataset.fid);
+      f.objects.splice(Number(actEl.dataset.oi), 1);
+      saveData(); rebuildAllIds();
+      render();
+    }
+    return;
+  }
+
+  if (act === 'addStep') {
+    const f = famById(editingObject.fid);
+    const obj = editingObject.oi === 'new' ? { steps: tempSteps } : f.objects[editingObject.oi];
+    const currentSteps = obj.steps.map((s, i) => ({
+      title: document.querySelector(`.edit-step-title[data-i="${i}"]`).value,
+      desc: document.querySelector(`.edit-step-desc[data-i="${i}"]`).value,
+      tools: document.querySelector(`.edit-step-tools[data-i="${i}"]`).value,
+      success: document.querySelector(`.edit-step-success[data-i="${i}"]`).value,
+      mistake: document.querySelector(`.edit-step-mistake[data-i="${i}"]`).value,
+      time: document.querySelector(`.edit-step-time[data-i="${i}"]`).value
+    }));
+    if (editingObject.oi === 'new') tempSteps = currentSteps;
+    else f.objects[editingObject.oi].steps = currentSteps;
+    (editingObject.oi === 'new' ? tempSteps : f.objects[editingObject.oi].steps).push({ title:'', desc:'', tools:'', success:'', mistake:'', time:'' });
+    render();
+    return;
+  }
+  if (act === 'delStep') {
+    const i = Number(actEl.dataset.i);
+    const f = famById(editingObject.fid);
+    const obj = editingObject.oi === 'new' ? { steps: tempSteps } : f.objects[editingObject.oi];
+    const currentSteps = obj.steps.map((s, idx) => ({
+      title: document.querySelector(`.edit-step-title[data-i="${idx}"]`).value,
+      desc: document.querySelector(`.edit-step-desc[data-i="${idx}"]`).value,
+      tools: document.querySelector(`.edit-step-tools[data-i="${idx}"]`).value,
+      success: document.querySelector(`.edit-step-success[data-i="${idx}"]`).value,
+      mistake: document.querySelector(`.edit-step-mistake[data-i="${idx}"]`).value,
+      time: document.querySelector(`.edit-step-time[data-i="${idx}"]`).value
+    }));
+    currentSteps.splice(i, 1);
+    if (editingObject.oi === 'new') tempSteps = currentSteps;
+    else f.objects[editingObject.oi].steps = currentSteps;
+    render();
+    return;
+  }
+  if (act === 'saveObject') {
+    const f = famById(editingObject.fid);
+    const isNew = editingObject.oi === 'new';
+    const obj = isNew ? {} : f.objects[editingObject.oi];
+    
+    obj.name = document.getElementById('obj-name').value;
+    obj.materials = document.getElementById('obj-materials').value;
+    obj.tools = document.getElementById('obj-tools').value;
+    obj.tip = document.getElementById('obj-tip').value;
+    obj.activeMins = Number(document.getElementById('obj-activeMins').value);
+    obj.waitMins = Number(document.getElementById('obj-waitMins').value);
+    
+    const currentSteps = (isNew ? tempSteps : obj.steps).map((s, i) => ({
+      title: document.querySelector(`.edit-step-title[data-i="${i}"]`).value,
+      desc: document.querySelector(`.edit-step-desc[data-i="${i}"]`).value,
+      tools: document.querySelector(`.edit-step-tools[data-i="${i}"]`).value,
+      success: document.querySelector(`.edit-step-success[data-i="${i}"]`).value,
+      mistake: document.querySelector(`.edit-step-mistake[data-i="${i}"]`).value,
+      time: document.querySelector(`.edit-step-time[data-i="${i}"]`).value
+    }));
+    obj.steps = currentSteps;
+    if (isNew) f.objects.push(obj);
+    
+    saveData(); rebuildAllIds();
+    alert('قطعه با موفقیت ذخیره شد.');
+    editingObject = null; adminTab = 'objects'; render(); return;
+  }
+
+  if (act === 'changePin') {
+    const newPin = document.getElementById('newPinInput').value;
+    if (newPin.length === 4 && !isNaN(newPin)) {
+      APP_DATA.settings.adminPin = newPin;
+      saveData();
+      alert('رمز عبور با موفقیت تغییر کرد.');
+      render();
+    } else { alert('رمز باید ۴ رقم عددی باشد.'); }
+    return;
+  }
+  if (act === 'saveSettings') {
+    APP_DATA.settings.webLink = document.getElementById('setWebLink').value;
+    APP_DATA.settings.instaLink = document.getElementById('setInstaLink').value;
+    saveData();
+    alert('تنظیمات با موفقیت ذخیره شد.');
+    renderFooter();
+    return;
+  }
+});
+
+document.getElementById('orb').addEventListener('click', () => sheetOpen ? closeSheet() : openSheet());
+document.getElementById('sheetClose').addEventListener('click', closeSheet);
+document.getElementById('scrim').addEventListener('click', closeSheet);
+document.getElementById('tipAsk').addEventListener('click', () => { openSheet(); askBot(hintFor()); });
+document.getElementById('composer').addEventListener('submit', e => { e.preventDefault(); const input = document.getElementById('ask'); const v = input.value; if (!v.trim()) return; input.value = ''; askBot(v); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
+window.addEventListener('hashchange', () => { state = parseHash(); window.scrollTo({ top: 0, behavior: 'auto' }); render(); });
+
+try {
+  state = parseHash(); 
+  render();
+} catch (e) {
+  console.error("Initial render failed:", e);
+  document.getElementById('app').innerHTML = '<div class="panel"><h3>خطا در بارگذاری</h3><p>متأسفانه در بارگذاری اطلاعات خطایی رخ داد. لطفاً حافظه مرورگر (Clear Data) را پاک کنید و صفحه را رفرش کنید.</p><p style="color:red;font-size:.8rem;margin-top:10px">' + e.message + '</p></div>';
+}
+
+ImageStore.init().then(() => {
+  render();
+  const FIRST = 'funar.welcomed.v1';
+  if (!STORE.get(FIRST, false)) { STORE.set(FIRST, true); setTimeout(() => { openSheet(); const r = answer('سلام'); chat = []; pushMsg('bot', r.text, r); renderChips(r.chips); }, 900); }
+});
+</script>
+
+</body>
+</html>
