@@ -96,13 +96,24 @@ a{color:var(--lapis);text-underline-offset:3px}
 .pbar{height:8px;border-radius:9px;background:var(--paper-2);overflow:hidden;margin-block:4px 6px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--lapis));border-radius:9px;transition:width .3s ease}
 .pmeta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--ink2)}
 
-/* ---------- مراحل ---------- */
-.lesson-img{width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px;background:var(--paper-2)}
-.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;box-shadow:var(--shadow)}
-.step.done{background:var(--tint-turq);border-color:#BFDCD7}.step .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:600;background:var(--paper-2);color:var(--ink2);font-size:.9rem}
-.step.done .n{background:var(--turq);color:#FBF8F2}.step p{margin:0;font-size:.97rem;line-height:1.8;padding-block-start:6px}
-.tick{margin-block-start:8px;font-size:.82rem;color:var(--lapis-deep);border:1px dashed currentColor;border-radius:999px;padding:3px 14px;min-height:38px}.tick:hover{background:var(--tint-lapis)}
+/* ---------- مراحل (ارتقا یافته) ---------- */
+.lesson-img{width:100%;height:auto;max-height:350px;object-fit:contain;border-radius:12px;margin-bottom:12px;background:var(--paper-2)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow)}
+.step.done{background:var(--tint-turq);border-color:#BFDCD7}
+.step .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:600;background:var(--paper-2);color:var(--ink2);font-size:.9rem}
+.step.done .n{background:var(--turq);color:#FBF8F2}
+.step-content p.desc{margin:0 0 10px 0;font-size:.95rem;line-height:1.8;color:var(--ink)}
+.step-content p.title{margin:0 0 6px 0;font-size:1rem;font-weight:700;color:var(--lapis-deep)}
+.step-meta{background:var(--paper);padding:10px;border-radius:8px;margin-bottom:10px;font-size:.85rem;color:var(--ink2);display:flex;flex-direction:column;gap:6px}
+.step-meta div{display:flex;align-items:flex-start;gap:6px}
+.step-meta b{color:var(--ink);font-weight:700}
+.step-img{margin-top:8px;border-radius:8px;width:100%;height:auto;max-height:200px;object-fit:cover;background:var(--paper-2);border:1px solid var(--line)}
+.tick{margin-block-start:12px;font-size:.85rem;color:var(--lapis-deep);border:1px solid var(--lapis);background:rgba(22,76,110,.05);border-radius:999px;padding:6px 18px;min-height:40px;font-weight:700;transition:all .2s}
+.tick:hover{background:var(--lapis);color:white}
+.step.done .tick{border-color:var(--turq);color:var(--turq);background:rgba(26,122,115,.1)}
+.step.done .tick:hover{background:var(--turq);color:white}
+
 .done-banner{display:flex;align-items:center;gap:14px;background:var(--tint-turq);border:1px solid #BFDCD7;border-radius:var(--r-lg);padding:14px 18px;margin-block:18px}
 .done-banner svg{width:44px;height:44px;flex:none}.done-banner p{margin:0;font-weight:700}
 
@@ -186,6 +197,11 @@ a{color:var(--lapis);text-underline-offset:3px}
 .admin-login-form input { padding: 12px; border-radius: 8px; border: 1px solid var(--line); font-family: inherit; background: var(--paper); text-align: center; font-size: 1.2rem; letter-spacing: 5px;}
 .admin-login-form button { padding: 12px; border-radius: 8px; font-weight: 700; font-family: inherit; border: none; background: var(--lapis); color: white; cursor: pointer; }
 
+/* ---------- سیستم نوتیفیکیشن ---------- */
+#toast-container{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--lapis);color:#fff;padding:10px 20px;border-radius:99px;font-size:.85rem;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,0.2);opacity:0;transform:translateY(10px);transition:opacity .3s, transform .3s}
+.toast.show{opacity:1;transform:translateY(0)}
+
 @media print{ body{background:#fff;background-image:none;padding:0} .top,.bottom,.orb,.sheet,.scrim,.search,.navrow,.tipstrip{display:none} .panel,.step,.fam{break-inside:avoid;box-shadow:none} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -266,14 +282,14 @@ a{color:var(--lapis);text-underline-offset:3px}
   </form>
 </section>
 
+<div id="toast-container"></div>
 <input type="file" id="imgUploader" accept="image/*" style="display:none">
 
 <script>
 /* =========================================================
-   فُنَر — کدهای اصلی (کاملاً آفلاین و ضدخطا)
+   فُنَر — کدهای اصلی
    ========================================================= */
 
-// ۱. ابزارهای ذخیره‌سازی ایمن (اصلاح باگ null)
 const STORE = { 
   get(k, d) { 
     try { 
@@ -286,25 +302,77 @@ const STORE = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } 
 };
 
-// ۲. داده‌های اولیه
 const VARIATIONS = ['ساده و مبتدی','بدون قالب، با دست','با ابزار خانگی','با مواد بازیافتی','نسخهٔ مینیاتوری','تزئینی و رنگی','همراه با بسته‌بندی هدیه'];
 const LEVELS = ['آسان','متوسط','پیشرفته'];
+
 const DEFAULT_FAMILIES = [
-  {id:'pottery',c:'#A9552F',glyph:'س',name:'سفالگری',level:2,mins:120,keys:['سفال','سرامیک','گل رس','کوزه','کاسه'],mats:'گِل رس، آب، دوغاب، پارچهٔ نخی، لعاب',tip:'خمیر را خوب ورز بده تا حباب هوا بیرون برود؛ حبابِ مانده در کوره می‌ترکد.',steps:['{obj} را با سبک «{var}» روی کاغذ طراحی کن و اندازه‌هایش را بنویس.','گل را ورز بده تا حباب بیرون برود، بعد پایهٔ {obj} را بساز.','بدنه را لایه‌به‌لایه بالا ببر و هر لایه را با انگشت خیس صاف کن.','{obj} را ۲۴ ساعت در سایه خشک کن، سپس در کورهٔ ۹۵۰ درجه بپز.','لعاب بزن و در ۱۲۵۰ درجه بپز؛ بعد از سرد شدن لبه‌ها را بررسی کن.'],objects:['کوزه','کاسه','گلدان','بشقاب','لیوان','لیوان دسته‌دار','جاشمعی','آبدان','بشقاب دیواری','گلدان آویز','مجسمهٔ کوچک','جعبهٔ سرامیکی']},
-  {id:'basket',c:'#8A7233',glyph:'ب',name:'سبدبافی',level:1,mins:90,keys:['سبد','حصیر','نی','ترکه','زنبیل'],mats:'نی یا ترکه، آب، نخ پنبه‌ای، قیچی، روغن جلا',tip:'نی را نیم‌ساعت در آب بخیسان تا نرم شود و نشکند.',steps:['{obj} را با سبک «{var}» طراحی کن و طول نی‌های لازم را اندازه بزن.','نی‌ها را ۳۰ دقیقه در آب بخیسان تا نرم شوند.','پایه را با شش ترکه بباف و هر ردیف را محکم بکش.','دیواره را تا ارتفاع دلخواه بالا ببر و لبه را با بافت پیچ ببند.','{obj} را ۴۸ ساعت در سایه خشک کن، بعد با روغن جلا بده.'],objects:['سبد نان','سبد میوه','سبد لباس','زیرقابلمه','کلاه حصیری','زنبیل خرید','سبد دیواری','سینی','جامیوه','پوشش گلدان','جعبهٔ حصیری','بادبزن']},
-  {id:'weave',c:'#3F6E63',glyph:'پ',name:'پارچه‌بافی',level:2,mins:150,keys:['پارچه','بافت','دار','تار','پود','شال'],mats:'نخ یا کاموا، دار بافت، شانه، قیچی',tip:'ابتدای کار را دو بار گره بزن؛ همان دو گره کل بافت را از وارفتن نجات می‌دهد.',steps:['برای {obj} با سبک «{var}» نخ مناسب انتخاب کن و تعداد تارها را حساب کن.','تارها را روی دار ببند و کشش همه را یکسان کن.','پود را یکی‌درمیان از زیر و رو رد کن و هر ردیف را با شانه بکوب.','لبه‌ها را با بافت ساده تمام کن تا ریشه ندهد.','{obj} را بشور، در سایه خشک کن و اتوی ملایم بزن.'],objects:['شال','رومیزی','کیف پارچه‌ای','دستمال','رانر','کوسن','حوله','پیش‌بند','پتوی کوچک','تابلو بافت','جلد کتاب','دستمال سفره']},
-  {id:'embroidery',c:'#8E3E5C',glyph:'گ',name:'گل‌دوزی',level:3,mins:180,keys:['گل دوزی','گلدوزی','سوزن','کوک','رومیزی'],mats:'پارچه، نخ گل‌دوزی، سوزن، کارگاه، قیچی',tip:'پارچه را روی کارگاه بکش تا چین نخورد؛ دوخت روی پارچهٔ شل همیشه کج می‌شود.',steps:['طرح {obj} را با سبک «{var}» روی کاغذ بکش و به پارچه منتقل کن.','پارچه را روی کارگاه بکش تا چین نخورد.','خطوط اصلی را با کوک ساده بدوز و جهت کوک‌ها را یکسان نگه دار.','پرکردن را با کوک سایه یا زنجیره انجام بده و رنگ‌ها را لایه‌لایه بگذار.','پشت کار را تمیز تمام کن و از پشت اتو بزن تا صاف شود.'],objects:['رومیزی گل‌دوزی','کوسن گل‌دوزی','تابلو گل‌دوزی','جلد کتاب','پیش‌بند','دستمال','کیف','سجاده','پرده','یقه','جامیوه‌ای','آویز دیوار']},
-  {id:'crochet',c:'#4A5C8A',glyph:'ق',name:'قلاب‌بافی',level:2,mins:140,keys:['قلاب','کاموا','بافت','عروسک','کلاه'],mats:'کاموا، قلاب یا میل، نشانگر، قیچی',tip:'شمارهٔ قلاب را با ضخامت نخ هم‌خوان کن؛ قلاب بزرگ‌تر بافت را شل و بی‌فرم می‌کند.',steps:['برای {obj} با سبک «{var}» کاموای مناسب انتخاب کن و نمونهٔ کوچک بباف.','زنجیرهٔ پایه را بزن و حلقهٔ اول را با نشانگر علامت بزن.','ردیف‌ها را با پایهٔ کوتاه یا بلند بباف و دانه‌ها را هر ردیف بشمار.','شکل‌دهی را با کم و زیاد کردن دانه در گوشه‌ها انجام بده.','کار را با سوزن بلند تمام کن، سر نخ را پنهان کن و بخار بده.'],objects:['عروسک','کلاه','کیف','پوشش گلدان','زیرلیوانی','شال','جاکلیدی','سبد','پاپوش','گل','کوسن','دستکش']},
-  {id:'leather',c:'#6B4A2F',glyph:'چ',name:'چرم‌دوزی',level:3,mins:200,keys:['چرم','دوزی','کیف','کمربند'],mats:'چرم طبیعی، نخ موم‌اندود، سوزن، پانچ، چاقوی چرم',tip:'قبل از سوراخ کردن، جای دوخت را با خط‌کش علامت بزن؛ یک میلی‌متر خطا در چرم جبران نمی‌شود.',steps:['الگوی {obj} را با سبک «{var}» روی کاغذ بکش و به چرم منتقل کن.','چرم را با چاقوی مخصوص ببر و لبه‌ها را صاف کن.','جای دوخت را با خط‌کش و سنبه علامت بزن و سوراخ کن.','با نخ موم‌اندود کوک زین‌دوزی بزن و کشش نخ را یکسان نگه دار.','لبه‌ها را با موم بپوشان و کار را با روغن چرم تغذیه کن.'],objects:['کیف','جاکلیدی','دستبند','کمربند','قاب موبایل','جلد دفتر','کیف پول','آویز کیف','قاب عینک','جاکارتی','کفش کودک','کیف ابزار']},
-  {id:'wood',c:'#7A6A4E',glyph:'چ',name:'چوب و منبت',level:2,mins:160,keys:['چوب','منبت','سمباده','جعبه','قاشق'],mats:'چوب، سمباده، چسب چوب، گیره، روغن',tip:'در جهت رگهٔ چوب سمباده بزن، نه عمود بر آن؛ وگرنه خط‌های ریز روی کار می‌ماند.',steps:['ابعاد {obj} را با سبک «{var}» اندازه بزن و روی چوب خط بکش.','چوب را در جهت رگه ببر و لبه‌ها را با سوهان گرد کن.','سطح را با سمبادهٔ ۸۰، ۱۵۰ و ۲۲۰ به‌ترتیب صاف کن.','قطعات را با چسب چوب و گیره ببند و ۱۲ ساعت صبر کن.','روغن یا واکس بزن و بعد از خشک شدن پولیش کن.'],objects:['جعبه','قاشق','تختهٔ سرو','جاشمعی','قاب عکس','آویز','اسباب‌بازی','سینی','جاکلیدی','قلمدان','مدال','قفسهٔ کوچک']},
-  {id:'paper',c:'#B07C2A',glyph:'ک',name:'کاغذ و اوریگامی',level:1,mins:45,keys:['کاغذ','اوریگامی','کارت','تا','جعبه'],mats:'کاغذ ۸۰ تا ۱۲۰ گرمی، چسب، قیچی، خط‌کش',tip:'تاهای اول را با ناخن صاف کن؛ تاهای بعدی روی همان خط‌ها می‌نشیند.',steps:['الگوی {obj} را با سبک «{var}» روی کاغذ رسم کن و با دقت ببر.','خطوط تا را با خط‌کش و ناخن مشخص کن.','تاها را به‌ترتیب بزن و هر تا را کامل صاف کن.','قطعات را با چسب کم بچسبان تا کاغذ موج نزند.','{obj} را زیر کتاب سنگین بگذار تا صاف و تراز شود.'],objects:['کارت تبریک','جعبهٔ کاغذی','گل کاغذی','بادبادک','دفتر دست‌ساز','آویز متحرک','ماسک','قاب کاغذی','بادبزن کاغذی','کیف کاغذی','ماکت','نشانگر کتاب']},
-  {id:'jewel',c:'#9C6B2F',glyph:'م',name:'منجوق و جواهرسازی',level:2,mins:90,keys:['منجوق','جواهر','دستبند','گردنبند','گوشواره','سیم'],mats:'منجوق، سیم مخصوص، انبر، قفل',tip:'منجوق‌ها را روی پارچهٔ کرکی بچین تا نغلتند؛ دو دقیقه صرفه‌جویی، نیم‌ساعت جمع‌کردن.',steps:['طرح {obj} را با سبک «{var}» بکش و ترتیب دانه‌ها را بچین.','منجوق‌ها را روی پارچهٔ کرکی بچین تا نغلتند.','سیم را از دانه‌ها رد کن و در انتها دو بار گره بزن.','با انبر سری‌ها را ببند و کشش سیم را یکسان کن.','قفل را وصل کن و استحکام {obj} را با کشیدن ملایم تست کن.'],objects:['دستبند','گردنبند','گوشواره','انگشتر','آویز کیف','تاج','سنجاق سر','گل سینه','جاکلیدی','النگو','مدال','آویز دیوار']},
-  {id:'felt',c:'#7C7A3E',glyph:'ن',name:'نمد',level:2,mins:120,keys:['نمد','پشم','نمدمالی','کیف'],mats:'پشم نمد، آب گرم، صابون، حصیر بامبو',tip:'نمد را با آب گرم و صابون بمال تا الیاف در هم قفل شود؛ آب سرد این کار را نمی‌کند.',steps:['پشم را با سبک «{var}» برای {obj} لایه‌لایه و متقاطع بچین.','آب گرم و صابون بریز و ده دقیقه با دست مالش بده.','حصیر بامبو را رول کن و دویست بار در جهت‌های مختلف بغلتان.','با آب سرد بشور تا صابون برود و الیاف جمع شود.','شکل نهایی را با سوزن‌زنی اصلاح کن و ۲۴ ساعت خشک کن.'],objects:['کیف','پاپوش','عروسک','تابلو','کلاه','گل','جلد','زیرلیوانی','دستبند','آویز','کوسن','جاکلیدی']},
-  {id:'macrame',c:'#8A7A64',glyph:'م',name:'مکرومه',level:2,mins:110,keys:['مکرومه','گره','طناب','آویز گلدان'],mats:'نخ پنبه‌ای ۳ میلی‌متری، چوب، قیچی، شانه',tip:'گره‌ها را یک‌دست بکش؛ گره شل و سفت کنار هم، تابلو را کج نشان می‌دهد.',steps:['طول نخ‌های {obj} را با سبک «{var}» حساب کن و به تعداد زوج ببر.','نخ‌ها را با گره به چوب وصل کن و کشش را یکسان کن.','ردیف اول را با گره مربع بباف و عرض کار را ثابت نگه دار.','الگوی گره‌ها را تکرار کن و هر چند ردیف طول را کنترل کن.','انتهای نخ‌ها را با شانه باز کن و به اندازهٔ دلخواه کوتاه کن.'],objects:['آویز گلدان','تابلو','جاکلیدی','کیف','پرده','دستبند','آویز دیوار','رومیزی','نشیمن صندلی','جامیوه‌ای','قفسه','آویز آینه']},
-  {id:'stone',c:'#4C6B7A',glyph:'س',name:'نقاشی روی سنگ و شیشه',level:1,mins:70,keys:['سنگ','شیشه','نقاشی','ویترای','رنگ'],mats:'رنگ اکریلیک، قلم‌مو، سنگ یا شیشه، الکل، اسپری محافظ',tip:'سطح را با الکل پاک کن؛ چربی انگشت، رنگ را یک‌جا بالا می‌آورد.',steps:['سطح {obj} را با سبک «{var}» بشور و با الکل چربی‌زدایی کن.','طرح را با مداد یا کاغذ کربن روی سطح منتقل کن.','رنگ اکریلیک را لایه‌لایه و نازک بزن و بین لایه‌ها صبر کن.','جزئیات را با قلم‌موی نازک کار کن و خطاها را با رنگ زمینه بپوشان.','بعد از ۲۴ ساعت با اسپری محافظ پوشش بده تا رنگ نپرد.'],objects:['سنگ نقاشی‌شده','شیشهٔ ویترای','جام شیشه‌ای','قاب سنگ','آویز سنگ','گلدان شیشه‌ای','بشقاب تزئینی','جاشمعی شیشه‌ای','تابلو شیشه','جاکلیدی سنگ','مدال سنگ','بطری تزئینی']}
+  {
+    id:'pottery',c:'#A9552F',glyph:'س',name:'سفالگری',level:2,activeMins:120,waitMins:1440,
+    keys:['سفال','سرامیک','گل رس','کوزه','کاسه'],
+    mats:'گِل رس (حدود ۵۰۰ گرم)، آب، دوغاب، پارچهٔ نخی، سطح صاف',
+    tip:'خمیر را خوب ورز بده تا حباب هوا بیرون برود؛ حبابِ مانده در کوره می‌ترکد. همیشه با یک سفالگر باتجربه دربارهٔ دمای کوره مشورت کن.',
+    steps:[
+      {
+        title:'طراحی و ورز دادن گل',
+        desc:'یک کاغذ بردارید و ابعاد {obj} را با سبک «{var}» روی آن بکشید (مثلاً ارتفاع ۲۰ و عرض ۱۰ سانتی‌متر). حدود ۵۰۰ گرم گل رس بردارید و ۵۰ بار به شکل مارپیچ روی سطح صاف فشار دهید تا حباب‌های هوا خارج شوند.',
+        tools:'کاغذ، مداد، گل رس (۵۰۰ گرم)، سطح صاف',
+        success:'گل یکدست، نرم و بدون حباب است.',
+        mistake:'اگر حباب هوا در گل باقی بماند، در کوره باعث ترک خوردن می‌شود.',
+        active:'۱۵ دقیقه',
+        wait:'۰'
+      },
+      {
+        title:'ساخت پایه',
+        desc:'گل ورز داده شده را به شکل یک توپ درآورید و با فشار کف دست، آن را روی سطح صاف بکوبید تا پایه‌ای به قطر ۵ سانتی‌متر و ضخامت ۱ سانتی‌متر ایجاد شود.',
+        tools:'گل ورز داده شده',
+        success:'پایه کاملاً گرد، صاف و تراز است.',
+        mistake:'اگر پایه تراز نباشد، کوزه در مراحل بعدی کج در می‌آید.',
+        active:'۱۰ دقیقه',
+        wait:'۰'
+      },
+      {
+        title:'شکل‌دهی بدنه',
+        desc:'گل را به شکل مارپیچ (لایه‌به‌لایه) روی پایه بچینید. هر لایه را با انگشت خیس صاف کنید. با یک دست داخل و دست دیگر بیرون، دیواره‌ها را نازک کنید. ضخامت دیواره باید حدود ۰.۵ تا ۰.۸ سانتی‌متر باشد.',
+        tools:'آب، انگشتان دست، ابزار صاف‌کننده (اختیاری)',
+        success:'دیواره‌ها یکدست، صاف و بدون ترک هستند.',
+        mistake:'اگر دیواره خیلی نازک شود، در زمان خشک شدن فرو می‌ریزد.',
+        active:'۳۰ دقیقه',
+        wait:'۰'
+      },
+      {
+        title:'خشک کردن و پرداخت',
+        desc:'{obj} را به مدت ۲۴ ساعت در سایه و در دمای اتاق قرار دهید تا رطوبت اضافی آن خارج شود (در این مرحله به آن چرمی می‌گویند). سپس با یک اسفنج مرطوب لبه‌ها را صاف کنید.',
+        tools:'اسفنج مرطوب، جای مناسب برای خشک شدن',
+        success:'سطح {obj} حالت چرمی پیدا کرده و رنگ آن روشن‌تر شده است.',
+        mistake:'خشک کردن در زیر نور مستقیم آفتاب باعث ترک خوردن می‌شود.',
+        active:'۱۰ دقیقه',
+        wait:'۲۴ ساعت (۱۴۴۰ دقیقه)'
+      },
+      {
+        title:'پخت و لعاب',
+        desc:'{obj} را در کوره قرار دهید و در دمای ۹۵۰ درجه سانتی‌گراد بپزید. سپس لعاب بزنید و در دمای ۱۲۵۰ درجه بپزید. این دماها باید با نوع گل و لعاب شما تطبیق داشته باشد.',
+        tools:'کوره سفال، لعاب، قلم‌موی پهن',
+        success:'رنگ {obj} ثابت شده و لعاب یکدست روی آن نشسته است.',
+        mistake:'تغییر ناگهانی دمای کوره باعث شکستن {obj} می‌شود.',
+        active:'۲۰ دقیقه',
+        wait:'۱۲ ساعت (۷۲۰ دقیقه)'
+      }
+    ],
+    objects:['کوزه','کاسه','گلدان','بشقاب','لیوان','لیوان دسته‌دار','جاشمعی','آبدان','بشقاب دیواری','گلدان آویز','مجسمهٔ کوچک','جعبهٔ سرامیکی']
+  },
+  {id:'basket',c:'#8A7233',glyph:'ب',name:'سبدبافی',level:1,activeMins:90,waitMins:0,keys:['سبد','حصیر','نی','ترکه','زنبیل'],mats:'نی یا ترکه، آب، نخ پنبه‌ای، قیچی، روغن جلا',tip:'نی را نیم‌ساعت در آب بخیسان تا نرم شود و نشکند.',steps:['{obj} را با سبک «{var}» طراحی کن و طول نی‌های لازم را اندازه بزن.','نی‌ها را ۳۰ دقیقه در آب بخیسان تا نرم شوند.','پایه را با شش ترکه بباف و هر ردیف را محکم بکش.','دیواره را تا ارتفاع دلخواه بالا ببر و لبه را با بافت پیچ ببند.','{obj} را ۴۸ ساعت در سایه خشک کن، بعد با روغن جلا بده.'],objects:['سبد نان','سبد میوه','سبد لباس','زیرقابلمه','کلاه حصیری','زنبیل خرید','سبد دیواری','سینی','جامیوه','پوشش گلدان','جعبهٔ حصیری','بادبزن']},
+  {id:'weave',c:'#3F6E63',glyph:'پ',name:'پارچه‌بافی',level:2,activeMins:150,waitMins:0,keys:['پارچه','بافت','دار','تار','پود','شال'],mats:'نخ یا کاموا، دار بافت، شانه، قیچی',tip:'ابتدای کار را دو بار گره بزن؛ همان دو گره کل بافت را از وارفتن نجات می‌دهد.',steps:['برای {obj} با سبک «{var}» نخ مناسب انتخاب کن و تعداد تارها را حساب کن.','تارها را روی دار ببند و کشش همه را یکسان کن.','پود را یکی‌درمیان از زیر و رو رد کن و هر ردیف را با شانه بکوب.','لبه‌ها را با بافت ساده تمام کن تا ریشه ندهد.','{obj} را بشور، در سایه خشک کن و اتوی ملایم بزن.'],objects:['شال','رومیزی','کیف پارچه‌ای','دستمال','رانر','کوسن','حوله','پیش‌بند','پتوی کوچک','تابلو بافت','جلد کتاب','دستمال سفره']},
+  {id:'embroidery',c:'#8E3E5C',glyph:'گ',name:'گل‌دوزی',level:3,activeMins:180,waitMins:0,keys:['گل دوزی','گلدوزی','سوزن','کوک','رومیزی'],mats:'پارچه، نخ گل‌دوزی، سوزن، کارگاه، قیچی',tip:'پارچه را روی کارگاه بکش تا چین نخورد؛ دوخت روی پارچهٔ شل همیشه کج می‌شود.',steps:['طرح {obj} را با سبک «{var}» روی کاغذ بکش و به پارچه منتقل کن.','پارچه را روی کارگاه بکش تا چین نخورد.','خطوط اصلی را با کوک ساده بدوز و جهت کوک‌ها را یکسان نگه دار.','پرکردن را با کوک سایه یا زنجیره انجام بده و رنگ‌ها را لایه‌لایه بگذار.','پشت کار را تمیز تمام کن و از پشت اتو بزن تا صاف شود.'],objects:['رومیزی گل‌دوزی','کوسن گل‌دوزی','تابلو گل‌دوزی','جلد کتاب','پیش‌بند','دستمال','کیف','سجاده','پرده','یقه','جامیوه‌ای','آویز دیوار']},
+  {id:'crochet',c:'#4A5C8A',glyph:'ق',name:'قلاب‌بافی',level:2,activeMins:140,waitMins:0,keys:['قلاب','کاموا','بافت','عروسک','کلاه'],mats:'کاموا، قلاب یا میل، نشانگر، قیچی',tip:'شمارهٔ قلاب را با ضخامت نخ هم‌خوان کن؛ قلاب بزرگ‌تر بافت را شل و بی‌فرم می‌کند.',steps:['برای {obj} با سبک «{var}» کاموای مناسب انتخاب کن و نمونهٔ کوچک بباف.','زنجیرهٔ پایه را بزن و حلقهٔ اول را با نشانگر علامت بزن.','ردیف‌ها را با پایهٔ کوتاه یا بلند بباف و دانه‌ها را هر ردیف بشمار.','شکل‌دهی را با کم و زیاد کردن دانه در گوشه‌ها انجام بده.','کار را با سوزن بلند تمام کن، سر نخ را پنهان کن و بخار بده.'],objects:['عروسک','کلاه','کیف','پوشش گلدان','زیرلیوانی','شال','جاکلیدی','سبد','پاپوش','گل','کوسن','دستکش']},
+  {id:'leather',c:'#6B4A2F',glyph:'چ',name:'چرم‌دوزی',level:3,activeMins:200,waitMins:0,keys:['چرم','دوزی','کیف','کمربند'],mats:'چرم طبیعی، نخ موم‌اندود، سوزن، پانچ، چاقوی چرم',tip:'قبل از سوراخ کردن، جای دوخت را با خط‌کش علامت بزن؛ یک میلی‌متر خطا در چرم جبران نمی‌شود.',steps:['الگوی {obj} را با سبک «{var}» روی کاغذ بکش و به چرم منتقل کن.','چرم را با چاقوی مخصوص ببر و لبه‌ها را صاف کن.','جای دوخت را با خط‌کش و سنبه علامت بزن و سوراخ کن.','با نخ موم‌اندود کوک زین‌دوزی بزن و کشش نخ را یکسان نگه دار.','لبه‌ها را با موم بپوشان و کار را با روغن چرم تغذیه کن.'],objects:['کیف','جاکلیدی','دستبند','کمربند','قاب موبایل','جلد دفتر','کیف پول','آویز کیف','قاب عینک','جاکارتی','کفش کودک','کیف ابزار']},
+  {id:'wood',c:'#7A6A4E',glyph:'چ',name:'چوب و منبت',level:2,activeMins:160,waitMins:0,keys:['چوب','منبت','سمباده','جعبه','قاشق'],mats:'چوب، سمباده، چسب چوب، گیره، روغن',tip:'در جهت رگهٔ چوب سمباده بزن، نه عمود بر آن؛ وگرنه خط‌های ریز روی کار می‌ماند.',steps:['ابعاد {obj} را با سبک «{var}» اندازه بزن و روی چوب خط بکش.','چوب را در جهت رگه ببر و لبه‌ها را با سوهان گرد کن.','سطح را با سمبادهٔ ۸۰، ۱۵۰ و ۲۲۰ به‌ترتیب صاف کن.','قطعات را با چسب چوب و گیره ببند و ۱۲ ساعت صبر کن.','روغن یا واکس بزن و بعد از خشک شدن پولیش کن.'],objects:['جعبه','قاشق','تختهٔ سرو','جاشمعی','قاب عکس','آویز','اسباب‌بازی','سینی','جاکلیدی','قلمدان','مدال','قفسهٔ کوچک']},
+  {id:'paper',c:'#B07C2A',glyph:'ک',name:'کاغذ و اوریگامی',level:1,activeMins:45,waitMins:0,keys:['کاغذ','اوریگامی','کارت','تا','جعبه'],mats:'کاغذ ۸۰ تا ۱۲۰ گرمی، چسب، قیچی، خط‌کش',tip:'تاهای اول را با ناخن صاف کن؛ تاهای بعدی روی همان خط‌ها می‌نشیند.',steps:['الگوی {obj} را با سبک «{var}» روی کاغذ رسم کن و با دقت ببر.','خطوط تا را با خط‌کش و ناخن مشخص کن.','تاها را به‌ترتیب بزن و هر تا را کامل صاف کن.','قطعات را با چسب کم بچسبان تا کاغذ موج نزند.','{obj} را زیر کتاب سنگین بگذار تا صاف و تراز شود.'],objects:['کارت تبریک','جعبهٔ کاغذی','گل کاغذی','بادبادک','دفتر دست‌ساز','آویز متحرک','ماسک','قاب کاغذی','بادبزن کاغذی','کیف کاغذی','ماکت','نشانگر کتاب']},
+  {id:'jewel',c:'#9C6B2F',glyph:'م',name:'منجوق و جواهرسازی',level:2,activeMins:90,waitMins:0,keys:['منجوق','جواهر','دستبند','گردنبند','گوشواره','سیم'],mats:'منجوق، سیم مخصوص، انبر، قفل',tip:'منجوق‌ها را روی پارچهٔ کرکی بچین تا نغلتند؛ دو دقیقه صرفه‌جویی، نیم‌ساعت جمع‌کردن.',steps:['طرح {obj} را با سبک «{var}» بکش و ترتیب دانه‌ها را بچین.','منجوق‌ها را روی پارچهٔ کرکی بچین تا نغلتند.','سیم را از دانه‌ها رد کن و در انتها دو بار گره بزن.','با انبر سری‌ها را ببند و کشش سیم را یکسان کن.','قفل را وصل کن و استحکام {obj} را با کشیدن ملایم تست کن.'],objects:['دستبند','گردنبند','گوشواره','انگشتر','آویز کیف','تاج','سنجاق سر','گل سینه','جاکلیدی','النگو','مدال','آویز دیوار']},
+  {id:'felt',c:'#7C7A3E',glyph:'ن',name:'نمد',level:2,activeMins:120,waitMins:0,keys:['نمد','پشم','نمدمالی','کیف'],mats:'پشم نمد، آب گرم، صابون، حصیر بامبو',tip:'نمد را با آب گرم و صابون بمال تا الیاف در هم قفل شود؛ آب سرد این کار را نمی‌کند.',steps:['پشم را با سبک «{var}» برای {obj} لایه‌لایه و متقاطع بچین.','آب گرم و صابون بریز و ده دقیقه با دست مالش بده.','حصیر بامبو را رول کن و دویست بار در جهت‌های مختلف بغلتان.','با آب سرد بشور تا صابون برود و الیاف جمع شود.','شکل نهایی را با سوزن‌زنی اصلاح کن و ۲۴ ساعت خشک کن.'],objects:['کیف','پاپوش','عروسک','تابلو','کلاه','گل','جلد','زیرلیوانی','دستبند','آویز','کوسن','جاکلیدی']},
+  {id:'macrame',c:'#8A7A64',glyph:'م',name:'مکرومه',level:2,activeMins:110,waitMins:0,keys:['مکرومه','گره','طناب','آویز گلدان'],mats:'نخ پنبه‌ای ۳ میلی‌متری، چوب، قیچی، شانه',tip:'گره‌ها را یک‌دست بکش؛ گره شل و سفت کنار هم، تابلو را کج نشان می‌دهد.',steps:['طول نخ‌های {obj} را با سبک «{var}» حساب کن و به تعداد زوج ببر.','نخ‌ها را با گره به چوب وصل کن و کشش را یکسان کن.','ردیف اول را با گره مربع بباف و عرض کار را ثابت نگه دار.','الگوی گره‌ها را تکرار کن و هر چند ردیف طول را کنترل کن.','انتهای نخ‌ها را با شانه باز کن و به اندازهٔ دلخواه کوتاه کن.'],objects:['آویز گلدان','تابلو','جاکلیدی','کیف','پرده','دستبند','آویز دیوار','رومیزی','نشیمن صندلی','جامیوه‌ای','قفسه','آویز آینه']},
+  {id:'stone',c:'#4C6B7A',glyph:'س',name:'نقاشی روی سنگ و شیشه',level:1,activeMins:70,waitMins:0,keys:['سنگ','شیشه','نقاشی','ویترای','رنگ'],mats:'رنگ اکریلیک، قلم‌مو، سنگ یا شیشه، الکل، اسپری محافظ',tip:'سطح را با الکل پاک کن؛ چربی انگشت، رنگ را یک‌جا بالا می‌آورد.',steps:['سطح {obj} را با سبک «{var}» بشور و با الکل چربی‌زدایی کن.','طرح را با مداد یا کاغذ کربن روی سطح منتقل کن.','رنگ اکریلیک را لایه‌لایه و نازک بزن و بین لایه‌ها صبر کن.','جزئیات را با قلم‌موی نازک کار کن و خطاها را با رنگ زمینه بپوشان.','بعد از ۲۴ ساعت با اسپری محافظ پوشش بده تا رنگ نپرد.'],objects:['سنگ نقاشی‌شده','شیشهٔ ویترای','جام شیشه‌ای','قاب سنگ','آویز سنگ','گلدان شیشه‌ای','بشقاب تزئینی','جاشمعی شیشه‌ای','تابلو شیشه','جاکلیدی سنگ','مدال سنگ','بطری تزئینی']}
 ];
 
-// ۳. تنظیمات و لینک‌ها
 let APP_DATA = { 
   families: JSON.parse(JSON.stringify(DEFAULT_FAMILIES)), 
   settings: { 
@@ -314,7 +382,6 @@ let APP_DATA = {
   } 
 };
 
-// بازیابی تنظیمات تغییر یافته توسط ادمین
 const savedSettings = STORE.get('funar.settings.v1', null);
 if (savedSettings) APP_DATA.settings = { ...APP_DATA.settings, ...savedSettings };
 
@@ -332,17 +399,45 @@ const unid = id => { const [f, oi, vi] = id.split('|'); return { f, oi: +oi, vi:
 const idToHash = id => { const u = unid(id); return '#/f/' + u.f + '/' + u.oi + '/' + u.vi; };
 
 const STEPS_OF = f => f.steps.length;
-const fillSteps = (f, obj, vari) => f.steps.map(s => s.replaceAll('{obj}', obj).replaceAll('{var}', vari));
+
+// این تابع مشکل {obj} و {var} را حل می‌کند
+const fillSteps = (f, obj, vari) => f.steps.map(s => {
+  if (typeof s === 'string') {
+    return s.replaceAll('{obj}', obj).replaceAll('{var}', vari);
+  } else {
+    // کپی عمیق از شیء و جایگزینی در تمام مقادیر متنی
+    let newStep = { ...s };
+    for (const key in newStep) {
+      if (typeof newStep[key] === 'string') {
+        newStep[key] = newStep[key].replaceAll('{obj}', obj).replaceAll('{var}', vari);
+      }
+    }
+    return newStep;
+  }
+});
+
 const norm = s => String(s).toLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[؟?!.,،؛:«»"'()\-—_]/g, ' ').replace(/\s+/g, ' ').trim();
 const has = (q, arr) => arr.some(k => q.includes(k));
 
-// جلوگیری از خطای null در حافظه
 let progress = STORE.get('funar.progress.v1', {}) || {};
 let chat = STORE.get('funar.chat.v1', []) || [];
 let chatChips = [];
 let sheetOpen = false;
 let state = { view: 'home', fam: null, oi: null, vi: null, q: '' };
 let ADMIN_SESSION = false;
+
+function showToast(msg) {
+  const container = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  container.appendChild(t);
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => {
+    t.classList.remove('show');
+    setTimeout(() => t.remove(), 300);
+  }, 2500);
+}
 
 const ImageStore = {
   db: null, cache: new Map(),
@@ -418,6 +513,16 @@ function toggleStep(id, i) {
   const p = progress[id] || { s: new Array(n).fill(false), at: 0 };
   while (p.s.length < n) p.s.push(false);
   p.s[i] = !p.s[i]; p.at = Date.now(); progress[id] = p; STORE.set('funar.progress.v1', progress);
+  
+  showToast(p.s[i] ? 'پیشرفت ذخیره شد ✓' : 'تیک مرحله برداشته شد');
+
+  chat = [];
+  STORE.set('funar.chat.v1', chat);
+  if (sheetOpen) {
+    const r = answer('');
+    pushMsg('bot', r.text, r);
+    renderChips(r.chips);
+  }
 }
 function resetLesson(id) { delete progress[id]; STORE.set('funar.progress.v1', progress); }
 function totalDone() { let n = 0; Object.keys(progress).forEach(k => { if (isDone(k)) n++; }); return n; }
@@ -473,8 +578,9 @@ function answer(raw) {
   if (has(q, ['از کجا','شروع','اول چی','مسیر','پیشنهاد','بعدی'])) {
     if (state.view === 'lesson' && c.id) {
       if (c.step === -1) { const nx = nextAfter(c.id); if (!nx) return { text:'همهٔ درس‌ها را کامل کردی! 🎉', chips:HELP_CHIPS }; const u = unid(nx), f2 = famById(u.f); return { text:'درس بعدی: «' + f2.objects[u.oi] + '» از ' + f2.name + '.', chips:HELP_CHIPS, action:{ label:'برو', go:'lesson:' + nx } }; }
-      const s = fillSteps(c.f, c.obj, c.vari)[c.step];
-      return { text:'مرحلهٔ ' + faNum(c.step + 1) + ':\n«' + s + '»\n\nوقتی تمام شد، دکمهٔ «انجام دادم» را بزن.', chips:['مرحلهٔ بعد چیه؟','نکتهٔ استاد','مواد لازم چیه؟'] };
+      const stepData = fillSteps(c.f, c.obj, c.vari)[c.step];
+      let stepTitle = typeof stepData === 'object' ? stepData.title : ('مرحلهٔ ' + faNum(c.step + 1));
+      return { text:stepTitle + ':\n«' + (typeof stepData === 'object' ? stepData.desc : stepData) + '»\n\nوقتی تمام شد، دکمهٔ «انجام دادم» را بزن.', chips:['مرحلهٔ بعد چیه؟','نکتهٔ استاد','مواد لازم چیه؟'] };
     }
     const rec = recommendId(); if (!rec) return { text:'همهٔ درس‌ها را کامل کردی! 🎉', chips:HELP_CHIPS };
     const u = unid(rec), f2 = famById(u.f);
@@ -482,21 +588,22 @@ function answer(raw) {
   }
   if (has(q, ['مواد','چی لازم','ابزار','وسایل'])) {
     const f = c.f || findFamilyInQuery(q);
-    if (f) return { text:'مواد «' + f.name + '»:\n' + f.mats + '\n⏱ ' + faNum(f.mins) + ' دقیقه\n🎯 سطح: ' + LEVELS[f.level - 1], chips:['مرحلهٔ بعد چیه؟','نکتهٔ استاد'] };
+    if (f) return { text:'مواد «' + f.name + '»:\n' + f.mats + '\n⏱ کار فعال: ' + faNum(f.activeMins) + ' دقیقه', chips:['مرحلهٔ بعد چیه؟','نکتهٔ استاد'] };
     return { text:'اول یک رشته انتخاب کن.', chips:['سفالگری','چرم‌دوزی','مکرومه'] };
   }
   if (has(q, ['مرحله','قدم','الان','بعدش'])) {
     if (c.id) {
       if (c.step === -1) return { text:'همهٔ مرحله‌ها کامل شد. آفرین!', chips:HELP_CHIPS, action:{ label:'درس بعدی', go:'lesson:' + (nextAfter(c.id) || c.id) } };
       const list = fillSteps(c.f, c.obj, c.vari);
-      return { text:'مرحلهٔ ' + faNum(c.step + 1) + ' از ' + faNum(list.length) + ':\n«' + list[c.step] + '»', chips:['این مرحله سخته','نکتهٔ استاد'] };
+      const stepData = list[c.step];
+      return { text:(typeof stepData === 'object' ? stepData.title : ('مرحلهٔ ' + faNum(c.step + 1))) + ':\n«' + (typeof stepData === 'object' ? stepData.desc : stepData) + '»', chips:['این مرحله سخته','نکتهٔ استاد'] };
     }
     return { text:'اول یک درس باز کن. ' + contextLine(), chips:HELP_CHIPS };
   }
   if (has(q, ['چند دقیقه','چقدر وقت','زمان','طول می‌کشه'])) {
     const f = c.f || findFamilyInQuery(q);
-    if (f) return { text:'«' + f.name + '» حدوداً ' + faNum(f.mins) + ' دقیقه.', chips:['سخته؟','مواد لازم چیه؟'] };
-    return { text:'از ۴۵ دقیقه تا ۲۰۰ دقیقه.', chips:['کاغذ و اوریگامی','چرم‌دوزی'] };
+    if (f) return { text:'«' + f.name + '» حدوداً ' + faNum(f.activeMins) + ' دقیقه کار فعال نیاز دارد (زمان خشک شدن جدا است).', chips:['سخته؟','مواد لازم چیه؟'] };
+    return { text:'از ۴۵ دقیقه تا ۲۰۰ دقیقه کار فعال.', chips:['کاغذ و اوریگامی','چرم‌دوزی'] };
   }
   if (has(q, ['سخت','آسان','سطح','مشکل','بلد نیستم','تازه کار'])) {
     const f = c.f || findFamilyInQuery(q);
@@ -508,7 +615,7 @@ function answer(raw) {
     if (f) return { text:'نکتهٔ «' + f.name + '»:\n«' + f.tip + '»', chips:['مواد لازم چیه؟','مرحلهٔ بعد چیه؟'] };
     return { text:'قبل از شروع، یک نمونهٔ کوچک بساز.', chips:HELP_CHIPS };
   }
-  if (has(q, ['پیشرفت','چقدر جلو','چند تا کردم'])) { const d = totalDone(); const pct = Math.round(d / ALL_IDS.length * 100); return { text:'تا اینجا ' + faNum(d) + ' درس را کامل کرده‌ای (' + faNum(pct) + '٪).', chips:HELP_CHIPS, action:{ label:'دیدن پیشرفت', go:'progress' } }; }
+  if (has(q, ['پیشرفت','چقدر جلو','چند تا کردم'])) { const d = totalDone(); const pct = Math.round(d / ALL_IDS.length * 100); return { text:'تا اینجا ' + faNum(d) + ' درس را کامل کرده‌ای (' + faNum(pct) + ' درصد).', chips:HELP_CHIPS, action:{ label:'دیدن پیشرفت', go:'progress' } }; }
   if (has(q, ['چی بسازم','پیشنهاد بده'])) { const rec = recommendId() || ALL_IDS[0]; const u = unid(rec), f2 = famById(u.f); return { text:'پیشنهاد: «' + f2.objects[u.oi] + '» از ' + f2.name + '.', chips:['مواد لازم چیه؟'], action:{ label:'برو', go:'lesson:' + rec } }; }
   if (has(q, ['خراب','نشد','اشتباه','پاره شد','شکست'])) { return { text:'نگران نباش، این بخشی از یادگیری است. دوباره از آخرین مرحلهٔ سالم شروع کن.', chips:['مرحلهٔ بعد چیه؟'] }; }
   if (has(q, ['خسته','حوصله','بیخیال'])) return { text:'یک قدم کوچک بردار: فقط مرحلهٔ بعد.', chips:['مرحلهٔ بعد چیه؟'] };
@@ -551,7 +658,7 @@ function viewFamily(fid) {
     const indicator = local ? '<img class="chip-thumb" src="' + local + '" alt="">' : '<span class="dot" aria-hidden="true"></span>';
     chips += '<button class="' + cls + '" data-go="obj:' + fid + '|' + oi + '"><span>' + esc(o) + '</span>' + indicator + '</button>';
   });
-  return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>' + esc(f.name) + '</span></div><h1 class="lesson-title">' + esc(f.name) + '</h1><div class="lesson-sub"><span class="tag lapis">' + faNum(famTotal(fid)) + ' درس</span><span class="tag">' + LEVELS[f.level - 1] + '</span><span class="tag gold">' + faNum(f.mins) + ' دقیقه</span></div><div class="panel"><h3>مواد و ابزار</h3><p>' + esc(f.mats) + '</p></div><div class="panel tip"><h3>نکتهٔ استاد</h3><p>' + esc(f.tip) + '</p></div><div class="sec-head"><h2>چه چیزی می‌سازی؟</h2><span class="hint">' + faNum(f.objects.length) + ' × ' + faNum(VARIATIONS.length) + '</span></div><div class="chips-grid">' + chips + '</div>';
+  return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><span>' + esc(f.name) + '</span></div><h1 class="lesson-title">' + esc(f.name) + '</h1><div class="lesson-sub"><span class="tag lapis">' + faNum(famTotal(fid)) + ' درس</span><span class="tag">' + LEVELS[f.level - 1] + '</span><span class="tag gold">' + faNum(f.activeMins) + ' دقیقه کار</span></div><div class="panel"><h3>مواد و ابزار</h3><p>' + esc(f.mats) + '</p></div><div class="panel tip"><h3>نکتهٔ استاد</h3><p>' + esc(f.tip) + '</p></div><div class="sec-head"><h2>چه چیزی می‌سازی؟</h2><span class="hint">' + faNum(f.objects.length) + ' × ' + faNum(VARIATIONS.length) + '</span></div><div class="chips-grid">' + chips + '</div>';
 }
 function viewObject(fid, oi) {
   const f = famById(fid); if (!f || !f.objects[oi]) return '<p class="empty">این قطعه پیدا نشد.</p>';
@@ -559,20 +666,86 @@ function viewObject(fid, oi) {
   VARIATIONS.forEach((v, vi) => { const id = lid(fid, oi, vi), p = progOf(id), tot = STEPS_OF(f); rows += '<button class="row" data-go="lesson:' + id + '"><span class="tile" style="width:34px;height:34px;border-radius:9px;font-size:.9rem;background:' + f.c + '">' + faNum(vi + 1) + '</span><b>' + esc(v) + '</b><span class="cnt">' + faNum(p) + '/' + faNum(tot) + '</span><span class="bar"><i style="width:' + (p / tot * 100) + '%"></i></span></button>'; });
   return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><button data-go="fam:' + fid + '">' + esc(f.name) + '</button><span>›</span><span>' + esc(o) + '</span></div><h1 class="lesson-title">' + esc(o) + '</h1>' + (customImg(fid, oi) ? '<img class="lesson-img" src="' + customImg(fid, oi) + '" alt="">' : '') + '<div class="sec-head"><h2>سبک ساخت</h2><span class="hint">' + faNum(VARIATIONS.length) + ' گزینه</span></div><div class="rows">' + rows + '</div>';
 }
+
 function viewLesson(fid, oi, vi) {
   const f = famById(fid); if (!f || !f.objects[oi] || !VARIATIONS[vi]) return '<p class="empty">این درس پیدا نشد.</p>';
-  const obj = f.objects[oi], vari = VARIATIONS[vi]; const id = lid(fid, oi, vi); const list = fillSteps(f, obj, vari); const states = stepStates(id); const p = states.filter(Boolean).length; const tot = list.length; const complete = p === tot;
+  const obj = f.objects[oi], vari = VARIATIONS[vi]; const id = lid(fid, oi, vi); const rawSteps = fillSteps(f, obj, vari); const states = stepStates(id); const p = states.filter(Boolean).length; const tot = rawSteps.length; const complete = p === tot;
+  
   let lis = '';
-  list.forEach((s, i) => { const done = states[i]; lis += '<li class="step' + (done ? ' done' : '') + '"><span class="n" aria-hidden="true">' + (done ? '✓' : faNum(i + 1)) + '</span><div><p>' + esc(s) + '</p><button class="tick" data-act="tick" data-id="' + id + '" data-i="' + i + '">' + (done ? 'انجام شد ✓' : 'این مرحله را انجام دادم') + '</button></div></li>'; });
+  rawSteps.forEach((stepData, i) => {
+    const done = states[i];
+    let title = '', desc = '', tools = '', success = '', mistake = '', active = '', wait = '';
+    
+    if (typeof stepData === 'string') {
+      title = 'مرحله ' + faNum(i + 1);
+      desc = stepData;
+    } else {
+      title = stepData.title;
+      desc = stepData.desc;
+      tools = stepData.tools;
+      success = stepData.success;
+      mistake = stepData.mistake;
+      active = stepData.active;
+      wait = stepData.wait;
+    }
+
+    let metaHtml = '';
+    if (tools || success || mistake) {
+      metaHtml += '<div class="step-meta">';
+      if (tools) metaHtml += `<div><b>ابزار:</b> <span>${esc(tools)}</span></div>`;
+      if (success) metaHtml += `<div><b>نشانه موفقیت:</b> <span>${esc(success)}</span></div>`;
+      if (mistake) metaHtml += `<div><b>خطای رایج:</b> <span>${esc(mistake)}</span></div>`;
+      metaHtml += '</div>';
+    }
+
+    lis += `<li class="step${done ? ' done' : ''}">
+      <span class="n" aria-hidden="true">${done ? '✓' : faNum(i + 1)}</span>
+      <div class="step-content">
+        <p class="title">${esc(title)}</p>
+        <p class="desc">${esc(desc)}</p>
+        ${metaHtml}
+        <button class="tick" data-act="tick" data-id="${id}" data-i="${i}">${done ? 'انجام شد ✓' : 'این مرحله را انجام دادم'}</button>
+      </div>
+    </li>`;
+  });
+
   const banner = complete ? '<div class="done-banner"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#1A7A73" stroke-width="2.5"/><path d="m13 22 6.5 7L31 15" fill="none" stroke="#1A7A73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><p>آفرین! این درس کامل شد.</p></div>' : '';
   const nx = nextAfter(id); const nextBtn = (complete && nx) ? '<button class="btn primary" data-go="lesson:' + nx + '">درس بعدی ←</button>' : '';
   
-  return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><button data-go="fam:' + fid + '">' + esc(f.name) + '</button><span>›</span><button data-go="obj:' + fid + '|' + oi + '">' + esc(obj) + '</button></div>' + imgTag(fid, oi, f, obj, 'lesson-img', obj) + '<h1 class="lesson-title">' + esc(obj) + '</h1><p style="margin:0 0 8px;color:var(--ink2)">' + esc(vari) + '</p><div class="lesson-sub"><span class="tag lapis">درس ' + faNum(oi + 1) + ' از ' + faNum(f.objects.length) + '</span><span class="tag">' + LEVELS[f.level - 1] + '</span><span class="tag gold">' + faNum(f.mins) + ' دقیقه</span></div><div class="panel"><div class="pbar"><i style="width:' + (p / tot * 100) + '%"></i></div><div class="pmeta"><span>' + faNum(p) + ' / ' + faNum(tot) + ' مرحله</span><span>' + faNum(Math.round(p / tot * 100)) + '٪</span></div></div><div class="panel"><h3>مواد و ابزار</h3><p>' + esc(f.mats) + '</p></div><div class="panel tip"><h3>نکتهٔ استاد</h3><p>' + esc(f.tip) + '</p></div><div class="sec-head"><h2>مراحل کار</h2><span class="hint">' + faNum(tot) + ' مرحله</span></div><ol class="steps">' + lis + '</ol>' + banner + '<div class="navrow"><button class="btn ghost" data-go="obj:' + fid + '|' + oi + '">← بازگشت</button>' + nextBtn + (p > 0 ? '<button class="btn ghost" data-act="reset" data-id="' + id + '">پاک‌کردن پیشرفت این درس</button>' : '') + '</div>';
+  return '<div class="crumbs"><button data-go="home">خانه</button><span>›</span><button data-go="fam:' + fid + '">' + esc(f.name) + '</button><span>›</span><button data-go="obj:' + fid + '|' + oi + '">' + esc(obj) + '</button></div>' + imgTag(fid, oi, f, obj, 'lesson-img', obj) + '<h1 class="lesson-title">' + esc(obj) + '</h1><p style="margin:0 0 8px;color:var(--ink2)">' + esc(vari) + '</p><div class="lesson-sub"><span class="tag lapis">درس ' + faNum(oi + 1) + ' از ' + faNum(f.objects.length) + '</span><span class="tag">' + LEVELS[f.level - 1] + '</span><span class="tag gold">' + faNum(f.activeMins) + ' دقیقه کار فعال</span>' + (f.waitMins ? '<span class="tag">' + faNum(f.waitMins) + ' دقیقه زمان انتظار</span>' : '') + '</div><div class="panel"><div class="pbar"><i style="width:' + (p / tot * 100) + '%"></i></div><div class="pmeta"><span>' + faNum(p) + ' / ' + faNum(tot) + ' مرحله</span><span>' + faNum(Math.round(p / tot * 100)) + ' درصد</span></div></div><div class="panel"><h3>مواد و ابزار</h3><p>' + esc(f.mats) + '</p></div><div class="panel tip"><h3>نکتهٔ استاد</h3><p>' + esc(f.tip) + '</p></div><div class="sec-head"><h2>مراحل کار</h2><span class="hint">' + faNum(tot) + ' مرحله</span></div><ol class="steps">' + lis + '</ol>' + banner + '<div class="navrow"><button class="btn ghost" data-go="obj:' + fid + '|' + oi + '">← بازگشت</button>' + nextBtn + (p > 0 ? '<button class="btn ghost" data-act="reset" data-id="' + id + '">پاک‌کردن پیشرفت این درس</button>' : '') + '</div>';
 }
+
 function viewProgress() {
-  const done = totalDone(); let rows = '';
-  APP_DATA.families.forEach(f => { const d = famDone(f.id), tot = famTotal(f.id); if (!d) return; rows += '<button class="row" data-go="fam:' + f.id + '"><span class="tile" style="width:34px;height:34px;border-radius:9px;font-size:.9rem;background:' + f.c + '">' + esc(f.glyph) + '</span><b>' + esc(f.name) + '</b><span class="cnt">' + faNum(d) + '/' + faNum(tot) + '</span><span class="bar"><i style="width:' + (d / tot * 100) + '%"></i></span></button>'; });
-  return '<div class="sec-head"><h2>پیشرفت تو</h2><span class="hint">' + faNum(done) + ' / ' + faNum(ALL_IDS.length) + '</span></div><div class="panel"><div class="pbar"><i style="width:' + (done / ALL_IDS.length * 100) + '%"></i></div><div class="pmeta"><span>' + faNum(done) + ' درس کامل‌شده</span><span>' + faNum(Math.round(done / ALL_IDS.length * 100)) + '٪</span></div></div>' + (rows ? '<div class="rows">' + rows + '</div>' : '<p class="empty">هنوز درسی شروع نکرده‌ای.</p>') + (done > 0 ? '<div class="navrow"><button class="btn ghost" data-act="resetAll">پاک‌کردن کل پیشرفت</button></div>' : '');
+  const done = totalDone(); 
+  let startedCount = 0;
+  let rows = '';
+  
+  APP_DATA.families.forEach(f => {
+    let fDone = 0, fStarted = 0;
+    f.objects.forEach((_, oi) => {
+      VARIATIONS.forEach((_, vi) => {
+        const id = lid(f.id, oi, vi);
+        const p = progOf(id);
+        if (p > 0) fStarted++;
+        if (p === STEPS_OF(f)) fDone++;
+      });
+    });
+    if (fStarted > 0) {
+      startedCount += fStarted;
+      rows += '<button class="row" data-go="fam:' + f.id + '">' +
+        '<span class="tile" style="width:34px;height:34px;border-radius:9px;font-size:.9rem;background:' + f.c + '">' + esc(f.glyph) + '</span>' +
+        '<b>' + esc(f.name) + '</b>' +
+        '<span class="cnt">' + faNum(fDone) + ' کامل از ' + faNum(fStarted) + ' شروع‌شده</span>' +
+        '<span class="bar"><i style="width:' + (fDone / fStarted * 100) + '%"></i></span>' +
+        '</button>';
+    }
+  });
+
+  return '<div class="sec-head"><h2>پیشرفت تو</h2><span class="hint">' + faNum(done) + ' / ' + faNum(ALL_IDS.length) + ' درس</span></div>' +
+    '<div class="panel"><div class="pbar"><i style="width:' + (done / ALL_IDS.length * 100) + '%"></i></div>' +
+      '<div class="pmeta"><span>' + faNum(done) + ' درس کامل‌شده</span><span>' + faNum(startedCount) + ' درس در حال انجام</span></div></div>' +
+    (rows ? '<div class="rows">' + rows + '</div>' : '<p class="empty">هنوز درسی شروع نکرده‌ای.</p>') +
+    (done > 0 ? '<div class="navrow"><button class="btn ghost" data-act="resetAll">پاک‌کردن کل پیشرفت</button></div>' : '');
 }
 
 // ==========================================
@@ -660,7 +833,6 @@ function viewAdmin() {
 function renderFooter() {
   const footer = document.getElementById('app-footer');
   if (!footer) return;
-  // استفاده از لینک‌های ذخیره‌شده در تنظیمات
   const web = APP_DATA.settings.webLink || '#';
   const insta = APP_DATA.settings.instaLink || '#';
   footer.innerHTML = `
@@ -688,7 +860,7 @@ function hintFor() {
   if (state.view === 'home') return totalDone() > 0 ? 'تا حالا ' + faNum(totalDone()) + ' درس را کامل کرده‌ای.' : 'برای شروع، یکی از ۱۲ رشته را انتخاب کن.';
   if (state.view === 'family' && c.f) return 'در ' + c.f.name + ' ' + faNum(c.f.objects.length) + ' قطعه داری.';
   if (state.view === 'object' && c.obj) return 'برای «' + c.obj + '» سبک ساخت را انتخاب کن.';
-  if (state.view === 'lesson' && c.id) { if (c.step === -1) return 'این درس را کامل کردی!'; const s = fillSteps(c.f, c.obj, c.vari)[c.step]; return 'الان مرحلهٔ ' + faNum(c.step + 1) + ': ' + (s.length > 90 ? s.slice(0, 90) + '…' : s); }
+  if (state.view === 'lesson' && c.id) { if (c.step === -1) return 'این درس را کامل کردی!'; const s = fillSteps(c.f, c.obj, c.vari)[c.step]; const t = typeof s === 'object' ? s.title : s; return 'الان مرحلهٔ ' + faNum(c.step + 1) + ': ' + (t.length > 90 ? t.slice(0, 90) + '…' : t); }
   if (state.view === 'progress') return 'هر درسی که کامل کنی، همین‌جا سبز می‌شود.';
   if (state.view === 'search') return 'نام کاردستی یا وسیله را بنویس.';
   return 'من راهنمای تو هستم.';
@@ -737,7 +909,21 @@ function pushMsg(role, text, extra) { chat.push({ role, text, action: extra && e
 function showTyping() { const d = document.createElement('div'); d.className = 'typing'; d.id = 'typing'; d.innerHTML = '<i></i><i></i><i></i>'; chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight; }
 function hideTyping() { const d = document.getElementById('typing'); if (d) d.remove(); }
 function askBot(text) { const clean = (text || '').trim(); if (clean) pushMsg('me', clean); showTyping(); renderChips(['در حال فکر کردن…']); setTimeout(() => { hideTyping(); const r = answer(clean); pushMsg('bot', r.text, r); renderChips(r.chips); }, 340); }
-function openSheet() { sheetOpen = true; document.getElementById('sheet').classList.add('open'); document.getElementById('scrim').classList.add('on'); document.getElementById('orb').setAttribute('aria-expanded', 'true'); if (!chat.length) { const r = answer(''); pushMsg('bot', r.text, r); renderChips(r.chips); } else { renderChat(); renderChips(chatChips); } setTimeout(() => document.getElementById('ask').focus({ preventScroll: true }), 260); }
+function openSheet() { 
+  sheetOpen = true; 
+  document.getElementById('sheet').classList.add('open'); 
+  document.getElementById('scrim').classList.add('on'); 
+  document.getElementById('orb').setAttribute('aria-expanded', 'true'); 
+  if (!chat.length) { 
+    const r = answer(''); 
+    pushMsg('bot', r.text, r); 
+    renderChips(r.chips); 
+  } else { 
+    renderChat(); 
+    renderChips(chatChips); 
+  } 
+  setTimeout(() => document.getElementById('ask').focus({ preventScroll: true }), 260); 
+}
 function closeSheet() { sheetOpen = false; document.getElementById('sheet').classList.remove('open'); document.getElementById('scrim').classList.remove('on'); document.getElementById('orb').setAttribute('aria-expanded', 'false'); }
 
 document.addEventListener('click', e => {
@@ -745,7 +931,16 @@ document.addEventListener('click', e => {
   const chip = e.target.closest('[data-chip]'); if (chip) { askBot(chip.dataset.chip); return; }
   const actEl = e.target.closest('[data-act]'); if (!actEl) return; const act = actEl.dataset.act;
   
-  if (act === 'tick') { const id = actEl.dataset.id, i = Number(actEl.dataset.i); toggleStep(id, i); const y = window.scrollY; render(); window.scrollTo(0, y); const btn = document.querySelector('[data-act="tick"][data-id="' + id + '"][data-i="' + i + '"]'); if (btn) btn.focus({ preventScroll: true }); return; }
+  if (act === 'tick') { 
+    const id = actEl.dataset.id, i = Number(actEl.dataset.i); 
+    toggleStep(id, i); 
+    const y = window.scrollY; 
+    render(); 
+    window.scrollTo(0, y); 
+    const btn = document.querySelector('[data-act="tick"][data-id="' + id + '"][data-i="' + i + '"]'); 
+    if (btn) btn.focus({ preventScroll: true }); 
+    return; 
+  }
   if (act === 'reset') { if (confirm('پیشرفت این درس پاک شود؟')) { resetLesson(actEl.dataset.id); render(); pushMsg('bot', 'پیشرفت این درس پاک شد.'); renderChips(['از کجا شروع کنم؟','مواد لازم چیه؟']); } return; }
   if (act === 'resetAll') { if (confirm('کل پیشرفت پاک شود؟')) { progress = {}; STORE.set('funar.progress.v1', progress); render(); } return; }
   if (act === 'uploadImg') { const fid = actEl.dataset.fid, oi = Number(actEl.dataset.oi); const input = document.getElementById('imgUploader'); input.value = ''; input.onchange = async ev => { const file = ev.target.files && ev.target.files[0]; if (!file) return; try { const blob = await compressImage(file); await ImageStore.save(imgKey(fid, oi), blob); render(); } catch (err) { alert('خطا: ' + err.message); } }; input.click(); return; }
@@ -790,7 +985,6 @@ document.getElementById('composer').addEventListener('submit', e => { e.preventD
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
 window.addEventListener('hashchange', () => { state = parseHash(); window.scrollTo({ top: 0, behavior: 'auto' }); render(); });
 
-// اجرای اولیه با مدیریت خطا
 try {
   state = parseHash(); 
   render();
