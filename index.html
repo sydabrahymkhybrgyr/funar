@@ -345,6 +345,12 @@ function answer(raw) {
   const q = norm(raw || ''); const c = ctx();
   if (!q || has(q, ['سلام','درود','وقت بخیر','hi','hello'])) return { text:'سلام! من راهنمای فُنَر هستم.\n\n' + contextLine() + '\n\nهر سؤالی داشتی بپرس.', chips:HELP_CHIPS };
   if (has(q, ['کمک','راهنما','چیکار میتونی','قابلیت','دستور'])) return { text:'می‌توانم مسیر را نشان دهم، مواد را بگویم، مرحلهٔ بعد را یادآوری کنم و در صورت خرابی راهنمایی‌ات کنم.', chips:HELP_CHIPS };
+  
+  // جلوگیری از پاسخ به سوالات ادمین
+  if (has(q, ['مدیریت', 'ادمین', 'ورود به پنل', 'آپلود', 'admin', 'رمز', 'پسورد', 'password', 'pin'])) {
+    return { text: 'برای ارتباط با مدیریت و پشتیبانی، لطفاً از بخش «تنظیمات» و سپس «ارسال تیکت» استفاده کنید. تیم پشتیبانی در اسرع وقت به شما پاسخ خواهد داد.', chips: ['تنظیمات', 'پشتیبانی'] };
+  }
+
   if (has(q, ['از کجا','شروع','اول چی','مسیر','پیشنهاد','بعدی'])) {
     if (state.view === 'lesson' && c.id) {
       if (c.step === -1) { const nx = nextAfter(c.id); if (!nx) return { text:'همهٔ درس‌ها را کامل کردی! 🎉', chips:HELP_CHIPS }; const u = unid(nx), f2 = famById(u.f), o2 = f2.objects[u.oi]; return { text:'درس بعدی: «' + o2.name + '» از ' + f2.name + '.', chips:HELP_CHIPS, action:{ label:'برو', go:'lesson:' + nx } }; }
@@ -385,7 +391,7 @@ function answer(raw) {
   if (has(q, ['چی بسازم','پیشنهاد بده'])) { const rec = recommendId() || ALL_IDS[0]; const u = unid(rec), f2 = famById(u.f), o2 = f2.objects[u.oi]; return { text:'پیشنهاد: «' + o2.name + '» از ' + f2.name + '.', chips:['مواد لازم چیه؟'], action:{ label:'برو', go:'lesson:' + rec } }; }
   if (has(q, ['خراب','نشد','اشتباه','پاره شد','شکست'])) { return { text:'نگران نباش، این بخشی از یادگیری است. دوباره از آخرین مرحلهٔ سالم شروع کن.', chips:['مرحلهٔ بعد چیه؟'] }; }
   if (has(q, ['خسته','حوصله','بیخیال'])) return { text:'یک قدم کوچک بردار: فقط مرحلهٔ بعد.', chips:['مرحلهٔ بعد چیه؟'] };
-  if (has(q, ['عکس','تصویر','آپلود','مدیریت'])) return { text:'برای مدیریت، به بخش #/admin برو و رمز را وارد کن.', chips:['از کجا شروع کنم؟'] };
+  
   const fq = findFamilyInQuery(q); if (fq) return { text:'«' + fq.name + '»\nقطعات: ' + fq.objects.map(o=>o.name).join('، '), chips:['از کجا شروع کنم؟'], action:{ label:'برو به ' + fq.name, go:'fam:' + fq.id } };
   const oq = findObjectInQuery(q); if (oq) return { text:'«' + oq.f.objects[oq.oi].name + '» از ' + oq.f.name + '.', chips:['مواد لازم چیه؟'], action:{ label:'برو', go:'lesson:' + lid(oq.f.id, oq.oi) } };
   return { text:'متوجه نشدم.\n' + contextLine() + '\n\nمی‌توانی بپرسی: «مواد لازم چیه؟» یا «مرحلهٔ بعد چیه؟»', chips:HELP_CHIPS };
@@ -592,7 +598,10 @@ function viewAdmin() {
           </select>
         </div>
       </div>
-      <button class="admin-save-btn" data-act="saveFamily">ذخیره رشته</button>
+      <div class="navrow" style="margin-top: 20px;">
+        <button class="btn ghost" data-act="adminTab" data-tab="content">انصراف و بازگشت</button>
+        <button class="btn primary" data-act="saveFamily" style="flex:1">ذخیره رشته</button>
+      </div>
     `;
   }
 
@@ -646,7 +655,10 @@ function viewAdmin() {
         <div class="editor-form">${stepsHtml}</div>
         <button class="btn small ghost" data-act="addStep" style="margin-top:10px">+ افزودن مرحله</button>
       </div>
-      <button class="admin-save-btn" data-act="saveObject">ذخیره کل تغییرات</button>
+      <div class="navrow" style="margin-top: 20px;">
+        <button class="btn ghost" data-act="adminObjects" data-fid="${editingObject.fid}">انصراف و بازگشت</button>
+        <button class="btn primary" data-act="saveObject" style="flex:1">ذخیره کل تغییرات</button>
+      </div>
     `;
   }
 
@@ -849,7 +861,6 @@ function render() {
       else { state.q = val; state.view = 'search'; location.hash = '#/search'; render(); const nq = document.getElementById('q'); if (nq) { nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); } }
     });
   }
-  // فعالسازی کلید صدا در تنظیمات
   const soundToggle = document.getElementById('soundToggle');
   if (soundToggle) {
     soundToggle.addEventListener('change', e => {
@@ -896,15 +907,12 @@ document.addEventListener('click', e => {
   if (act === 'reset') { if (confirm('پیشرفت این درس پاک شود؟')) { resetLesson(actEl.dataset.id); render(); pushMsg('bot', 'پیشرفت این درس پاک شد.'); renderChips(['از کجا شروع کنم؟','مواد لازم چیه؟']); } return; }
   if (act === 'resetAll') { if (confirm('کل پیشرفت پاک شود؟')) { progress = {}; STORE.set('funar.progress.v1', progress); render(); } return; }
 
-  // مدیریت تصاویر قطعات
   if (act === 'uploadImg') { const fid = actEl.dataset.fid, oi = Number(actEl.dataset.oi); const input = document.getElementById('imgUploader'); input.value = ''; input.onchange = async ev => { const file = ev.target.files && ev.target.files[0]; if (!file) return; try { const blob = await compressImage(file); await ImageStore.save(imgKey(fid, oi), blob); render(); } catch (err) { alert('خطا: ' + err.message); } }; input.click(); return; }
   if (act === 'removeImg') { if (confirm('این تصویر حذف شود؟')) { ImageStore.remove(imgKey(actEl.dataset.fid, Number(actEl.dataset.oi))).then(() => render()); } return; }
   
-  // مدیریت آیکون رشته‌ها
   if (act === 'uploadFamIcon') { const fid = actEl.dataset.fid; const input = document.getElementById('imgUploader'); input.value = ''; input.onchange = async ev => { const file = ev.target.files && ev.target.files[0]; if (!file) return; try { const blob = await compressImage(file); await ImageStore.save(famIconKey(fid), blob); render(); } catch (err) { alert('خطا: ' + err.message); } }; input.click(); return; }
   if (act === 'removeFamIcon') { if (confirm('آیکون این رشته حذف شود؟')) { ImageStore.remove(famIconKey(actEl.dataset.fid)).then(() => render()); } return; }
 
-  // تیکت
   if (act === 'submitTicket') {
     const subj = document.getElementById('ticketSubject').value.trim();
     const msg = document.getElementById('ticketMessage').value.trim();
@@ -923,9 +931,7 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // ------------------------
-  // مدیریت محتوا
-  // ------------------------
+  // مدیریت
   if (act === 'adminTab') { adminTab = actEl.dataset.tab; editingFamily = null; editingObject = null; render(); return; }
   if (act === 'verifyPin') {
     const pin = document.getElementById('adminPinInput').value;
